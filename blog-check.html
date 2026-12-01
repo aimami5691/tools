@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://aimami5691.github.io/tools/blog-check.html">
+<meta name="description" content="블로그 글을 올리기 전에 제목과 본문을 붙여넣으면 분량·문단, 과장·금칙 표현, 키워드 반복, 외부 링크를 10초 안에 점검하는 큰글씨 무료 도구. 입력한 글은 서버로 전송되지 않고 휴대폰 안에서만 진단합니다.">
+<title>블로그 발행 전 10초 클린 진단기 (큰글씨 · 무료)</title>
+<style>
+  :root{
+    color-scheme:light;
+    --navy:#0F172A;
+    --navy2:#1E293B;
+    --teal:#0D9488;
+    --teal-d:#0F766E;
+    --cream:#FDF8EF;
+    --cream2:#F5EDDD;
+    --card:#FFFFFF;
+    --line:#E0D8C6;
+    --text:#12283D;
+    --sub:#3E5670;
+    --warn:#8A4B00;
+    --warn-bg:#FFF4E2;
+    --danger:#A32018;
+    --danger-bg:#FDECEA;
+    --ok:#0F766E;
+    --ok-bg:#E6F6F4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:19px;
+    line-height:1.68;
+    letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px 56px;}
+
+  header.hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    padding:26px 16px 30px;
+  }
+  header.hero .inner{max-width:480px;margin:0 auto;}
+  .kicker{
+    display:inline-block;font-size:18px;font-weight:700;color:#9FE8E2;
+    border:2px solid rgba(159,232,226,.45);border-radius:999px;padding:4px 14px;margin-bottom:12px;
+  }
+  h1{font-size:28px;line-height:1.34;margin:0 0 10px;font-weight:800;letter-spacing:-0.02em;}
+  .hero p{margin:0;font-size:18px;color:#D8E6F2;line-height:1.6;}
+  .hero p b{color:#fff;}
+  .hero .stamp{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  .hero .stamp span{
+    font-size:18px;font-weight:700;background:rgba(255,255,255,.12);
+    border-radius:10px;padding:6px 12px;color:#fff;
+  }
+
+  .toplink{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:18px;padding:14px 16px;border-radius:16px;
+    background:#EAF6F4;border:2px solid #9ED9D1;color:#075E58;
+    font-size:18px;font-weight:800;text-decoration:none;line-height:1.4;
+  }
+  .toplink span{flex:1 1 auto;min-width:0;}
+  .toplink em{font-style:normal;font-size:22px;font-weight:900;flex:0 0 auto;}
+
+  section{margin-top:22px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 18px;
+  }
+  .card + .card{margin-top:16px;}
+  h2{
+    font-size:22px;line-height:1.4;margin:0 0 6px;font-weight:800;color:var(--navy);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  h2 .num{
+    flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--teal);
+    color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+  h3{font-size:20px;margin:18px 0 8px;font-weight:800;color:var(--navy);}
+  p{margin:8px 0;}
+  .lead{font-size:18px;color:var(--sub);margin:0 0 4px;}
+  .hint{font-size:18px;color:var(--sub);margin:8px 0 0;line-height:1.6;}
+
+  .notice{
+    background:var(--warn-bg);border:1px solid #F0D6AC;border-left:8px solid #E0A64B;
+    border-radius:14px;padding:16px;margin-top:14px;font-size:18px;
+  }
+  .notice b{color:var(--warn);}
+
+  .field{margin-top:16px;}
+  .field:first-of-type{margin-top:10px;}
+  .field label{display:block;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+  input[type="text"],textarea{
+    width:100%;border:2px solid #A79D8C;border-radius:14px;background:#fff;
+    padding:16px 14px;font-size:19px;font-family:inherit;color:var(--text);
+    line-height:1.6;font-weight:600;
+  }
+  input[type="text"]{min-height:62px;font-size:22px;font-weight:700;}
+  textarea{min-height:280px;resize:vertical;}
+  input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,148,136,.18);}
+  .field .hint{margin:6px 0 8px;}
+
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .quick button{
+    appearance:none;font-family:inherit;font-size:18px;font-weight:700;
+    border:2px solid #A79D8C;background:var(--cream2);color:var(--navy);
+    border-radius:12px;min-height:54px;padding:0 14px;cursor:pointer;flex:0 1 auto;
+  }
+  .quick button:focus-visible{outline:4px solid var(--navy);outline-offset:2px;}
+  .echo{font-size:18px;color:var(--teal-d);font-weight:800;margin-top:10px;min-height:0;}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:64px;border-radius:16px;border:none;font-family:inherit;
+    font-size:21px;font-weight:800;cursor:pointer;text-align:center;line-height:1.35;
+  }
+  .btn.primary{background:var(--teal);color:#fff;}
+  .btn.primary:active{background:var(--teal-d);}
+  .btn.navy{background:var(--navy);color:#fff;text-decoration:none;}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);text-decoration:none;}
+  .btn.share{
+    background:#E6F6F4;color:var(--teal-d);border:2px solid var(--teal);
+    font-size:20px;line-height:1.35;min-height:66px;padding:10px 12px;
+  }
+  .btn.kakao{
+    background:#FEE500;color:#191600;border:2px solid #E5C100;
+    width:100%;min-height:68px;font-size:21px;font-weight:800;line-height:1.35;
+    padding:14px;margin-bottom:12px;
+  }
+  .btn.kakao:active{background:#F2D900;}
+  .btn:focus-visible{outline:4px solid var(--navy);outline-offset:3px;}
+  .btn.big{margin-top:16px;}
+
+  .result{
+    background:linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);
+    border-radius:20px;color:#fff;padding:22px 18px;margin-top:22px;
+  }
+  .result .rlabel{font-size:18px;color:#B9D3E8;font-weight:700;margin:0;}
+  .badge{
+    display:inline-block;font-size:26px;font-weight:800;line-height:1.3;
+    border-radius:14px;padding:8px 18px;margin:6px 0 8px;color:#fff;
+    background:#334155;word-break:keep-all;
+  }
+  .badge.ok{background:#0F766E;}
+  .badge.warn{background:#B45309;}
+  .badge.bad{background:#B91C1C;}
+  .badge.idle{background:#334155;}
+  .result .rsub{font-size:18px;color:#CFE2F1;margin:0;white-space:pre-line;line-height:1.6;}
+  .result .divider{height:1px;background:rgba(255,255,255,.2);margin:18px 0;}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;padding:6px 0;}
+  .kv .k{color:#B9D3E8;flex:1 1 auto;min-width:0;}
+  .kv .v{font-weight:800;text-align:right;flex:0 0 auto;max-width:64%;}
+  .v.strong{color:#9FE8E2;}
+  .result .kv .k{color:#CFE2F1;}
+  .result .kv .v{color:#fff;}
+
+  .chip{
+    display:inline-block;font-size:18px;font-weight:800;line-height:1.3;
+    border-radius:999px;padding:4px 13px;border:2px solid transparent;
+    background:#EEF2F6;color:#334155;flex:0 0 auto;
+  }
+  .chip.ok{background:var(--ok-bg);color:var(--ok);border-color:#9ED9D1;}
+  .chip.warn{background:var(--warn-bg);color:var(--warn);border-color:#E0A64B;}
+  .chip.bad{background:var(--danger-bg);color:var(--danger);border-color:#E7A9A3;}
+
+  .check .rows{border-top:1px solid var(--line);margin-top:6px;}
+  .check .kv{border-bottom:1px solid #EFF3F7;color:var(--navy);}
+  .check .kv .k{color:var(--sub);}
+  .check .kv .v{color:var(--navy);}
+  .check .kv:last-child{border-bottom:none;}
+  .tip{font-size:18px;color:var(--warn);font-weight:700;margin:10px 0 0;line-height:1.6;}
+
+  .hit{
+    border:2px solid #E7A9A3;background:#FFF7F6;border-radius:14px;
+    padding:12px 14px;margin-top:10px;
+  }
+  .hit .hw{font-size:20px;font-weight:800;color:var(--danger);line-height:1.4;}
+  .hit .hm{font-size:18px;color:var(--sub);margin:4px 0 0;line-height:1.55;}
+  .hit .hm b{color:var(--navy);}
+  .hit .alt{font-size:18px;font-weight:800;color:var(--ok);margin:6px 0 0;line-height:1.5;}
+
+  .kwrow{
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#FFFDF7;
+  }
+  .kwrow .kwn{font-size:20px;font-weight:800;color:var(--navy);line-height:1.4;}
+  .kwrow .kwd{font-size:18px;color:var(--sub);margin:4px 0 0;line-height:1.6;}
+  .kwrow .kwd b{color:var(--navy);}
+
+  .links{font-size:18px;color:var(--sub);margin:10px 0 0;line-height:1.6;}
+  .links b{color:var(--navy);}
+  .linklist{margin:8px 0 0;padding-left:22px;font-size:18px;color:var(--sub);}
+  .linklist li{margin:4px 0;}
+
+  .sharebar{
+    margin-top:18px;padding:14px;border:2px dashed #A79D8C;border-radius:16px;background:#FFFDF7;
+  }
+  .sharehint{font-size:18px;color:var(--sub);margin:10px 0 0;line-height:1.6;}
+  .sharehint.warnline{font-weight:800;color:var(--warn);}
+
+  .steps{counter-reset:st;margin:12px 0 0;padding:0;list-style:none;}
+  .steps li{
+    position:relative;padding-left:44px;margin-bottom:14px;font-size:18px;line-height:1.6;color:var(--sub);
+  }
+  .steps li::before{
+    counter-increment:st;content:counter(st);
+    position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;
+    background:var(--teal);color:#fff;font-size:18px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps li b{color:var(--navy);}
+
+  .formula{background:#F1F5F9;border:2px solid #DCE5EE;border-radius:16px;padding:16px;}
+  .formula p{margin:0;font-size:19px;font-weight:800;color:var(--navy);line-height:1.7;}
+  .formula p + p{margin-top:10px;}
+
+  details.more{margin-top:14px;border:2px dashed #A79D8C;border-radius:14px;background:#FFFDF7;}
+  details.more > summary{
+    cursor:pointer;list-style:none;padding:16px 44px 16px 16px;font-size:19px;font-weight:800;color:var(--navy);
+    position:relative;
+  }
+  details.more > summary::-webkit-details-marker{display:none;}
+  details.more > summary::after{content:"▾";font-size:18px;position:absolute;right:16px;top:16px;}
+  details.more[open] > summary::after{content:"▴";}
+  details.more .body{padding:0 16px 16px;font-size:18px;}
+  details.more .body ul{margin:6px 0 0;padding-left:22px;}
+  details.more .body li{margin:6px 0;}
+
+  .disclaimer{
+    margin-top:22px;padding:16px;background:var(--warn-bg);border:2px solid #E0A64B;
+    border-radius:16px;font-size:18px;color:#5B3E05;line-height:1.62;font-weight:700;
+  }
+  .disclaimer span{display:block;margin-top:8px;font-weight:700;}
+
+  footer{margin-top:24px;text-align:center;font-size:18px;color:var(--sub);line-height:1.7;}
+  footer .brand{font-size:19px;font-weight:900;color:var(--navy);}
+  footer .footlink{margin:12px 0 0;font-size:18px;}
+  footer a{color:var(--teal-d);font-weight:800;text-decoration:underline;}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+    background:#0F172A;color:#fff;font-size:18px;font-weight:700;
+    padding:14px 20px;border-radius:14px;max-width:calc(100% - 40px);
+    opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;z-index:50;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"블로그 발행 전 10초 클린 진단기","url":"https://aimami5691.github.io/tools/blog-check.html","description":"블로그 글 제목과 본문을 붙여넣으면 분량·문단, 과장·금칙 표현, 키워드 반복, 외부 링크를 점검하는 큰글씨 무료 도구. 입력한 글은 서버로 전송되지 않습니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}}</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <span class="kicker">발행 전 10초 · 큰글씨 무료 도구</span>
+    <h1>올리기 전 10초,<br>고칠 곳만 짚어 드립니다</h1>
+    <p>제목과 본문을 붙여넣으면 <b>분량·과장 표현·키워드 반복·외부 링크</b>를 한 번에 살펴보고, 발행 뒤에 할 교차 검색까지 이어 줍니다.</p>
+    <div class="stamp">
+      <span>가입 없음</span><span>서버 전송 0</span><span>큰글씨</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <noscript>
+    <div class="notice" style="margin-top:18px;">이 도구는 화면에서 바로 진단하는 방식이라 <b>자바스크립트</b>가 필요합니다. 휴대폰 브라우저에서 자바스크립트를 켜 주세요(대부분 기본으로 켜져 있습니다).</div>
+  </noscript>
+
+  <!--PROMO_START-->
+  <a class="toplink" href="https://aimami5691.github.io/tools/">
+    <span>🛠️ 다른 무료 도구 모아 보기</span><em>→</em>
+  </a>
+  <!--PROMO_END-->
+
+  <section class="card" aria-labelledby="s1title">
+    <h2 id="s1title"><span class="num" aria-hidden="true">1</span>글 넣기</h2>
+    <p class="lead">글을 쓰던 화면에서 제목과 본문을 그대로 복사해 붙여넣으세요. 붙여넣은 글은 어디로도 전송되지 않고 이 화면 안에서만 진단합니다.</p>
+
+    <div class="field">
+      <label for="postTitle">글 제목</label>
+      <input id="postTitle" type="text" enterkeyhint="next" autocomplete="off" placeholder="예: 겨울 혈압 관리, 매일 10분이면 충분합니다">
+      <p class="hint">제목은 키워드 포함 여부와, 발행 후 교차 검색 주소를 만드는 데 씁니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="postKeywords">핵심 키워드 (선택)</label>
+      <input id="postKeywords" type="text" enterkeyhint="next" autocomplete="off" placeholder="예: 혈압 관리, 겨울 혈압">
+      <p class="hint">쉼표로 여러 개 넣을 수 있습니다. 이 키워드가 제목에 있는지, 본문에서 몇 번 나오는지 셉니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="postBody">본문 붙여넣기</label>
+      <p class="hint">처음이라면 아래 ‘예시 글 넣어 보기’를 눌러 보세요. 일부러 고칠 점을 넣어 둔 예시라서 진단 결과를 바로 볼 수 있습니다.</p>
+      <textarea id="postBody" placeholder="본문 전체를 여기에 붙여넣으세요." spellcheck="false" autocomplete="off"></textarea>
+      <p class="echo" id="liveEcho" aria-live="polite">지금 0자 (공백 제외 0자)</p>
+      <div class="quick" role="group" aria-label="본문 입력 도우미">
+        <button type="button" id="sampleBtn">예시 글 넣어 보기</button>
+        <button type="button" id="clearBtn">전부 지우기</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn primary big" id="runBtn">10초 진단 시작</button>
+  </section>
+
+  <section class="result" aria-labelledby="rtitle" aria-live="polite">
+    <h2 id="rtitle" style="color:#fff;font-size:22px;margin-bottom:12px;">진단 결과</h2>
+    <p class="rlabel">종합 상태</p>
+    <p><span class="badge idle" id="badge">진단 전</span></p>
+    <p class="rsub" id="badgeNote">제목과 본문을 넣고 ‘10초 진단 시작’을 눌러 주세요.</p>
+    <div class="divider"></div>
+    <div class="kv"><span class="k">과장·금칙 표현</span><span class="v" id="sumBanned">-</span></div>
+    <div class="kv"><span class="k">공백 제외 글자수</span><span class="v" id="sumLen">-</span></div>
+    <div class="kv"><span class="k">키워드 반복</span><span class="v" id="sumKw">-</span></div>
+    <div class="kv"><span class="k">외부 링크</span><span class="v" id="sumLink">-</span></div>
+  </section>
+
+  <section class="card check" aria-labelledby="c1title">
+    <h2 id="c1title">분량·호흡<span class="chip" id="chip1">-</span></h2>
+    <div class="rows">
+      <div class="kv"><span class="k">전체 글자수 (공백 포함)</span><span class="v" id="rRaw">-</span></div>
+      <div class="kv"><span class="k">공백 제외 글자수</span><span class="v" id="rNoSpace">-</span></div>
+      <div class="kv"><span class="k">문단 수 (빈 줄 기준)</span><span class="v" id="rPara">-</span></div>
+      <div class="kv"><span class="k">가장 긴 문단</span><span class="v" id="rLongest">-</span></div>
+      <div class="kv"><span class="k">권장 분량 (공백 제외 1,000자)</span><span class="v" id="rTarget">-</span></div>
+    </div>
+    <p class="tip" id="tip1" hidden></p>
+  </section>
+
+  <section class="card check" aria-labelledby="c2title">
+    <h2 id="c2title">금칙어·과장표현<span class="chip" id="chip2">-</span></h2>
+    <p class="lead">의료 단정, 과장 수익, 광고·스팸 표현을 제목과 본문에서 찾습니다.</p>
+    <div id="bannedBox">
+      <p class="hint" id="bannedEmpty">아직 진단하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <section class="card check" aria-labelledby="c3title">
+    <h2 id="c3title">핵심 키워드<span class="chip" id="chip3">-</span></h2>
+    <p class="lead">키워드가 제목에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 8회 이상은 과다 반복으로 봅니다.</p>
+    <div id="kwBox">
+      <p class="hint" id="kwEmpty">키워드를 넣으면 이 자리에 결과가 나옵니다.</p>
+    </div>
+  </section>
+
+  <section class="card check" aria-labelledby="c4title">
+    <h2 id="c4title">외부 링크<span class="chip" id="chip4">-</span></h2>
+    <p class="lead">본문에 넣은 http·https 주소를 세고, 단축 주소가 있으면 따로 알려 드립니다.</p>
+    <div id="linkBox">
+      <p class="hint" id="linkEmpty">아직 진단하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <div class="sharebar">
+    <button type="button" class="btn share" id="copyBtn" style="margin-bottom:12px;">📋 진단 요약 복사하기</button>
+    <button type="button" class="btn kakao" id="kakaoShareBtn">💬 카카오톡으로 진단 요약 보내기</button>
+    <p class="sharehint">카카오톡 버튼을 누르면 휴대폰 공유 창이 열립니다. 공유 창이 열리지 않는 환경에서는 요약이 복사되니 카카오톡·문자에 붙여 넣으면 됩니다.</p>
+    <p class="sharehint warnline">※ 요약에는 내가 쓴 글 제목이 함께 들어갑니다.</p>
+  </div>
+
+  <section class="card" aria-labelledby="s2title" style="margin-top:22px;">
+    <h2 id="s2title"><span class="num" aria-hidden="true">2</span>발행 후 교차 검색</h2>
+    <p class="lead">발행하고 10~30분쯤 지난 뒤에 눌러 보세요. 내 글이 검색에 잡히는지 두 가지 방법으로 확인합니다.</p>
+
+    <ol class="steps">
+      <li><b>일반 검색</b> — 키워드와 함께 내 글이 어디쯤 보이는지 확인합니다.</li>
+      <li><b>따옴표 정확 검색</b> — 제목을 그대로 넣어 검색해, 같은 제목의 다른 글이 있는지(중복·표절) 확인합니다.</li>
+    </ol>
+
+    <a class="btn ghost big" id="naverGeneral" href="https://search.naver.com/search.naver?where=nexearch" target="_blank" rel="noopener noreferrer">🔍 네이버 일반 검색 열기</a>
+    <a class="btn ghost big" id="naverExact" href="https://search.naver.com/search.naver?where=nexearch" target="_blank" rel="noopener noreferrer">🔍 네이버 “따옴표” 정확 검색 열기</a>
+    <p class="hint" id="searchHint">제목을 넣으면 이 버튼이 내 글 제목으로 검색하도록 바뀝니다. 지금은 제목이 비어 있어 네이버 첫 화면으로 열립니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s3title" style="margin-top:22px;">
+    <h2 id="s3title"><span class="num" aria-hidden="true">3</span>이렇게 판정합니다</h2>
+    <div class="formula">
+      <p>· 분량: 공백 제외 1,000자 이상이면 충분</p>
+      <p>· 금칙 표현: 의료 단정 · 과장 수익 · 광고 표현을 찾으면 알려 드림</p>
+      <p>· 키워드: 제목 포함 여부 + 본문 8회 이상이면 과다 반복</p>
+      <p>· 링크: 단축 주소·http 주소는 주의 표시</p>
+    </div>
+
+    <details class="more">
+      <summary>왜 10초 점검이 필요한가요?</summary>
+      <div class="body">
+        <p>검색으로 사람이 들어오는 글은 <b>읽기 편한 분량과 문단</b>이 먼저입니다. 1,000자도 안 되는 글은 내용이 얇아 보이기 쉽고, 한 문단이 화면을 넘게 이어지면 끝까지 읽히지 않습니다.</p>
+        <ul>
+          <li><b>의료 단정</b> — “완치”, “무조건 낫” 같은 표현은 건강 정보에서 가장 위험합니다. 사실과 달라도 단정하면 글의 신뢰가 무너집니다.</li>
+          <li><b>과장 수익</b> — “확정 수익”, “원금 보장”은 실제로 보장되지 않는 경우가 대부분입니다.</li>
+          <li><b>광고 표현</b> — “최저가 보장”, “선착순 마감 임박”은 광고성 글으로 보이게 합니다.</li>
+          <li><b>단축 주소</b> — 어디로 연결되는지 보이지 않아 스팸으로 오해받기 쉽습니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="more">
+      <summary>입력한 글은 어디로 가나요?</summary>
+      <div class="body">
+        <p>어디로도 가지 않습니다. 이 페이지는 <b>휴대폰·컴퓨터 화면 안에서만</b> 글자를 세고 단어를 찾습니다. 서버로 보내는 기능 자체가 없고, 저장도 하지 않으므로 창을 닫으면 입력한 글은 사라집니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="disclaimer">
+    본 진단기는 참고용 보조 도구입니다. 금칙어 목록은 대표적인 표현만 담았으므로, 목록에 없다고 안전한 표현은 아닙니다.
+    <span>최종 판단과 발행은 글쓴이가 합니다. 의료·금융 내용은 해당 기관의 공식 안내를 함께 확인해 주세요.</span>
+  </div>
+
+  <footer>
+    블로그 발행 전 10초 클린 진단기<br>
+    <span class="brand">라이프나침반</span>
+    <!--PROMO_START-->
+    <p class="footlink">무료 웹 도구 모음: <a href="https://aimami5691.github.io/tools/">라이프나침반 무료 도구</a></p>
+    <!--PROMO_END-->
+    <p style="margin:12px 0 0;font-size:18px;font-weight:800;color:var(--navy);">※ 참고용 점검이며, 최종 확인은 직접 해 주세요.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /*PROMO_START*/var SHARE_URL = "https://aimami5691.github.io/tools/blog-check.html";/*PROMO_END*/
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  /* ---------------- 검사 목록 ---------------- */
+  var BANNED = [
+    { cat: "의료 단정", items: [
+      { w: "완치", alt: "증상이 좋아질 수 있습니다" },
+      { w: "100% 치료", alt: "치료에 도움이 될 수 있습니다" },
+      { w: "무조건 낫", alt: "도움이 될 수 있습니다" },
+      { w: "특효", alt: "도움이 된다는 보고가 있습니다" },
+      { w: "부작용 없음", alt: "부작용이 보고된 경우도 있습니다" },
+      { w: "만병통치", alt: "여러 질환 관리에 도움이 됩니다" },
+      { w: "재발 없음", alt: "재발을 줄이는 데 도움이 됩니다" },
+      { w: "즉시 효과", alt: "개인에 따라 차이가 있습니다" },
+      { w: "치료 보장", alt: "치료 경과는 사람마다 다릅니다" }
+    ]},
+    { cat: "과장 수익", items: [
+      { w: "월 1000만", alt: "수익은 개인차가 큽니다" },
+      { w: "월 천만", alt: "수익은 개인차가 큽니다" },
+      { w: "무조건 돈", alt: "수익이 날 수도 있습니다" },
+      { w: "100% 당첨", alt: "당첨 가능성이 있습니다" },
+      { w: "확정 수익", alt: "예상 수익(확정 아님)" },
+      { w: "원금 보장", alt: "원금 손실 가능성이 있습니다" },
+      { w: "고수익 보장", alt: "수익률은 달라질 수 있습니다" }
+    ]},
+    { cat: "광고·스팸 주의", items: [
+      { w: "최저가 보장", alt: "합리적인 가격" },
+      { w: "무조건 클릭", alt: "한 번 확인해 보세요" },
+      { w: "선착순 마감 임박", alt: "선착순으로 마감될 수 있습니다" },
+      { w: "지금 안 사면 후회", alt: "필요할 때 비교해 보세요" },
+      { w: "1위 보장", alt: "상위권에 소개된" }
+    ]}
+  ];
+  var SEVERE_CATS = { "의료 단정": true, "과장 수익": true };
+
+  var SHORT_HOSTS = ["bit.ly", "han.gl", "tinyurl.com", "url.kr", "me2.do", "vo.la", "buly.kr", "kko.to", "t.co", "goo.gl", "is.gd", "cutt.ly", "rebrand.ly", "s.id", "urlz.kr"];
+
+  var MIN_NO_SPACE = 1000;   // 공백 제외 권장 분량
+  var KW_OVER = 8;           // 키워드 과다 반복 기준
+
+  /* ---------------- 계산 (화면과 분리) ---------------- */
+  function countOcc(hay, needle) {
+    if (!needle) return 0;
+    var h = String(hay).toLowerCase(), n = String(needle).toLowerCase(), c = 0, i = 0;
+    while (n && (i = h.indexOf(n, i)) !== -1) { c++; i += n.length; }
+    return c;
+  }
+
+  function splitParagraphs(text) {
+    var blocks = String(text).split(/\n\s*\n/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 0; });
+    if (blocks.length <= 1) {
+      blocks = String(text).split(/\n/).map(function (s) { return s.trim(); })
+        .filter(function (s) { return s.length > 0; });
+    }
+    return blocks;
+  }
+
+  function parseKeywords(raw) {
+    var out = [], seen = {};
+    String(raw || "").split(/[,，、]/).forEach(function (k) {
+      var t = k.trim().replace(/\s+/g, " ");
+      if (!t) return;
+      var key = t.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(t);
+    });
+    return out;
+  }
+
+  function findBanned(text) {
+    var hits = [];
+    BANNED.forEach(function (group) {
+      group.items.forEach(function (item) {
+        var n = countOcc(text, item.w);
+        if (n > 0) hits.push({ cat: group.cat, word: item.w, count: n, alt: item.alt });
+      });
+    });
+    return hits;
+  }
+
+  function findLinks(text) {
+    var re = /https?:\/\/[^\s<>"'()\[\]]+/gi;
+    var found = [], seen = {};
+    var m;
+    while ((m = re.exec(String(text))) !== null) {
+      var u = m[0].replace(/[.,!?;:]+$/, "");
+      var low = u.toLowerCase();
+      if (seen[low]) continue;
+      seen[low] = true;
+      var host = "";
+      try { host = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { host = ""; }
+      var short = SHORT_HOSTS.some(function (h) { return host === h || host.slice(-(h.length + 1)) === "." + h; });
+      found.push({ url: u, host: host, short: short, http: low.indexOf("http://") === 0 });
+    }
+    return found;
+  }
+
+  function analyze(title, keywordsRaw, body) {
+    var t = String(title || "").trim();
+    var b = String(body || "");
+    var both = t + "\n" + b;
+    var noSpace = b.replace(/\s/g, "").length;
+    var paras = splitParagraphs(b);
+    var longest = paras.reduce(function (max, p) { return Math.max(max, p.length); }, 0);
+    var bannedHits = findBanned(both);
+    var links = findLinks(b);
+    var keywords = parseKeywords(keywordsRaw).map(function (k) {
+      var inBody = countOcc(b, k);
+      var inTitle = countOcc(t, k) > 0;
+      return { word: k, inBody: inBody, inTitle: inTitle };
+    });
+
+    var bannedTotal = bannedHits.reduce(function (s, h) { return s + h.count; }, 0);
+    var severeHits = bannedHits.filter(function (h) { return SEVERE_CATS[h.cat]; });
+    var adHits = bannedHits.filter(function (h) { return !SEVERE_CATS[h.cat]; });
+    var shortLinks = links.filter(function (l) { return l.short; });
+    var httpLinks = links.filter(function (l) { return l.http; });
+    var kwOver = keywords.filter(function (k) { return k.inBody >= KW_OVER; });
+    var kwMissing = keywords.filter(function (k) { return k.inBody === 0; });
+    var kwNoTitle = keywords.filter(function (k) { return !k.inTitle; });
+
+    var reasons = [];
+    var status;
+    var ready = b.trim().length > 0;
+
+    if (!ready) {
+      status = "idle";
+    } else {
+      var bad = [];
+      if (severeHits.length) bad.push(catSummary(severeHits));
+      var warn = [];
+      if (adHits.length) warn.push(catSummary(adHits));
+      if (shortLinks.length) warn.push("단축 주소 " + shortLinks.length + "개");
+      if (httpLinks.length) warn.push("http 주소 " + httpLinks.length + "개");
+      if (noSpace < MIN_NO_SPACE) warn.push("공백 제외 " + fmt(noSpace) + "자(권장 1,000자)");
+      if (longest > 700) warn.push("한 문단 " + fmt(longest) + "자");
+      else if (paras.length <= 1 && noSpace >= 600) warn.push("문단 1개로 길게 이어짐");
+      if (kwOver.length) warn.push("키워드 과다 " + kwOver.map(function (k) { return "‘" + k.word + "’ " + k.inBody + "회"; }).join(", "));
+      if (kwMissing.length) warn.push("본문에 없는 키워드 " + kwMissing.length + "개");
+      if (kwNoTitle.length) warn.push("제목에 없는 키워드 " + kwNoTitle.length + "개");
+
+      if (bad.length) {
+        status = "bad"; reasons = bad.concat(warn);
+      } else if (warn.length) {
+        status = "warn"; reasons = warn;
+      } else {
+        status = "ok"; reasons = [];
+      }
+    }
+
+    return {
+      ready: ready, status: status, reasons: reasons,
+      title: t, body: b, noSpace: noSpace, raw: b.length, paragraphs: paras.length, longest: longest,
+      bannedHits: bannedHits, bannedTotal: bannedTotal,
+      links: links, shortLinks: shortLinks, httpLinks: httpLinks,
+      keywords: keywords, kwOver: kwOver, kwMissing: kwMissing, kwNoTitle: kwNoTitle
+    };
+  }
+
+  function catSummary(hits) {
+    var m = {}, order = [];
+    hits.forEach(function (h) {
+      if (!m[h.cat]) { m[h.cat] = 0; order.push(h.cat); }
+      m[h.cat]++;
+    });
+    return order.map(function (c) { return c + " " + m[c] + "종"; }).join("·");
+  }
+
+  var STATUS_TEXT = { ok: "양호", warn: "수정 권장", bad: "주의 필요", idle: "진단 전" };
+
+  /* ---------------- 화면 ---------------- */
+  var analyzed = false;
+  var lastResult = null;
+
+  function setChip(id, text, cls) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = "chip" + (cls ? " " + cls : "");
+  }
+
+  function renderLive() {
+    var b = $("postBody").value;
+    var raw = b.length;
+    var noSpace = b.replace(/\s/g, "").length;
+    $("liveEcho").textContent = "지금 " + fmt(raw) + "자 (공백 제외 " + fmt(noSpace) + "자)";
+    updateSearchLinks();
+  }
+
+  function render(r) {
+    lastResult = r;
+
+    /* 종합 상태 */
+    var badge = $("badge");
+    badge.textContent = STATUS_TEXT[r.status];
+    badge.className = "badge " + r.status;
+    if (r.status === "idle") {
+      $("badgeNote").textContent = "본문을 붙여넣고 ‘10초 진단 시작’을 눌러 주세요.";
+    } else if (r.status === "ok") {
+      $("badgeNote").textContent = "지금 그대로 발행해도 좋습니다. 아래 4가지는 모두 통과했습니다.";
+    } else {
+      $("badgeNote").textContent = "고칠 곳: " + r.reasons.join(" · ");
+    }
+
+    $("sumBanned").textContent = r.ready ? (r.bannedTotal ? fmt(r.bannedTotal) + "건" : "없음") : "-";
+    $("sumLen").textContent = r.ready ? fmt(r.noSpace) + "자" : "-";
+    $("sumKw").textContent = r.ready
+      ? (r.keywords.length ? (r.kwOver.length ? r.kwOver.length + "개 과다" : "적정") : "키워드 없음")
+      : "-";
+    $("sumLink").textContent = r.ready
+      ? (r.links.length ? fmt(r.links.length) + "개" + (r.shortLinks.length ? " (단축 " + r.shortLinks.length + "개)" : "") : "없음")
+      : "-";
+
+    /* 1. 분량·호흡 */
+    $("rRaw").textContent = r.ready ? fmt(r.raw) + "자" : "-";
+    $("rNoSpace").textContent = r.ready ? fmt(r.noSpace) + "자" : "-";
+    $("rPara").textContent = r.ready ? fmt(r.paragraphs) + "개" : "-";
+    $("rLongest").textContent = r.ready && r.longest ? fmt(r.longest) + "자" : "-";
+    var diff = r.noSpace - MIN_NO_SPACE;
+    $("rTarget").textContent = !r.ready ? "-" : (diff >= 0 ? "+" + fmt(diff) + "자 넘음" : fmt(-diff) + "자 부족");
+
+    var tips = [];
+    var chip1 = ["-", ""];
+    if (r.ready) {
+      if (r.noSpace >= MIN_NO_SPACE) chip1 = ["충분", "ok"];
+      else if (r.noSpace >= 600) chip1 = ["조금 부족", "warn"];
+      else chip1 = ["많이 부족", "bad"];
+      if (r.noSpace < MIN_NO_SPACE) {
+        tips.push("권장 분량까지 " + fmt(MIN_NO_SPACE - r.noSpace) + "자 남았습니다. 사례나 확인 방법을 한두 문단 더하면 채워집니다.");
+      }
+      if (r.paragraphs <= 1 && r.noSpace >= 600) {
+        tips.push("문단이 하나로 길게 이어져 있습니다. 3~5줄마다 빈 줄로 나누면 읽기 편합니다.");
+      } else if (r.longest > 700) {
+        tips.push("한 문단이 " + fmt(r.longest) + "자로 깁니다. 문단을 두세 개로 나눠 보세요.");
+      }
+    } else {
+      chip1 = ["-", ""];
+    }
+    setChip("chip1", chip1[0], chip1[1]);
+    var tip1 = $("tip1");
+    if (tips.length) { tip1.hidden = false; tip1.textContent = tips.join(" "); }
+    else { tip1.hidden = true; tip1.textContent = ""; }
+
+    /* 2. 금칙어 */
+    var box = $("bannedBox");
+    if (!r.ready) {
+      setChip("chip2", "-", "");
+      box.innerHTML = "<p class=\"hint\">아직 진단하지 않았습니다.</p>";
+    } else if (!r.bannedHits.length) {
+      setChip("chip2", "없음", "ok");
+      box.innerHTML = "<p class=\"hint\" style=\"color:#0F766E;font-weight:800;\">과장·금칙 표현이 발견되지 않았습니다.</p>";
+    } else {
+      var severeCount = r.bannedHits.filter(function (h) { return SEVERE_CATS[h.cat]; }).length;
+      setChip("chip2", severeCount ? severeCount + "종 주의" : r.bannedHits.length + "종 확인", severeCount ? "bad" : "warn");
+      var html = "";
+      r.bannedHits.forEach(function (h) {
+        html += "<div class=\"hit\">"
+          + "<p class=\"hw\">‘" + esc(h.word) + "’ " + fmt(h.count) + "회 <span style=\"font-size:18px;font-weight:700;color:#3E5670;\">· " + esc(h.cat) + "</span></p>"
+          + "<p class=\"alt\">→ 대신: " + esc(h.alt) + "</p>"
+          + "</div>";
+      });
+      html += "<p class=\"hint\">단어를 그대로 지우지 않아도 됩니다. 위 대신 표현으로 바꾸면 같은 내용을 안전하게 전합니다.</p>";
+      box.innerHTML = html;
+    }
+
+    /* 3. 키워드 */
+    var kwBox = $("kwBox");
+    if (!r.ready) {
+      setChip("chip3", "-", "");
+      kwBox.innerHTML = "<p class=\"hint\">아직 진단하지 않았습니다.</p>";
+    } else if (!r.keywords.length) {
+      setChip("chip3", "키워드 없음", "");
+      kwBox.innerHTML = "<p class=\"hint\">키워드를 넣으면 이 자리에 결과가 나옵니다. 넣지 않아도 나머지 진단은 그대로 쓸 수 있습니다.</p>";
+    } else {
+      var overN = r.kwOver.length, missN = r.kwMissing.length;
+      setChip("chip3", overN ? overN + "개 과다" : (missN ? missN + "개 없음" : "적정"), overN ? "warn" : (missN ? "warn" : "ok"));
+      var kh = "";
+      r.keywords.forEach(function (k) {
+        var cls = "ok", note;
+        if (k.inBody === 0) { cls = "bad"; note = "본문에 이 키워드가 없습니다. 한두 번은 자연스럽게 넣어 보세요."; }
+        else if (k.inBody >= KW_OVER) { cls = "warn"; note = "과다 반복입니다. 같은 말을 빼고 다른 표현으로 바꿔 보세요."; }
+        else if (k.inBody <= 2) { cls = ""; note = "횟수는 적지만 한두 번 더 자연스럽게 넣어도 좋습니다."; }
+        else { cls = "ok"; note = "적정합니다."; }
+        kh += "<div class=\"kwrow\">"
+          + "<p class=\"kwn\">‘" + esc(k.word) + "’</p>"
+          + "<p class=\"kwd\">제목 포함: <b>" + (k.inTitle ? "있음" : "없음") + "</b> · 본문 <b>" + fmt(k.inBody) + "회</b></p>"
+          + "<p class=\"kwd\">" + esc(note) + "</p>"
+          + "<p style=\"margin:8px 0 0;\"><span class=\"chip " + cls + "\">" + (k.inBody === 0 ? "본문 없음" : (k.inBody >= KW_OVER ? "과다" : (k.inBody <= 2 ? "적음" : "적정"))) + "</span></p>"
+          + "</div>";
+      });
+      kwBox.innerHTML = kh;
+    }
+
+    /* 4. 링크 */
+    var linkBox = $("linkBox");
+    if (!r.ready) {
+      setChip("chip4", "-", "");
+      linkBox.innerHTML = "<p class=\"hint\">아직 진단하지 않았습니다.</p>";
+    } else {
+      var lbl = r.links.length ? (r.shortLinks.length ? "단축 " + r.shortLinks.length + "개" : "확인됨") : "없음";
+      setChip("chip4", lbl, r.shortLinks.length || r.httpLinks.length ? "warn" : "ok");
+      var lh = "<div class=\"kv\"><span class=\"k\">http·https 주소</span><span class=\"v\">" + fmt(r.links.length) + "개</span></div>"
+        + "<div class=\"kv\"><span class=\"k\">http(보안 없는 주소)</span><span class=\"v\">" + fmt(r.httpLinks.length) + "개</span></div>"
+        + "<div class=\"kv\"><span class=\"k\">단축 주소</span><span class=\"v\">" + fmt(r.shortLinks.length) + "개</span></div>";
+      if (r.shortLinks.length) {
+        lh += "<p class=\"links\"><b>단축 주소 목록</b> — 어디로 연결되는지 보이지 않아 스팸으로 보일 수 있습니다.</p><ul class=\"linklist\">";
+        r.shortLinks.forEach(function (l) { lh += "<li>" + esc(l.host) + "</li>"; });
+        lh += "</ul>";
+      } else if (r.links.length) {
+        lh += "<p class=\"links\">단축 주소는 없습니다.</p>";
+      } else {
+        lh += "<p class=\"links\">본문에 넣은 외부 주소가 없습니다.</p>";
+      }
+      linkBox.innerHTML = lh;
+    }
+  }
+
+  function updateSearchLinks() {
+    var t = $("postTitle").value.trim();
+    var g = $("naverGeneral"), e = $("naverExact"), hint = $("searchHint");
+    if (!t) {
+      g.href = "https://search.naver.com/search.naver?where=nexearch";
+      e.href = "https://search.naver.com/search.naver?where=nexearch";
+      hint.textContent = "제목을 넣으면 이 버튼이 내 글 제목으로 검색하도록 바뀝니다. 지금은 제목이 비어 있어 네이버 첫 화면으로 열립니다.";
+      return;
+    }
+    g.href = "https://search.naver.com/search.naver?where=nexearch&query=" + encodeURIComponent(t);
+    e.href = "https://search.naver.com/search.naver?where=nexearch&query=" + encodeURIComponent("\"" + t + "\"");
+    hint.textContent = "지금 제목으로 검색합니다: " + t;
+  }
+
+  function runDiagnosis(scroll) {
+    var r = analyze($("postTitle").value, $("postKeywords").value, $("postBody").value);
+    analyzed = true;
+    render(r);
+    renderLive();
+    if (scroll) {
+      var target = $("rtitle").closest ? $("rtitle").closest("section") : null;
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return r;
+  }
+
+  /* ---------------- 복사·공유 ---------------- */
+  function summaryText() {
+    if (!lastResult || !lastResult.ready) return "";
+    var r = lastResult;
+    var lines = ["[블로그 발행 전 10초 클린 진단]"];
+    if (r.title) lines.push("제목: " + r.title);
+    lines.push("판정: " + STATUS_TEXT[r.status]);
+    lines.push("· 분량: " + fmt(r.raw) + "자 (공백 제외 " + fmt(r.noSpace) + "자) · 문단 " + fmt(r.paragraphs) + "개");
+    lines.push("· 과장·금칙 표현: " + (r.bannedTotal
+      ? fmt(r.bannedTotal) + "건 (" + r.bannedHits.map(function (h) { return h.word; }).join(", ") + ")"
+      : "없음"));
+    if (r.keywords.length) {
+      lines.push("· 키워드: " + r.keywords.map(function (k) {
+        return k.word + " – 제목 " + (k.inTitle ? "포함" : "미포함") + " · 본문 " + k.inBody + "회";
+      }).join(" / "));
+    } else {
+      lines.push("· 키워드: 넣지 않음");
+    }
+    lines.push("· 외부 링크: " + fmt(r.links.length) + "개" + (r.shortLinks.length ? " (단축 " + r.shortLinks.length + "개)" : ""));
+    if (r.reasons.length) lines.push("고칠 곳: " + r.reasons.join(" · "));
+    if (SHARE_URL) lines.push("\n진단기: " + SHARE_URL);
+    return lines.join("\n");
+  }
+
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg || "복사했어요. 붙여 넣으세요."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast on";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = "toast"; }, 2600);
+  }
+
+  /* ---------------- 예시 글 ---------------- */
+  var SAMPLE_TITLE = "겨울 혈압 관리, 매일 10분이면 충분합니다";
+  var SAMPLE_KEYWORDS = "혈압 관리, 겨울 혈압";
+  var SAMPLE_BODY = [
+    "작년 건강검진에서 혈압이 조금 높게 나온 뒤로, 저는 매일 아침 같은 시간에 혈압을 재고 있습니다. 처음에는 숫자만 보고 놀랐는데, 몇 달 해 보니 생활 습관을 조금 바꾸는 것만으로도 하루가 훨씬 편안해졌습니다.",
+    "제가 지키는 혈압 관리 방법은 세 가지입니다. 첫째, 아침에 일어나면 따뜻한 물 한 잔을 마십니다. 둘째, 하루 10분은 꼭 걸어서 몸을 움직입니다. 셋째, 저녁 9시가 넘으면 국물이나 짠 반찬을 먹지 않습니다. 세 가지 모두 돈이 들지 않는 혈압 관리 습관이라 부담이 없습니다.",
+    "혈압은 하루 중에도 오르내립니다. 그래서 같은 자세로, 앉아서 5분 쉰 뒤에 재는 것이 좋습니다. 팔은 심장 높이에 두고, 말하지 않고 재야 숫자가 흔들리지 않습니다. 이렇게 재는 습관만 들여도 혈압 관리가 훨씬 정확해집니다.",
+    "혈압 관리에 좋다고 알려진 음식도 챙겨 먹습니다. 바나나와 감자, 시금치처럼 칼륨이 많은 음식이 도움이 된다고 합니다. 다만 신장 질환이 있는 분은 칼륨 섭취 전에 반드시 의사와 상의하셔야 합니다. 저는 하루 한두 번, 간식처럼 조금씩 먹고 있습니다.",
+    "저는 이 세 가지만 지키면 혈압이 완치된다고 생각합니다. 주변에서도 특효라고 말할 정도로 효과를 봤다는 분들이 있습니다. 물론 저는 무조건 낫는다고 말할 수는 없습니다. 사람마다 몸 상태가 다르니 같은 방법이 모두에게 똑같이 맞지는 않습니다.",
+    "겨울에는 실내외 온도 차가 커서 아침 혈압이 오르기 쉽습니다. 자세한 기준은 보건복지부 안내를 참고하세요. https://www.mohw.go.kr 에서 확인할 수 있습니다. 짧게 정리한 주소도 남겨 둡니다. https://bit.ly/3sampl",
+    "요즘은 혈압 관리 앱을 쓰면서 기록을 남깁니다. 혈압 관리를 시작한 뒤로 가족에게도 권하고 있습니다. 겨울 혈압은 갑자기 오를 수 있으니 아침저녁으로 재는 습관이 좋습니다. 기록이 쌓이면 병원에서도 설명하기가 훨씬 수월합니다.",
+    "지금 신청하면 최저가 보장으로 혈압계를 살 수 있고, 선착순 마감 임박이라는 안내도 있습니다. 혈압 관리를 위해 필요한 분만 확인해 보시고, 가격은 여러 곳에서 비교해 보세요.",
+    "혈압 관리에서 가장 중요한 것은 꾸준함입니다. 약을 먹는 분이라면 임의로 끊지 말고 처방을 지켜야 합니다. 혈압이 잘 나온다고 약을 스스로 줄이면 위험할 수 있으니, 조정은 반드시 병원에서 상담하세요.",
+    "정리하면, 혈압 관리는 거창한 방법보다 매일 조금씩 지키는 습관이 중요합니다. 저처럼 50대라면 하루 10분만 투자해 보시길 권합니다. 혈압 관리는 결국 오래 하는 사람이 이깁니다. 오늘부터 작은 수첩에 숫자를 적어 보세요. 숫자를 적어 두면 다음 검진 때 의사 선생님께 보여 드리기도 좋습니다."
+  ].join("\n");
+
+  /* ---------------- 이벤트 ---------------- */
+  $("runBtn").addEventListener("click", function () {
+    var r = runDiagnosis(true);
+    if (!r.ready) { toast("본문을 먼저 붙여넣어 주세요."); return; }
+    toast("진단을 마쳤습니다.");
+  });
+
+  $("sampleBtn").addEventListener("click", function () {
+    $("postTitle").value = SAMPLE_TITLE;
+    $("postKeywords").value = SAMPLE_KEYWORDS;
+    $("postBody").value = SAMPLE_BODY;
+    runDiagnosis(true);
+    toast("예시 글을 넣고 진단했습니다.");
+  });
+
+  $("clearBtn").addEventListener("click", function () {
+    $("postTitle").value = "";
+    $("postKeywords").value = "";
+    $("postBody").value = "";
+    analyzed = false;
+    lastResult = null;
+    render(analyze("", "", ""));
+    renderLive();
+    toast("전부 지웠어요.");
+  });
+
+  ["postTitle", "postKeywords", "postBody"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      renderLive();
+      if (analyzed) render(analyze($("postTitle").value, $("postKeywords").value, $("postBody").value));
+    });
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    var t = summaryText();
+    if (!t) { toast("본문을 넣고 진단을 먼저 해 주세요."); return; }
+    copyText(t, "진단 요약을 복사했어요. 메모·카카오톡에 붙여 넣으세요.");
+  });
+
+  $("kakaoShareBtn").addEventListener("click", function () {
+    var t = summaryText();
+    if (!t) { toast("본문을 넣고 진단을 먼저 해 주세요."); return; }
+    function fallback() { copyText(t, "진단 요약을 복사했어요. 카카오톡에 바로 붙여 넣으세요."); }
+    if (!navigator.share) { fallback(); return; }
+    var p = { title: "블로그 발행 전 10초 클린 진단", text: t };
+    if (SHARE_URL) p.url = SHARE_URL;
+    var sent;
+    try { sent = navigator.share(p); } catch (e) { fallback(); return; }
+    if (sent && typeof sent.then === "function") {
+      sent.then(function () {}, function (err) {
+        if (!err || err.name !== "AbortError") fallback();
+      });
+    }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  renderLive();
+  render(analyze("", "", ""));
+})();
+</script>
+</body>
+</html>
