@@ -297,6 +297,7 @@
       <label for="postKeywords">핵심 키워드 (선택)</label>
       <input id="postKeywords" type="text" enterkeyhint="next" autocomplete="off" placeholder="예: 혈압 관리, 겨울 혈압">
       <p class="hint">쉼표로 여러 개 넣을 수 있습니다. 이 키워드가 제목에 있는지, 본문에서 몇 번 나오는지 셉니다.</p>
+      <p class="hint"><b>핵심 키워드 1~2개 권장</b> — 여러 개를 넣어도 제목에 1개 이상 있거나 제목·본문에 모두 나오면 양호로 봅니다.</p>
     </div>
 
     <div class="field">
@@ -339,7 +340,7 @@
 
   <section class="card check" aria-labelledby="c2title">
     <div class="chead"><h2 id="c2title">금칙어·과장표현</h2><span class="chip" id="chip2">-</span></div>
-    <p class="lead">의료 단정, 과장 수익, 광고·스팸 표현을 제목과 본문에서 찾습니다.</p>
+    <p class="lead">의료 단정·과장 수익·광고·스팸 표현 <b id="bannedCount">21</b>종을 제목과 본문에서 찾습니다.</p>
     <div id="bannedBox">
       <p class="hint" id="bannedEmpty">아직 진단하지 않았습니다.</p>
     </div>
@@ -347,7 +348,7 @@
 
   <section class="card check" aria-labelledby="c3title">
     <div class="chead"><h2 id="c3title">핵심 키워드</h2><span class="chip" id="chip3">-</span></div>
-    <p class="lead">키워드가 제목에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 8회 이상은 과다 반복으로 봅니다.</p>
+    <p class="lead">키워드가 제목·본문에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 띄어쓰기가 달라도 같은 키워드로 세고, 8회 이상만 과다 반복으로 봅니다.</p>
     <div id="kwBox">
       <p class="hint" id="kwEmpty">키워드를 넣으면 이 자리에 결과가 나옵니다.</p>
     </div>
@@ -387,7 +388,7 @@
     <div class="formula">
       <p>· 분량: 공백 제외 1,000자 이상이면 충분</p>
       <p>· 금칙 표현: 의료 단정 · 과장 수익 · 광고 표현을 찾으면 알려 드림</p>
-      <p>· 키워드: 제목 포함 여부 + 본문 8회 이상이면 과다 반복</p>
+      <p>· 키워드: 띄어쓰기를 무시하고 셈 · 제목에 1개 이상 또는 제목·본문에 모두 나오면 양호, 본문 8회 이상만 과다 반복</p>
       <p>· 링크: 단축 주소·http 주소는 주의 표시</p>
     </div>
 
@@ -488,6 +489,16 @@
     return c;
   }
 
+  /* 키워드용: 띄어쓰기를 무시하고 비교한다. '부모님복용약'으로 넣어도 '부모님 복용약'을 찾는다. */
+  function squash(s) { return String(s == null ? "" : s).replace(/\s+/g, "").toLowerCase(); }
+  function countOccNoSpace(hay, needle) {
+    var h = squash(hay), n = squash(needle);
+    if (!n) return 0;
+    var c = 0, i = 0;
+    while ((i = h.indexOf(n, i)) !== -1) { c++; i += n.length; }
+    return c;
+  }
+
   function splitParagraphs(text) {
     var blocks = String(text).split(/\n\s*\n/).map(function (s) { return s.trim(); })
       .filter(function (s) { return s.length > 0; });
@@ -549,9 +560,9 @@
     var bannedHits = findBanned(both);
     var links = findLinks(b);
     var keywords = parseKeywords(keywordsRaw).map(function (k) {
-      var inBody = countOcc(b, k);
-      var inTitle = countOcc(t, k) > 0;
-      return { word: k, inBody: inBody, inTitle: inTitle };
+      var inBody = countOccNoSpace(b, k);
+      var inTitle = countOccNoSpace(t, k) > 0;
+      return { word: k, inBody: inBody, inTitle: inTitle, nowhere: (inBody === 0 && !inTitle) };
     });
 
     var bannedTotal = bannedHits.reduce(function (s, h) { return s + h.count; }, 0);
@@ -560,7 +571,8 @@
     var shortLinks = links.filter(function (l) { return l.short; });
     var httpLinks = links.filter(function (l) { return l.http; });
     var kwOver = keywords.filter(function (k) { return k.inBody >= KW_OVER; });
-    var kwMissing = keywords.filter(function (k) { return k.inBody === 0; });
+    var kwNowhere = keywords.filter(function (k) { return k.nowhere; });
+    var kwBodyMissing = keywords.filter(function (k) { return k.inBody === 0 && k.inTitle; });
     var kwNoTitle = keywords.filter(function (k) { return !k.inTitle; });
 
     var reasons = [];
@@ -580,8 +592,7 @@
       if (longest > 700) warn.push("한 문단 " + fmt(longest) + "자");
       else if (paras.length <= 1 && noSpace >= 600) warn.push("문단 1개로 길게 이어짐");
       if (kwOver.length) warn.push("키워드 과다 " + kwOver.map(function (k) { return "‘" + k.word + "’ " + k.inBody + "회"; }).join(", "));
-      if (kwMissing.length) warn.push("본문에 없는 키워드 " + kwMissing.length + "개");
-      if (kwNoTitle.length) warn.push("제목에 없는 키워드 " + kwNoTitle.length + "개");
+      if (kwNowhere.length) warn.push("제목·본문에 없는 키워드 " + kwNowhere.length + "개");
 
       if (bad.length) {
         status = "bad"; reasons = bad.concat(warn);
@@ -597,7 +608,7 @@
       title: t, body: b, noSpace: noSpace, raw: b.length, paragraphs: paras.length, longest: longest,
       bannedHits: bannedHits, bannedTotal: bannedTotal,
       links: links, shortLinks: shortLinks, httpLinks: httpLinks,
-      keywords: keywords, kwOver: kwOver, kwMissing: kwMissing, kwNoTitle: kwNoTitle
+      keywords: keywords, kwOver: kwOver, kwNowhere: kwNowhere, kwBodyMissing: kwBodyMissing, kwNoTitle: kwNoTitle
     };
   }
 
@@ -622,6 +633,15 @@
     el.className = "chip" + (cls ? " " + cls : "");
   }
 
+  /* 키워드 판정은 상단 요약과 상세 카드가 같은 문구를 쓰도록 한곳에서 만든다 */
+  function kwSummaryOf(r) {
+    if (!r.keywords || !r.keywords.length) return { text: "키워드 없음", cls: "" };
+    if (r.kwOver.length) return { text: r.kwOver.length + "개 과다", cls: "warn" };
+    if (r.kwNowhere.length) return { text: r.kwNowhere.length + "개 미포함", cls: "warn" };
+    if (r.kwBodyMissing.length) return { text: r.kwBodyMissing.length + "개 본문 없음", cls: "" };
+    return { text: "적정", cls: "ok" };
+  }
+
   function renderLive() {
     var b = $("postBody").value;
     var raw = b.length;
@@ -640,16 +660,14 @@
     if (r.status === "idle") {
       $("badgeNote").textContent = "본문을 붙여넣고 ‘10초 진단 시작’을 눌러 주세요.";
     } else if (r.status === "ok") {
-      $("badgeNote").textContent = "지금 그대로 발행해도 좋습니다. 아래 4가지는 모두 통과했습니다.";
+      $("badgeNote").textContent = "주요 주의 표현이 발견되지 않았습니다. 발행 전 전체 문맥을 한 번 더 확인해 주세요.";
     } else {
       $("badgeNote").textContent = "고칠 곳: " + r.reasons.join(" · ");
     }
 
     $("sumBanned").textContent = r.ready ? (r.bannedTotal ? fmt(r.bannedTotal) + "건" : "없음") : "-";
     $("sumLen").textContent = r.ready ? fmt(r.noSpace) + "자" : "-";
-    $("sumKw").textContent = r.ready
-      ? (r.keywords.length ? (r.kwOver.length ? r.kwOver.length + "개 과다" : "적정") : "키워드 없음")
-      : "-";
+    $("sumKw").textContent = r.ready ? kwSummaryOf(r).text : "-";
     $("sumLink").textContent = r.ready
       ? (r.links.length ? fmt(r.links.length) + "개" + (r.shortLinks.length ? " (단축 " + r.shortLinks.length + "개)" : "") : "없음")
       : "-";
@@ -702,7 +720,7 @@
           + "<p class=\"alt\">→ 대신: " + esc(h.alt) + "</p>"
           + "</div>";
       });
-      html += "<p class=\"hint\">단어를 그대로 지우지 않아도 됩니다. 위 대신 표현으로 바꾸면 같은 내용을 안전하게 전합니다.</p>";
+      html += "<p class=\"hint\">위 표현은 참고용 대체 표현입니다. 포털의 공식 기준이나 검색 노출을 보장하지 않으니, 발행 전 문맥에 맞는지 직접 확인해 주세요.</p>";
       box.innerHTML = html;
     }
 
@@ -715,20 +733,34 @@
       setChip("chip3", "키워드 없음", "");
       kwBox.innerHTML = "<p class=\"hint\">키워드를 넣으면 이 자리에 결과가 나옵니다. 넣지 않아도 나머지 진단은 그대로 쓸 수 있습니다.</p>";
     } else {
-      var overN = r.kwOver.length, missN = r.kwMissing.length;
-      setChip("chip3", overN ? overN + "개 과다" : (missN ? missN + "개 없음" : "적정"), overN ? "warn" : (missN ? "warn" : "ok"));
+      var ks = kwSummaryOf(r);
+      setChip("chip3", ks.text, ks.cls);
       var kh = "";
       r.keywords.forEach(function (k) {
-        var cls = "ok", note;
-        if (k.inBody === 0) { cls = "bad"; note = "본문에 이 키워드가 없습니다. 한두 번은 자연스럽게 넣어 보세요."; }
-        else if (k.inBody >= KW_OVER) { cls = "warn"; note = "과다 반복입니다. 같은 말을 빼고 다른 표현으로 바꿔 보세요."; }
-        else if (k.inBody <= 2) { cls = ""; note = "횟수는 적지만 한두 번 더 자연스럽게 넣어도 좋습니다."; }
-        else { cls = "ok"; note = "적정합니다."; }
+        var cls = "ok", note, tag;
+        if (k.nowhere) {
+          cls = "bad"; tag = "미포함";
+          note = "제목과 본문 모두에 이 키워드가 없습니다. 한두 번은 자연스럽게 넣어 보세요.";
+        } else if (k.inBody >= KW_OVER) {
+          cls = "warn"; tag = "과다";
+          note = "과다 반복입니다. 같은 말을 빼고 다른 표현으로 바꿔 보세요.";
+        } else if (k.inBody === 0) {
+          cls = "ok"; tag = "본문 미포함";
+          note = "제목에만 있고 본문에는 없습니다. 본문에도 한두 번 자연스럽게 넣어 보세요.";
+        } else if (k.inBody <= 2) {
+          cls = ""; tag = "적음";
+          note = "횟수는 적지만 한두 번 더 자연스럽게 넣어도 좋습니다.";
+        } else {
+          cls = "ok"; tag = "적정";
+          note = "적정합니다.";
+        }
         kh += "<div class=\"kwrow\">"
           + "<p class=\"kwn\">‘" + esc(k.word) + "’</p>"
           + "<p class=\"kwd\">제목 포함: <b>" + (k.inTitle ? "있음" : "없음") + "</b> · 본문 <b>" + fmt(k.inBody) + "회</b></p>"
           + "<p class=\"kwd\">" + esc(note) + "</p>"
-          + "<p style=\"margin:8px 0 0;\"><span class=\"chip " + cls + "\">" + (k.inBody === 0 ? "본문 없음" : (k.inBody >= KW_OVER ? "과다" : (k.inBody <= 2 ? "적음" : "적정"))) + "</span></p>"
+          + "<p style=\"margin:8px 0 0;\"><span class=\"chip " + cls + "\">" + tag + "</span>"
+          + ((!k.inTitle && !k.nowhere) ? "<span class=\"chip\" style=\"margin-left:8px;\">제목 미포함</span>" : "")
+          + "</p>"
           + "</div>";
       });
       kwBox.innerHTML = kh;
@@ -785,10 +817,14 @@
   }
 
   /* ---------------- 복사·공유 ---------------- */
-  function summaryText() {
+  var SHARE_TITLE = "블로그 발행 전 10초 클린 진단";
+  var SUMMARY_HEADER = "[" + SHARE_TITLE + "]";
+
+  /* 공유 시트용: 제목 헤더·진단기 주소는 넣지 않는다(공유 시트가 title·url을 따로 붙임) */
+  function summaryBody() {
     if (!lastResult || !lastResult.ready) return "";
     var r = lastResult;
-    var lines = ["[블로그 발행 전 10초 클린 진단]"];
+    var lines = [];
     if (r.title) lines.push("제목: " + r.title);
     lines.push("판정: " + STATUS_TEXT[r.status]);
     lines.push("· 분량: " + fmt(r.raw) + "자 (공백 제외 " + fmt(r.noSpace) + "자) · 문단 " + fmt(r.paragraphs) + "개");
@@ -804,8 +840,16 @@
     }
     lines.push("· 외부 링크: " + fmt(r.links.length) + "개" + (r.shortLinks.length ? " (단축 " + r.shortLinks.length + "개)" : ""));
     if (r.reasons.length) lines.push("고칠 곳: " + r.reasons.join(" · "));
-    if (SHARE_URL) lines.push("\n진단기: " + SHARE_URL);
     return lines.join("\n");
+  }
+
+  /* 복사용: 제목 헤더 1번 + 진단기 주소 1번(SHARE_URL이 있을 때만) */
+  function summaryText() {
+    var body = summaryBody();
+    if (!body) return "";
+    var out = SUMMARY_HEADER + "\n" + body;
+    if (SHARE_URL) out += "\n\n진단기: " + SHARE_URL;
+    return out;
   }
 
   function copyText(text, okMsg) {
@@ -895,11 +939,11 @@
   });
 
   $("kakaoShareBtn").addEventListener("click", function () {
-    var t = summaryText();
-    if (!t) { toast("본문을 넣고 진단을 먼저 해 주세요."); return; }
-    function fallback() { copyText(t, "진단 요약을 복사했어요. 카카오톡에 바로 붙여 넣으세요."); }
+    var body = summaryBody();
+    if (!body) { toast("본문을 넣고 진단을 먼저 해 주세요."); return; }
+    function fallback() { copyText(summaryText(), "진단 요약을 복사했어요. 카카오톡에 바로 붙여 넣으세요."); }
     if (!navigator.share) { fallback(); return; }
-    var p = { title: "블로그 발행 전 10초 클린 진단", text: t };
+    var p = { title: SHARE_TITLE, text: body };
     if (SHARE_URL) p.url = SHARE_URL;
     var sent;
     try { sent = navigator.share(p); } catch (e) { fallback(); return; }
@@ -911,6 +955,7 @@
   });
 
   /* ---------------- 시작 ---------------- */
+  $("bannedCount").textContent = fmt(BANNED.reduce(function (n, g) { return n + g.items.length; }, 0));
   renderLive();
   render(analyze("", "", ""));
 })();
