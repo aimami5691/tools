@@ -275,7 +275,7 @@
   <div class="inner">
     <span class="kicker">발행 전 10초 · 큰글씨 무료 도구</span>
     <h1>올리기 전 10초,<br>고칠 곳만 짚어 드립니다</h1>
-    <p>제목과 본문을 붙여넣으면 <b>분량·과장 표현·키워드 반복·외부 링크</b>를 한 번에 살펴보고, 발행 뒤에 할 교차 검색까지 이어 줍니다.</p>
+    <p>제목과 본문을 붙여넣으면 <b>분량·과장·주의 표현·키워드 반복·외부 링크</b>를 한 번에 살펴보고, 발행 뒤에 할 교차 검색까지 이어 줍니다.</p>
     <div class="stamp">
       <span>가입 없음</span><span>서버 저장 없음</span><span>큰글씨</span>
     </div>
@@ -359,7 +359,9 @@
 
   <section class="card check" aria-labelledby="c3title">
     <div class="chead"><h2 id="c3title">핵심 키워드</h2><span class="chip" id="chip3">-</span></div>
-    <p class="lead">키워드가 제목·본문에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 띄어쓰기가 달라도 같은 키워드로 세고, 과다 반복은 키워드마다 본문 8회 이상일 때로 봅니다 (참고 기준, 포털 공식 기준 아님).</p>
+    <p class="lead">키워드가 제목·본문에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 3자 이상 키워드는 띄어쓰기가 달라도 같은 키워드로 세고, 2자 이하 키워드(예: 이사)는 띄어쓰기까지 그대로 같을 때만 셉니다. 과다 반복은 키워드마다 본문 8회 이상일 때로 봅니다 (참고 기준, 포털 공식 기준 아님).</p>
+    <p class="hint">제목+본문 모두 포함 → 양호<br>제목만 있고 본문 0회 → 수정 권장(‘본문 미포함’)<br>본문에만 있고 제목 미포함 → 양호(‘제목 미포함’ 참고 표시)<br>제목·본문 모두 0회 → 수정 권장(‘미포함’)</p>
+    <p class="hint">여러 키워드를 넣으면 위 요약 카드에는 가장 주의가 필요한 상태(과다 &gt; 미포함 &gt; 본문 미포함 &gt; 적정 순)를 먼저 보여 드립니다.</p>
     <div id="kwBox">
       <p class="hint" id="kwEmpty">키워드를 넣으면 이 자리에 결과가 나옵니다.</p>
     </div>
@@ -375,8 +377,8 @@
 
   <div class="sharebar">
     <button type="button" class="btn share" id="copyBtn" style="margin-bottom:12px;">📋 진단 요약 복사하기</button>
-    <button type="button" class="btn kakao" id="kakaoShareBtn">💬 카카오톡으로 진단 요약 보내기</button>
-    <p class="sharehint">카카오톡 버튼을 누르면 휴대폰 공유 창이 열립니다. 공유 창이 열리지 않는 환경에서는 요약이 복사되니 카카오톡·문자에 붙여 넣으면 됩니다.</p>
+    <button type="button" class="btn kakao" id="kakaoShareBtn">💬 공유하기 (카카오톡 등)</button>
+    <p class="sharehint">공유 버튼을 누르면 휴대폰 공유 창이 열립니다. 공유 창이 열리지 않는 환경에서는 요약이 복사되니 카카오톡·문자에 붙여 넣으면 됩니다.</p>
     <p class="sharehint warnline">※ 요약에는 내가 쓴 글 제목이 함께 들어갑니다.</p>
   </div>
 
@@ -397,9 +399,13 @@
   <section class="card" aria-labelledby="s3title" style="margin-top:22px;">
     <h2 id="s3title"><span class="num" aria-hidden="true">3</span>이렇게 판정합니다</h2>
     <div class="formula">
-      <p>· 분량: 공백 제외 1,000자 이상이면 충분</p>
+      <p>· 분량: 공백 제외 1,000자 이상을 권장 기준(참고)으로 봅니다</p>
       <p>· 과장·주의 표현: 의료 단정 · 과장 수익 · 광고 표현을 찾으면 알려 드림</p>
-      <p>· 키워드: 띄어쓰기를 무시하고 셈 · 판정은 키워드마다 따로 · 제목과 본문에 모두 있어야 양호, 제목에만 있고 본문에 없으면 ‘본문 미포함’으로 수정 권장</p>
+      <p>· 키워드 기본: 판정은 키워드마다 따로 · 3자 이상은 띄어쓰기를 무시하고, 2자 이하는 띄어쓰기까지 그대로 같을 때만 셈</p>
+      <p>· 키워드 ① 제목+본문 모두 포함 → 양호</p>
+      <p>· 키워드 ② 제목만 있고 본문 0회 → 수정 권장 (‘본문 미포함’)</p>
+      <p>· 키워드 ③ 본문에만 있고 제목 미포함 → 양호 (‘제목 미포함’ 참고 표시)</p>
+      <p>· 키워드 ④ 제목·본문 모두 0회 → 수정 권장 (‘미포함’)</p>
       <p>· 키워드 과다: 키워드별 본문 8회 이상 (참고 기준, 포털 공식 기준 아님)</p>
       <p>· 링크: 단축 주소·http(보안 없는 주소)는 주의 표시</p>
     </div>
@@ -410,7 +416,7 @@
         <p>검색으로 사람이 들어오는 글은 <b>읽기 편한 분량과 문단</b>이 먼저입니다. 1,000자도 안 되는 글은 내용이 얇아 보이기 쉽고, 한 문단이 화면을 넘게 이어지면 끝까지 읽히지 않습니다.</p>
         <ul>
           <li><b>의료 단정</b> — “완치”, “무조건 낫” 같은 표현은 건강 정보에서 가장 위험합니다. 사실과 달라도 단정하면 글의 신뢰가 무너집니다.</li>
-          <li><b>과장 수익</b> — “확정 수익”, “원금 보장” 같은 투자·수익 보장 표현은 오인 소지가 있어 심사에서 문제될 수 있습니다.</li>
+          <li><b>과장 수익</b> — “확정 수익”, “원금 보장” 같은 투자·수익 보장 표현은 오인 소지가 있어 표시·광고 관련 법령이나 플랫폼 정책에 따라 문제될 수 있습니다.</li>
           <li><b>광고 표현</b> — “최저가 보장”, “선착순 마감 임박”은 광고성 글로 보이게 합니다.</li>
           <li><b>단축 주소</b> — 어디로 연결되는지 보이지 않아 신뢰를 주기 어렵습니다.</li>
         </ul>
@@ -426,7 +432,7 @@
   </section>
 
   <div class="disclaimer">
-    본 진단기는 참고용 보조 도구입니다. 주의 표현 목록은 대표적인 표현만 담았으므로, 목록에 없다고 안전한 표현은 아닙니다. 협찬·원고료·제휴(쿠팡파트너스 등) 대가성 표기는 본 도구에서 검사하지 않으므로 별도로 확인해 주세요.
+    본 진단기는 참고용 보조 도구입니다. 본 도구의 안내와 대체 표현은 참고용이며 법률 자문이 아닙니다. 주의 표현 목록은 대표적인 표현만 담았으므로, 목록에 없다고 안전한 표현은 아닙니다. 협찬·원고료·제휴(쿠팡파트너스 등) 대가성 표기는 본 도구에서 검사하지 않으므로 별도로 확인해 주세요.
     <span>최종 판단과 발행은 글쓴이가 합니다. 의료·금융 내용은 해당 기관의 공식 안내를 함께 확인해 주세요.</span>
   </div>
 
@@ -615,9 +621,12 @@
     var bannedHits = findBanned(t, b);
     var links = findLinks(b);
     var keywords = parseKeywords(keywordsRaw).map(function (k) {
-      var inBody = countOccNoSpace(b, k);
-      var inTitle = countOccNoSpace(t, k) > 0;
-      return { word: k, inBody: inBody, inTitle: inTitle, nowhere: (inBody === 0 && !inTitle) };
+      /* 2자 이하 짧은 키워드는 띄어쓰기를 무시하면 엉뚱한 글자에 걸린다(예: '이사' ↔ '이 사람').
+         그래서 2자 이하는 원문 그대로, 3자 이상만 띄어쓰기를 무시하고 센다. */
+      var shortKw = squash(k).length <= 2;
+      var inBody = shortKw ? countOcc(b, k) : countOccNoSpace(b, k);
+      var inTitle = shortKw ? countOcc(t, k) > 0 : countOccNoSpace(t, k) > 0;
+      return { word: k, inBody: inBody, inTitle: inTitle, shortKw: shortKw, nowhere: (inBody === 0 && !inTitle) };
     });
 
     var bannedTotal = bannedHits.reduce(function (s, h) { return s + h.count; }, 0);
