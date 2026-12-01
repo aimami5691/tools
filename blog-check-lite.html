@@ -173,6 +173,8 @@
   .chip.warn{background:var(--warn-bg);color:var(--warn);border-color:#E0A64B;}
   .chip.bad{background:var(--danger-bg);color:var(--danger);border-color:#E7A9A3;}
 
+  .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;}
+  .chead h2{margin:0;}
   .check .rows{border-top:1px solid var(--line);margin-top:6px;}
   .check .kv{border-bottom:1px solid #EFF3F7;color:var(--navy);}
   .check .kv .k{color:var(--sub);}
@@ -319,7 +321,7 @@
   </section>
 
   <section class="card check" aria-labelledby="c1title">
-    <h2 id="c1title">분량·호흡<span class="chip" id="chip1">-</span></h2>
+    <div class="chead"><h2 id="c1title">분량·호흡</h2><span class="chip" id="chip1">-</span></div>
     <div class="rows">
       <div class="kv"><span class="k">전체 글자수 (공백 포함)</span><span class="v" id="rRaw">-</span></div>
       <div class="kv"><span class="k">공백 제외 글자수</span><span class="v" id="rNoSpace">-</span></div>
@@ -331,7 +333,7 @@
   </section>
 
   <section class="card check" aria-labelledby="c2title">
-    <h2 id="c2title">금칙어·과장표현<span class="chip" id="chip2">-</span></h2>
+    <div class="chead"><h2 id="c2title">금칙어·과장표현</h2><span class="chip" id="chip2">-</span></div>
     <p class="lead">의료 단정, 과장 수익, 광고·스팸 표현을 제목과 본문에서 찾습니다.</p>
     <div id="bannedBox">
       <p class="hint" id="bannedEmpty">아직 진단하지 않았습니다.</p>
@@ -339,7 +341,7 @@
   </section>
 
   <section class="card check" aria-labelledby="c3title">
-    <h2 id="c3title">핵심 키워드<span class="chip" id="chip3">-</span></h2>
+    <div class="chead"><h2 id="c3title">핵심 키워드</h2><span class="chip" id="chip3">-</span></div>
     <p class="lead">키워드가 제목에 들어갔는지, 본문에서 몇 번 나오는지 셉니다. 8회 이상은 과다 반복으로 봅니다.</p>
     <div id="kwBox">
       <p class="hint" id="kwEmpty">키워드를 넣으면 이 자리에 결과가 나옵니다.</p>
@@ -347,7 +349,7 @@
   </section>
 
   <section class="card check" aria-labelledby="c4title">
-    <h2 id="c4title">외부 링크<span class="chip" id="chip4">-</span></h2>
+    <div class="chead"><h2 id="c4title">외부 링크</h2><span class="chip" id="chip4">-</span></div>
     <p class="lead">본문에 넣은 http·https 주소를 세고, 단축 주소가 있으면 따로 알려 드립니다.</p>
     <div id="linkBox">
       <p class="hint" id="linkEmpty">아직 진단하지 않았습니다.</p>
