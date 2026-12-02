@@ -42,9 +42,15 @@ button{font:inherit;cursor:pointer}
 .card h3{font-size:26px;margin:0 0 8px}
 .when{display:inline-block;background:var(--ac);color:var(--acink);border-radius:999px;padding:4px 16px;font-size:24px;font-weight:700;margin-bottom:10px}
 ul.ck{list-style:none;margin:0;padding:0}
-ul.ck li{padding:10px 0 10px 44px;position:relative;border-top:1px solid var(--line);font-size:24px;line-height:1.55}
+ul.ck li{border-top:1px solid var(--line)}
 ul.ck li:first-child{border-top:0}
-ul.ck li:before{content:"";position:absolute;left:0;top:16px;width:26px;height:26px;border:3px solid var(--ac);border-radius:6px}
+.ckbtn{display:flex;align-items:flex-start;gap:14px;width:100%;min-height:64px;padding:12px 8px 12px 0;margin:0;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:24px;line-height:1.5;text-align:left}
+.ckbtn:focus-visible{outline:4px solid var(--ac);outline-offset:2px}
+.ckbtn .box{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-top:2px;border:3px solid var(--ac);border-radius:7px;background:transparent;color:transparent;font-size:24px;font-weight:900;line-height:1}
+.ckbtn .box:after{content:"✓"}
+.ckbtn .txt{flex:1 1 auto;transition:opacity .15s}
+.ckbtn[aria-checked="true"] .box{background:#0F766E;border-color:#0F766E;color:#FFFFFF}
+.ckbtn[aria-checked="true"] .txt{opacity:.62}
 .sum{font-size:24px;color:var(--sub);line-height:1.6}
 .sum b{color:var(--ink)}
 textarea{width:100%;min-height:240px;font:inherit;font-size:24px;line-height:1.55;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
@@ -171,7 +177,7 @@ function groupHTML(items){
   var h="";
   for (var j=0;j<order.length;j++){
     h += '<div class="card"><span class="when">'+order[j]+'</span><ul class="ck">';
-    for (var k=0;k<map[order[j]].length;k++) h += '<li>'+map[order[j]][k]+'</li>';
+    for (var k=0;k<map[order[j]].length;k++) h += '<li><button type="button" class="ckbtn" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"></span><span class="txt">'+map[order[j]][k]+'</span></button></li>';
     h += '</ul></div>';
   }
   return h;
@@ -202,6 +208,10 @@ function result(){
   h += '<button class="back noprint" id="rs">처음부터 다시 하기</button>';
   h += '<footer class="noprint"><div class="brand">라이프나침반</div>생활 속 일을 1분 안에 정리하는 무료 점검표</footer>';
   app.innerHTML = h;
+  var cks = app.querySelectorAll(".ckbtn");
+  for (var ci=0;ci<cks.length;ci++) cks[ci].onclick = function(){
+    this.setAttribute("aria-checked", this.getAttribute("aria-checked")==="true" ? "false" : "true");
+  };
   document.getElementById("rs").onclick = function(){ step = 0; intro(); window.scrollTo(0,0); };
   document.getElementById("pr").onclick = function(){ window.print(); };
   document.getElementById("cp").onclick = function(){
