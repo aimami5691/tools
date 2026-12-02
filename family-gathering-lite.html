@@ -101,15 +101,14 @@ function legacyCopy(t){
   document.body.removeChild(ta);
   return ok;
 }
-function copyText(t, okMsg){
+function copyText(t, okMsg, failMsg){
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ legacyCopy(t); toast(okMsg); });
+      navigator.clipboard.writeText(t).then(function(){ toast(okMsg); }, function(){ toast(legacyCopy(t) ? okMsg : failMsg); });
       return;
     }
   } catch(e){}
-  legacyCopy(t);
-  toast(okMsg);
+  toast(legacyCopy(t) ? okMsg : failMsg);
 }
 
 function head(){
@@ -207,19 +206,19 @@ function result(){
   document.getElementById("pr").onclick = function(){ window.print(); };
   document.getElementById("cp").onclick = function(){
     var t = plain(items), out = document.getElementById("out");
-    out.innerHTML = '<p class="sum">복사했어요. 카톡에 붙여넣으세요. 안 되면 아래 글을 길게 눌러 복사하세요.</p><textarea id="ta" readonly></textarea>';
+    out.innerHTML = '<p class="sum">자동 복사가 안 되면 아래 글을 길게 눌러 복사하세요.</p><textarea id="ta" readonly></textarea>';
     var ta = document.getElementById("ta"); ta.value = t;
-    copyText(t, "복사했어요. 카톡에 붙여넣으세요.");
+    copyText(t, "복사했어요. 카톡에 붙여넣으세요.", "자동 복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요.");
   };
   document.getElementById("ks").onclick = function(){
     var payload = { title:"부모님 가족모임 준비 점검표", text:"8가지만 누르면 준비 순서와 가구당 부담 금액이 나와요.", url:PAGE_URL };
-    if (!navigator.share){ copyText(payload.title+"\n"+payload.text+"\n"+PAGE_URL, "공유 창이 안 열려 복사했어요. 카톡에 붙여넣으세요."); return; }
+    var shareText = payload.title+"\n"+payload.text+"\n"+PAGE_URL;
+    function fb(){ copyText(shareText, "공유 창이 안 열려 복사했어요. 카톡에 붙여넣으세요.", "공유 창도 복사도 열리지 않았어요. 위의 ‘카톡에 붙여넣을 글 만들기’를 눌러 주세요."); }
+    if (!navigator.share){ fb(); return; }
     var sent;
-    try { sent = navigator.share(payload); } catch(e){ copyText(payload.title+"\n"+payload.text+"\n"+PAGE_URL, "공유 창이 안 열려 복사했어요. 카톡에 붙여넣으세요."); return; }
+    try { sent = navigator.share(payload); } catch(e){ fb(); return; }
     if (sent && typeof sent.then === "function"){
-      sent.then(function(){}, function(err){
-        if (!err || err.name !== "AbortError") copyText(payload.title+"\n"+payload.text+"\n"+PAGE_URL, "공유 창이 안 열려 복사했어요. 카톡에 붙여넣으세요.");
-      });
+      sent.then(function(){}, function(err){ if (!err || err.name !== "AbortError") fb(); });
     }
   };
 }
