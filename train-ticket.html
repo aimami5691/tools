@@ -97,17 +97,19 @@
   /* ── 단계 ── */
   ol.steps{list-style:none;margin:0;padding:0;counter-reset:none;}
   ol.steps li{
-    position:relative;padding:16px 58px 16px 0;border-top:2px dashed var(--line);
+    position:relative;padding:18px 48px 18px 50px;border-top:2px dashed var(--line);
   }
-  ol.steps li:first-child{border-top:0;padding-top:6px;}
+  ol.steps li:first-child{border-top:0;padding-top:8px;}
   ol.steps .num{
-    display:inline-flex;align-items:center;justify-content:center;
+    position:absolute;left:0;top:16px;
+    display:flex;align-items:center;justify-content:center;
     width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;
-    font-size:20px;font-weight:900;margin-right:10px;vertical-align:top;
+    font-size:20px;font-weight:900;
   }
+  ol.steps li:first-child .num{top:6px;}
   ol.steps h3{
     margin:0 0 4px;font-size:20px;line-height:1.42;font-weight:800;color:var(--navy);
-    display:inline;vertical-align:top;
+    display:block;
   }
   ol.steps p{margin:6px 0 0;font-size:18px;color:var(--sub);line-height:1.62;}
   ol.steps p b{color:var(--text);}
