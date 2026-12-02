@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2342">
+<link rel="canonical" href="https://aimami5691.github.io/tools/train-ticket.html">
+<title>부모님 기차표 전달하는 법 (코레일+ 전달하기·역 창구) 큰글씨 안내</title>
+<meta name="description" content="부모님 기차표를 대신 예매했다면 사진이 아니라 코레일+ 공식 '전달하기'로 보내세요. 카카오톡·문자 링크로 보내는 7단계, 앱이 없거나 폴더폰일 때 역 창구 발권, 캡처가 안 되는 이유까지 큰글씨로 정리했습니다.">
+<meta property="og:title" content="부모님 기차표, 사진으로 보내면 안 됩니다">
+<meta property="og:description" content="코레일+ 전달하기 7단계 · 역 창구 종이 승차권 · 폴더폰일 때 방법">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aimami5691.github.io/tools/train-ticket.html">
+<style>
+  :root{
+    color-scheme:light;
+    --navy:#0F2342;
+    --navy2:#173A63;
+    --teal:#0D7A6F;
+    --teal-d:#0A5F57;
+    --teal-l:#E4F3F0;
+    --cream:#FDF8EF;
+    --card:#FFFFFF;
+    --line:#E0D8C6;
+    --text:#12283D;
+    --sub:#3E5670;
+    --warn-bg:#FFF4E2;
+    --warn-line:#DC9B33;
+    --danger:#9E2A1E;
+    --danger-bg:#FDEDEA;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:19px;
+    line-height:1.7;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px 56px;}
+
+  header.hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+    color:#fff;
+    padding:26px 16px 30px;
+  }
+  header.hero .inner{max-width:480px;margin:0 auto;}
+  .kicker{
+    display:inline-block;font-size:18px;font-weight:700;color:#9FE8E2;
+    border:2px solid rgba(159,232,226,.45);border-radius:999px;padding:4px 14px;margin-bottom:12px;
+  }
+  h1{font-size:29px;line-height:1.36;margin:0 0 12px;font-weight:800;letter-spacing:-0.02em;}
+  h1 .hl{color:#9FE8E2;}
+  .hero p{margin:0;font-size:19px;color:#D8E6F2;line-height:1.62;}
+  .hero p b{color:#fff;}
+  .hero .stamp{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  .hero .stamp span{
+    font-size:18px;font-weight:700;background:rgba(255,255,255,.12);
+    border-radius:10px;padding:6px 12px;color:#fff;
+  }
+
+  section{margin-top:26px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 18px;
+  }
+  .card + .card{margin-top:16px;}
+  h2{
+    font-size:23px;line-height:1.4;margin:0 0 6px;font-weight:800;color:var(--navy);
+    letter-spacing:-0.02em;
+  }
+  h2 .stepno{
+    display:inline-block;vertical-align:middle;font-size:18px;font-weight:900;
+    color:#fff;background:var(--teal);border-radius:10px;padding:3px 11px;margin-right:8px;
+  }
+  .lead{margin:0 0 14px;font-size:18px;color:var(--sub);line-height:1.62;}
+
+  /* ── 3가지 방법 ── */
+  .m{border:2px solid var(--line);border-radius:18px;background:#fff;padding:18px 16px;margin-top:14px;}
+  .m.pick{border-color:#9ED9D1;background:#F4FBFA;}
+  .m .tag{
+    display:inline-block;font-size:18px;font-weight:900;color:#fff;background:var(--navy);
+    border-radius:10px;padding:3px 11px;margin-bottom:10px;
+  }
+  .m.pick .tag{background:var(--teal);}
+  .m h3{margin:0 0 4px;font-size:22px;line-height:1.36;font-weight:800;color:var(--navy);}
+  .m .best{display:inline-block;font-size:18px;font-weight:800;color:#8A4B00;margin:0 0 10px;}
+  .m dl{margin:10px 0 0;padding:0;}
+  .m dt{font-size:18px;font-weight:800;color:var(--teal-d);margin-top:10px;}
+  .m dd{margin:2px 0 0;font-size:18px;color:var(--sub);line-height:1.6;}
+
+  /* ── 단계 ── */
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:none;}
+  ol.steps li{
+    position:relative;padding:16px 58px 16px 0;border-top:2px dashed var(--line);
+  }
+  ol.steps li:first-child{border-top:0;padding-top:6px;}
+  ol.steps .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:20px;font-weight:900;margin-right:10px;vertical-align:top;
+  }
+  ol.steps h3{
+    margin:0 0 4px;font-size:20px;line-height:1.42;font-weight:800;color:var(--navy);
+    display:inline;vertical-align:top;
+  }
+  ol.steps p{margin:6px 0 0;font-size:18px;color:var(--sub);line-height:1.62;}
+  ol.steps p b{color:var(--text);}
+  .tick{position:absolute;top:12px;right:0;display:block;}
+  .tick input{
+    width:30px;height:30px;margin:0;accent-color:#0D7A6F;cursor:pointer;
+  }
+  .prog{
+    margin:0 0 12px;font-size:18px;font-weight:800;color:var(--teal-d);
+    background:var(--teal-l);border:2px solid #B8E5E1;border-radius:12px;padding:10px 14px;
+  }
+
+  /* ── 주의 ── */
+  .warn{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:18px;padding:18px 16px;}
+  .warn h2{color:#7A4400;}
+  .warn ol{margin:10px 0 0;padding-left:24px;}
+  .warn li{font-size:18px;line-height:1.66;color:#4A3406;margin:10px 0;}
+  .warn li b{color:#3A2702;}
+
+  .no-login{
+    background:var(--danger-bg);border:2px solid #E0A29A;border-radius:16px;
+    padding:16px;margin-top:14px;
+  }
+  .no-login h3{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--danger);line-height:1.4;}
+  .no-login p{margin:0;font-size:18px;color:#5C1F17;line-height:1.64;}
+
+  /* ── 질문 ── */
+  .q{border:2px solid var(--line);border-radius:16px;background:#fff;padding:16px;margin-top:12px;}
+  .q h3{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--navy);line-height:1.5;}
+  .q p{margin:0;font-size:18px;color:var(--sub);line-height:1.64;}
+  .q p b{color:var(--text);}
+
+  /* ── 버튼 ── */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    border:0;border-radius:16px;font-family:inherit;font-weight:800;cursor:pointer;
+    text-decoration:none;text-align:center;
+  }
+  .btn.kakao{
+    background:#FEE500;color:#191600;border:2px solid #E5C100;
+    min-height:64px;font-size:20px;line-height:1.35;padding:14px;margin-bottom:12px;
+  }
+  .btn.kakao:active{background:#F2D900;}
+  .btn.copy{
+    background:#fff;color:var(--teal-d);border:2px solid var(--teal);
+    min-height:60px;font-size:19px;line-height:1.35;padding:12px;
+  }
+  .btn.copy:active{background:var(--teal-l);}
+  .btn:focus-visible{outline:4px solid var(--navy);outline-offset:3px;}
+
+  /* ── 유료 안내 ── */
+  .kit{
+    background:#F4FBFA;border:2px solid #9ED9D1;border-radius:20px;padding:20px 18px;
+  }
+  .kit .k{font-size:18px;font-weight:800;color:var(--teal-d);margin:0 0 8px;}
+  .kit h2{font-size:22px;margin:0 0 10px;}
+  .kit p{margin:0 0 16px;font-size:18px;color:var(--sub);line-height:1.64;}
+  .kit a{
+    display:block;background:var(--navy);color:#fff;border-radius:16px;
+    padding:16px 14px;font-size:19px;font-weight:800;line-height:1.45;text-align:center;
+    text-decoration:none;
+  }
+  .kit a small{display:block;font-size:18px;font-weight:700;color:#BFD4E8;margin-top:4px;}
+
+  .src{margin-top:22px;padding:14px 16px;background:#fff;border:1px dashed var(--line);border-radius:14px;}
+  .src p{margin:0;font-size:18px;color:var(--sub);line-height:1.6;}
+
+  footer{margin-top:26px;border-top:2px solid var(--line);padding-top:20px;text-align:center;font-size:18px;color:var(--sub);line-height:1.7;}
+  footer .brand{font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-0.02em;}
+  footer a{color:var(--teal-d);font-weight:700;}
+
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+    background:#0F2342;color:#fff;font-size:18px;font-weight:700;line-height:1.45;
+    padding:14px 18px;border-radius:14px;max-width:92vw;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:60;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부모님이 폴더폰인데 기차표를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"코레일+ 전달하기에서 문자(SMS)를 고르면 부모님 휴대폰으로 승차권 링크가 갑니다. 폴더폰에서 링크 화면이 열리지 않으면, 문자로 받은 예매번호와 비밀번호를 가지고 역 매표창구에서 종이 승차권으로 발권받으면 됩니다."}},{"@type":"Question","name":"기차표 캡처 사진을 보내면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"코레일은 캡처하거나 복사한 승차권을 유효한 승차권으로 보지 않습니다. 캡처 이미지로 타면 승차권 미소지로 부가운임을 받을 수 있어, 공식 전달하기나 역 창구 발권을 이용해야 합니다."}},{"@type":"Question","name":"자녀 아이디로 부모님 휴대폰에 로그인해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"권하지 않습니다. 표가 자녀 계정에 남아 검표할 때 본인 확인이 되지 않고 부정승차로 오해받을 수 있으며, 계정 비밀번호도 부모님 휴대폰에 남습니다. 코레일+ 전달하기로 표만 보내는 방법을 쓰세요."}},{"@type":"Question","name":"SRT 표도 같은 방법으로 보내나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 9월 1일부터 수서 출발 열차도 KTX 표로 코레일+에서 예매하므로 코레일+ 전달하기를 쓰면 됩니다. 2026년 8월 31일까지 SRT앱에서 산 표만 SRT앱 선물하기 대상이며, 선물한 표는 회수할 수 없습니다."}}]}</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <span class="kicker">부모님 기차표 · 2026년 12월 기준</span>
+    <h1>부모님 기차표,<br><span class="hl">사진으로 보내면</span><br>안 됩니다</h1>
+    <p>코레일 공식 <b>전달하기</b>로 보내면 부모님 휴대폰에서 <b>진짜 표</b>가 열립니다.<br>앱이 없어도, 폴더폰이어도 방법이 있습니다.</p>
+    <div class="stamp">
+      <span>코레일+ 기준</span>
+      <span>7단계</span>
+      <span>큰글씨</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>한눈에 보는 3가지 방법</h2>
+    <p class="lead">부모님 상황에 맞는 하나만 고르시면 됩니다.</p>
+
+    <div class="m pick">
+      <span class="tag">① 카카오톡·문자</span>
+      <h3>링크로 보내기</h3>
+      <p class="best">가장 쉽습니다 · 대부분 이 방법</p>
+      <dl>
+        <dt>준비물</dt>
+        <dd>자녀분의 코레일+ 회원 계정과 결제</dd>
+        <dt>부모님이 하실 일</dt>
+        <dd>카카오톡이나 문자에 온 링크를 누르기만 하면 됩니다. 앱 설치, 회원가입 필요 없습니다.</dd>
+      </dl>
+    </div>
+
+    <div class="m">
+      <span class="tag">② 코레일+ 앱</span>
+      <h3>앱으로 받기</h3>
+      <p class="best">부모님이 코레일+를 쓰실 때</p>
+      <dl>
+        <dt>준비물</dt>
+        <dd>부모님의 코레일+ 회원 계정. 회원이 아니면 이름·전화번호와 5자리 비밀번호로 받습니다.</dd>
+        <dt>부모님이 하실 일</dt>
+        <dd>앱 아래 <b>나의 티켓</b>에서 받은 표를 확인합니다.</dd>
+      </dl>
+    </div>
+
+    <div class="m">
+      <span class="tag">③ 역 창구</span>
+      <h3>종이 승차권으로 받기</h3>
+      <p class="best">폰이 없거나 앱이 어려울 때</p>
+      <dl>
+        <dt>준비물</dt>
+        <dd>문자로 받은 예매번호와 비밀번호, 신분증</dd>
+        <dt>부모님이 하실 일</dt>
+        <dd>역 매표창구에 예매번호와 비밀번호를 말하고 신분증을 보여 주면 종이 승차권을 받습니다.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card" id="steps">
+    <h2><span class="stepno">①</span>카카오톡·문자로 보내기</h2>
+    <p class="lead">위에서부터 그대로 따라 하시고, 끝난 단계는 오른쪽 네모를 눌러 표시해 두세요.</p>
+    <p class="prog" id="prog">7단계 중 0개 완료</p>
+
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>코레일+ 앱을 최신으로</h3>
+        <p>2026년 10월 21일부터 옛 <b>코레일톡</b>은 멈췄습니다. 앱스토어에서 <b>코레일+</b>로 업데이트하거나 새로 설치하세요.</p>
+        <label class="tick"><input type="checkbox" data-k="s1" aria-label="1단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>부모님 표를 내 계정으로 예매</h3>
+        <p>반드시 <b>결제(발권) 완료</b>까지 해야 합니다. 예약만 된 표는 전달할 수 없습니다. 입석·자유석은 전달이 안 되니 좌석을 지정해 예매하세요.</p>
+        <label class="tick"><input type="checkbox" data-k="s2" aria-label="2단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>'나의 티켓'에서 표를 열고 전달하기</h3>
+        <p>표 아래쪽의 <b>전달하기</b> 버튼을 누릅니다. 결제 화면에서 미리 보낼 수도 있습니다.</p>
+        <label class="tick"><input type="checkbox" data-k="s3" aria-label="3단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <h3>카카오톡 또는 문자를 고르기</h3>
+        <p>부모님이 카카오톡을 쓰시면 <b>카카오톡</b>, 안 쓰시면 <b>문자(SMS)</b>를 고릅니다.</p>
+        <label class="tick"><input type="checkbox" data-k="s4" aria-label="4단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">5</span>
+        <h3>받는 분 이름과 휴대폰번호 입력</h3>
+        <p>번호를 한 칸이라도 잘못 넣으면 표가 엉뚱한 사람에게 갑니다. 부모님께 전화해 <b>번호를 소리 내어 확인</b>한 뒤 전송하세요.</p>
+        <label class="tick"><input type="checkbox" data-k="s5" aria-label="5단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">6</span>
+        <h3>카카오톡이 열리면 보낼 사람 고르고 '확인'</h3>
+        <p>카카오톡이 자동으로 열립니다. 여기서 <b>받을 사람을 고르고 확인까지</b> 눌러야 전달이 끝납니다. 이 화면을 그냥 닫으면 전달되지 않습니다.</p>
+        <label class="tick"><input type="checkbox" data-k="s6" aria-label="6단계 완료 표시"></label>
+      </li>
+      <li>
+        <span class="num">7</span>
+        <h3>부모님과 통화하며 표가 열리는지 확인</h3>
+        <p>링크를 눌러 <b>날짜·출발역·출발시각·호차·좌석</b>이 맞는지 같이 읽어 보세요. 여기까지 해 두면 역에서 헤매지 않습니다.</p>
+        <label class="tick"><input type="checkbox" data-k="s7" aria-label="7단계 완료 표시"></label>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="stepno">②</span>앱으로 받으실 때</h2>
+    <p class="lead">부모님이 코레일+를 쓰시는 경우입니다.</p>
+    <div class="m" style="margin-top:0">
+      <h3>회원으로 받은 경우</h3>
+      <p style="font-size:18px;color:var(--sub);margin:6px 0 0;line-height:1.62">부모님 계정으로 로그인하면 앱 아래 <b>나의 티켓</b>에 받은 표가 그대로 나타납니다.</p>
+    </div>
+    <div class="m">
+      <h3>비회원으로 받은 경우</h3>
+      <p style="font-size:18px;color:var(--sub);margin:6px 0 0;line-height:1.62">
+        <b>나의 티켓 → 비회원 로그인 → 기존 비회원 승차권 방식</b>을 차례로 누르고,
+        받은 분의 이름·전화번호와 <b>문자로 받은 5자리 비밀번호</b>를 넣으면 표가 열립니다.
+        문자나 카카오톡에 온 링크를 눌러도 같은 표가 열립니다.
+      </p>
+    </div>
+    <p class="lead" style="margin:14px 0 0">앱에서 받은 표는 <b>화면 그대로</b>가 승차권입니다. 캡처해 두는 것과는 다릅니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="stepno">③</span>폰이 없거나 앱이 어려울 때</h2>
+    <p class="lead">세 가지 길이 있습니다. 부모님 형편에 맞는 것을 고르세요.</p>
+
+    <div class="m" style="margin-top:0">
+      <h3>1. 역 창구에서 종이 승차권으로</h3>
+      <p style="font-size:18px;color:var(--sub);margin:6px 0 0;line-height:1.62">
+        전달받은 문자에 <b>예매번호와 비밀번호</b>가 있습니다. 이것을 역 매표창구에 말하고 <b>신분증</b>을 보여 주면 종이 승차권으로 발권받을 수 있습니다.
+        표를 낸 사람이 자녀여도, 실제로 타실 분이 창구에서 받으실 수 있습니다.
+      </p>
+    </div>
+
+    <div class="m">
+      <h3>2. 집에서 프린터로 인쇄(홈티켓)</h3>
+      <p style="font-size:18px;color:var(--sub);margin:6px 0 0;line-height:1.62">
+        자녀분 집에 프린터가 있으면 코레일 홈페이지에서 <b>홈티켓</b>으로 인쇄해 드릴 수 있습니다. 다만 홈티켓은 표에 적힌 사람만 쓸 수 있고, <b>출발 20분 전</b>까지만 인쇄됩니다.
+      </p>
+    </div>
+
+    <div class="m">
+      <h3>3. 전화로 예약·결제(원콜서비스)</h3>
+      <p style="font-size:18px;color:var(--sub);margin:6px 0 0;line-height:1.62">
+        만 65세 이상 어르신, 장애인, 국가유공자는 역에 한 번 등록해 두면 전화로 예약과 결제까지 도움을 받을 수 있습니다.
+        등록은 <b>신분증(복지카드·유공자증)</b>을 가지고 가까운 역 창구에서 하시고, 그 뒤에는 철도고객센터 <b>1588-7788</b>로 전화하시면 됩니다.
+      </p>
+    </div>
+
+    <p class="lead" style="margin:14px 0 0">역 창구에서 표를 사실 때도 <b>신분증</b>이 필요합니다. 미리 챙겨 드세요.</p>
+  </section>
+
+  <section class="warn">
+    <h2>꼭 지켜 주세요</h2>
+    <ol>
+      <li><b>캡처·사진은 승차권이 아닙니다.</b> 코레일은 캡처하거나 복사한 승차권을 유효한 승차권으로 보지 않습니다. 캡처로 타면 승차권을 안 가진 것으로 보아 부가운임을 받을 수 있습니다.</li>
+      <li><b>내 아이디로 부모님 폰에 로그인하는 방법은 권하지 않습니다.</b> 표가 내 계정에 남아 있어 검표할 때 본인 확인이 되지 않고 부정승차로 오해받을 수 있습니다. 내 계정 비밀번호도 부모님 폰에 그대로 남습니다. 표만 보내는 <b>전달하기</b>를 쓰세요.</li>
+      <li><b>전달이 안 되는 표가 있습니다.</b> 입석·자유석, 본인만 쓸 수 있는 할인(N카드·다자녀·힘내라 청춘·청소년 드림), 내일로·정기승차권 같은 상품은 전달이 안 될 수 있습니다. 버튼이 없으면 캡처로 대신하지 마시고 표 종류를 확인하세요.</li>
+      <li><b>잘못 보냈으면 바로 회수하세요.</b> 코레일+의 전달 내역에서 회수할 수 있습니다. 다만 출발 시각이 임박하면(10분 전부터) 회수할 수 없습니다.</li>
+      <li><b>비회원으로 산 표는 전달 버튼이 없을 수 있습니다.</b> 코레일은 2026년 11월부터 비회원이 예매한 승차권도 전달할 수 있게 넓히겠다고 발표했습니다. 확실하게 하려면 <b>회원으로 예매</b>하세요.</li>
+      <li><b>승차권 링크와 비밀번호는 여러 사람이 있는 단톡방에 올리지 마세요.</b> 표를 아무나 열 수 있게 됩니다.</li>
+    </ol>
+
+    <div class="no-login">
+      <h3>부모님 폰에 내 계정을 남기지 마세요</h3>
+      <p>편해 보이지만, 표를 대신 타는 것처럼 보일 수 있고 계정 보안에도 좋지 않습니다. 표만 정식으로 보내면 같은 일이 더 안전하게 끝납니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>SRT 표는 어떻게 하나요?</h2>
+    <p class="lead">2026년 9월 1일부터 SRT는 KTX로 하나가 되었습니다.</p>
+    <p style="font-size:18px;color:var(--sub);line-height:1.66;margin:0 0 12px">
+      SRT앱과 SR 홈페이지의 회원 예매는 <b>2026년 8월 31일</b>에 끝났습니다. 9월 1일부터 수서역을 오가는 열차도
+      <b>코레일+·코레일 홈페이지·역 창구</b>에서 KTX 표로 삽니다. 그러니 지금 사는 표는 위의 코레일+ 전달하기로 보내시면 됩니다.
+    </p>
+    <p style="font-size:18px;color:var(--sub);line-height:1.66;margin:0">
+      <b>8월 31일 전에 SRT앱에서 산 표</b>만 SRT앱의 <b>선물하기</b>를 쓸 수 있습니다. 이 경우 선물한 표는 보낸 사람이 회수할 수 없고,
+      일정이 바뀌면 받은 사람이 직접 환불해야 합니다. SRT도 캡처한 표는 부정승차로 봅니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+
+    <div class="q">
+      <h3>Q. 부모님이 폴더폰이세요.</h3>
+      <p>전달할 때 <b>문자(SMS)</b>를 고르세요. 문자에 온 링크가 폴더폰에서 안 열리면, 그 문자에 있는 <b>예매번호와 비밀번호</b>로 역 창구에서 종이 승차권을 받으시면 됩니다.</p>
+    </div>
+
+    <div class="q">
+      <h3>Q. 카카오톡을 안 쓰세요.</h3>
+      <p>같은 화면에서 <b>문자(SMS)</b>를 고르면 됩니다. 링크 주소가 문자로 갑니다.</p>
+    </div>
+
+    <div class="q">
+      <h3>Q. 표를 취소해야 할 때는요?</h3>
+      <p>코레일 안내로는 <b>보낸 사람과 받은 사람 모두</b> 환불할 수 있습니다. 보낸 사람은 전달 내역에서 회수한 뒤 환불하고, 받은 사람은 받은 표에서 바로 환불합니다. 출발 시각 전까지 처리하세요.</p>
+    </div>
+
+    <div class="q">
+      <h3>Q. 가족 표를 한 번에 샀는데요.</h3>
+      <p>전달은 <b>표마다 따로</b> 보냅니다. 보낸 뒤에는 각자 폰에서 표가 열리는지 한 분씩 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>부모님께 보낼 확인 문자</h2>
+    <p class="lead">아래 버튼을 누르면 문자 문구가 복사됩니다. 카카오톡이나 문자에 붙여 넣어 보내세요.</p>
+    <button class="btn copy" id="copyBtn" type="button">확인 문자 문구 복사하기</button>
+  </section>
+
+  <section>
+    <button class="btn kakao" id="kakaoShareBtn" type="button">카카오톡으로 이 안내 보내기</button>
+  </section>
+
+  <section class="kit">
+    <p class="k">📒 다음에 필요하실 때</p>
+    <h2>부모님 혼자 병원 가실 때<br>병원동행 수첩</h2>
+    <p>접수·진료·수납 순서와 준비물, 가족에게 알릴 내용을 큰글씨 한 장으로 정리한 수첩입니다. 휴대폰에서 바로 열립니다.</p>
+    <a href="https://litt.ly/lifenavigator/sale/iaeMVaK" target="_blank" rel="noopener noreferrer">
+      병원동행 수첩 보기 (2,900원)
+      <small>새 탭에서 열립니다</small>
+    </a>
+  </section>
+
+  <div class="src">
+    <p>2026년 12월 2일 기준. 코레일 승차권 전달하기 안내·스마트폰 승차권 자주 묻는 질문·2021년 보도자료와 SR 고속철도 통합 공지(2026년 8월 21일)를 확인해 정리했습니다. 앱 화면 이름은 업데이트에 따라 조금 다를 수 있으니, 표를 열어 <b>전달하기</b> 메뉴를 찾으시면 됩니다.</p>
+  </div>
+
+  <footer>
+    <div class="brand">라이프나침반</div>
+    <p>부모님 일을 대신 끝내는 큰글씨 안내</p>
+    <p><a href="https://litt.ly/lifenavigator" target="_blank" rel="noopener noreferrer">생활 정리 도구 더 보기</a></p>
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 완료 표시 저장 ── */
+  var KEY = "train-ticket-steps-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".tick input"));
+  var prog = $("prog");
+
+  function saved() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function save(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function renderProg() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    prog.textContent = "7단계 중 " + n + "개 완료" + (n === 7 ? " · 다 하셨습니다" : "");
+  }
+
+  var st = saved();
+  boxes.forEach(function (b) {
+    if (st[b.getAttribute("data-k")]) b.checked = true;
+    b.addEventListener("change", function () {
+      var o = saved();
+      o[b.getAttribute("data-k")] = b.checked;
+      save(o);
+      renderProg();
+    });
+  });
+  renderProg();
+
+  /* ── 알림 ── */
+  var toastEl = $("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2600);
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () {
+        toast("복사했어요. 카카오톡이나 문자에 붙여 넣으세요.");
+      }, function () { legacyCopy(t); });
+    } else {
+      legacyCopy(t);
+    }
+  }
+  function legacyCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? "복사했어요. 카카오톡이나 문자에 붙여 넣으세요." : "복사가 안 되면 화면의 문구를 길게 눌러 복사해 주세요.");
+  }
+
+  /* ── 부모님께 보낼 문자 ── */
+  var MSG = [
+    "기차표 보냈어요.",
+    "카카오톡(또는 문자)에 온 '승차권 확인' 링크를 눌러 주세요.",
+    "날짜·출발 시간·호차·좌석을 한 번 같이 봐 주시고,",
+    "안 열리면 전화 주세요. 역 창구에서 종이 표로 받는 방법도 있어요."
+  ].join("\n");
+
+  $("copyBtn").addEventListener("click", function () { copyText(MSG); });
+
+  /* ── 카카오톡 공유 ── */
+  var TITLE = "부모님 기차표, 사진 말고 전달하기로";
+  var TEXT = "코레일+ 전달하기 7단계와 역 창구 발권, 폴더폰일 때 방법까지 한 장에 정리했어요.";
+  var URL = "https://aimami5691.github.io/tools/train-ticket.html";
+
+  $("kakaoShareBtn").addEventListener("click", function () {
+    var payload = { title: TITLE, text: TEXT, url: URL };
+    function fallback() {
+      copyText(TITLE + "\n" + TEXT + "\n" + URL);
+    }
+    if (!navigator.share) { fallback(); return; }
+    var sent;
+    try { sent = navigator.share(payload); } catch (e) { fallback(); return; }
+    if (sent && typeof sent.then === "function") {
+      sent.then(function () {}, function (err) {
+        if (!err || err.name !== "AbortError") fallback();
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
