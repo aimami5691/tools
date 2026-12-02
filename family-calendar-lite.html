@@ -956,7 +956,9 @@ function buildPrint(){
   }
   if (annis.length){
     html += '<div class="p-block"><h2>기념일</h2><ul>' + annis.map(function(a){
-      return '<li>★ ' + esc(a.title) + ' — ' + (a.lunar ? '음력 ' : '양력 ') + (a.leap ? '윤' : '') + a.month + '월 ' + a.day + '일 (' + (nextAnniversary(a) ? koreanDateLabel(nextAnniversary(a)) : '-') + ')</li>';
+      var nd = nextAnniversary(a);
+      return '<li>★ ' + esc(a.title) + ' — ' + (a.lunar ? '음력 ' : '양력 ') + (a.leap ? '윤' : '') + a.month + '월 ' + a.day + '일' +
+        (nd ? ' (다음 ' + parseYmd(nd).y + '년 ' + koreanDateLabel(nd) + ')' : '') + '</li>';
     }).join('') + '</ul></div>';
   }
   if (state.memo.trim()){
