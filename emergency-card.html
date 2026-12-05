@@ -89,14 +89,14 @@ h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
 .fstrip .r{letter-spacing:0;font-weight:700;font-size:9pt}
 .fbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1.8mm;padding:3.4mm 5mm 3mm}
 .hd{flex:0 0 auto;border-bottom:.5mm solid var(--navy);padding-bottom:1.2mm}
-.nm{font-weight:900;color:var(--navy);line-height:1.05;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.nm{font-weight:900;color:var(--navy);line-height:1.16;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
 .meta{font-size:12pt;font-weight:800;color:#2b3a44;margin-top:.8mm;line-height:1.3}
 .blk{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .blk .lb{font-size:9.4pt;font-weight:900;color:var(--teal-d);letter-spacing:.02em;margin-bottom:.5mm;display:flex;align-items:baseline;gap:2mm}
 .blk .lb em{font-style:normal;font-weight:700;color:#6a7a85;font-size:7.6pt;letter-spacing:0}
 .blk .vl{flex:1 1 auto;min-height:0;overflow:hidden;font-weight:800;color:#0b0b0b;line-height:1.38;white-space:pre-line}
 .addr{flex:0 0 22mm}
-.cond,.meds{flex:1 1 0}
+.cond,.meds{flex:1 1 0;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
 .hosp{flex:0 0 16mm}
 .door{font-size:10.2pt;font-weight:700;color:#2b3a44;margin-top:.7mm;line-height:1.35;white-space:pre-line}
 .door b{color:var(--teal-d);font-weight:900}
@@ -105,7 +105,7 @@ h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
   border-radius:1mm;padding:0 3mm;background:#f1f7f7;min-height:0;overflow:hidden}
 .g .gl{flex:0 0 auto;font-size:9.4pt;font-weight:900;color:var(--teal-d)}
 .g .gr{flex:1 1 auto;min-width:0;font-size:13pt;font-weight:900;color:#16262e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g .gp{flex:0 0 auto;font-size:20pt;font-weight:900;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
+.g .gp{flex:0 0 auto;font-size:22pt;font-weight:900;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
 .fnote{flex:0 0 auto;border-top:.3mm dotted #9fb0ba;padding-top:.9mm;font-size:6.9pt;line-height:1.45;color:#4a5a66;font-weight:600}
 .fnote div+div{margin-top:.3mm}
 .bl{height:7.4mm;border-bottom:.3mm dotted #8a9aa3;margin:0 0 1.4mm}
@@ -127,7 +127,7 @@ h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
 .whead{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;
   font-size:6.6pt;font-weight:800;letter-spacing:.08em;padding:.7mm 1.6mm;border-radius:.6mm}
 .whead .r{letter-spacing:0;font-weight:700;font-size:6.4pt}
-.wnm{font-size:15pt;font-weight:900;color:var(--navy);line-height:1.1;margin-top:.9mm;white-space:nowrap;overflow:hidden}
+.wnm{font-size:15pt;font-weight:900;color:var(--navy);line-height:1.22;margin-top:.9mm;white-space:nowrap;overflow:hidden}
 .wmeta{font-size:6.9pt;font-weight:800;color:#3a4a54;margin-top:.5mm;line-height:1.25}
 .wblks{display:flex;flex-direction:column;gap:.5mm;margin-top:.6mm;flex:1 1 auto;min-height:0}
 .wblk{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;border-top:.25mm solid #d3dde1;padding-top:.5mm}
@@ -357,7 +357,7 @@ var SAMPLE={
 };
 
 function E(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null&&text!=='')e.textContent=text;return e}
-function fit(tag,cls,text,base,min){var e=E(tag,cls,text);e.dataset.base=base;e.dataset.min=min||9;e.style.fontSize=base+'pt';return e}
+function fit(tag,cls,text,base,min,axis){var e=E(tag,cls,text);e.dataset.base=base;e.dataset.min=min||9;if(axis)e.dataset.axis=axis;e.style.fontSize=base+'pt';return e}
 function blk(label,note,cls){
   var b=E('div','blk'+(cls?' '+cls:''));
   var l=E('div','lb');l.appendChild(E('span',null,label));
@@ -419,7 +419,7 @@ function buildFridge(v,blank){
     hd.appendChild(E('div','bl','')).style.height='14mm';
     var mb=E('div','meta','생년월일 · 나이 · 혈액형');hd.appendChild(mb);mb.style.color='#7a8a94';
   }else{
-    hd.appendChild(fit('div','nm',v.nm||'이름',34,20));
+    hd.appendChild(fit('div','nm',v.nm||'이름',34,20,'w'));
     var m=metaText(v);
     if(m)hd.appendChild(E('div','meta',m));
   }
@@ -509,7 +509,7 @@ function buildWallet(v,blank){
   /* 앞면 — 알레르기·보호자 */
   var a=wcard('응급정보','앞면');
   if(blank||!v.nm){var nb=E('div','bl');nb.style.height='7mm';nb.style.margin='1mm 0 0';a.appendChild(nb)}
-  else a.appendChild(fit('div','wnm',v.nm,15,9));
+  else a.appendChild(fit('div','wnm',v.nm,15,9,'w'));
   a.appendChild(E('div','wmeta',blank?'생년월일 · 혈액형':(metaText(v)||'생년월일 · 혈액형 모름')));
   var ab=E('div','wblks');
   ab.appendChild(wblk('알레르기 · 지병',blank?'':clip(v.cd,70),'',7));
@@ -563,8 +563,9 @@ function fitAll(){
   var els=sheet.querySelectorAll('[data-base]');
   for(var i=0;i<els.length;i++){
     var el=els[i],fs=parseFloat(el.dataset.base),min=parseFloat(el.dataset.min)||8,g=0;
+    var chkW=el.dataset.axis!=='h', chkH=el.dataset.axis!=='w';
     el.style.fontSize=fs+'pt';
-    while(g++<80&&fs>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){
+    while(g++<80&&fs>min&&((chkW&&el.scrollWidth>el.clientWidth+1)||(chkH&&el.scrollHeight>el.clientHeight+1))){
       fs=Math.max(min,fs*0.95);
       el.style.fontSize=fs+'pt';
     }
