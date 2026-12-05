@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2233">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/emergency-card.html">
+<title>부모님 응급정보 카드 만들기 (냉장고 A4 + 지갑 카드, 무료)</title>
+<meta name="description" content="119 신고 때 구급대원이 묻는 순서대로 부모님의 이름·주소·지병·알레르기·복용약·단골 병원·보호자 연락처 2명을 적어, 냉장고에 붙일 A4 카드와 지갑에 넣을 명함 크기(85.6×54mm) 카드 2장을 한 장에 인쇄합니다. 가입·설치 없이 3~5분, 입력값은 서버에 저장되지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부모님 응급정보 카드 만들기 (냉장고 A4 + 지갑 카드)">
+<meta property="og:description" content="이름·주소·지병·알레르기·복용약·병원·보호자 2명만 넣으면 A4 한 장에 냉장고 카드와 지갑 카드 2장이 나옵니다. 무료, 서버 저장 없음.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/emergency-card.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0f2233;--navy2:#16324a;--teal:#0f6b73;--teal-d:#0a5459;--teal-l:#e7f2f2;
+  --bg:#f7f8f9;--card:#fff;--line:#dcdcdc;--ink:#1a1a1a;--sub:#4a5a66;--kakao:#FEE500;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:19px;line-height:1.66;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+
+h1{font-size:29px;line-height:1.32;font-weight:900;letter-spacing:-.02em;color:var(--navy);margin:8px 0 10px}
+.lead{font-size:18px;line-height:1.7;color:#2b3a44;margin:0 0 6px}
+.lead b{color:var(--navy)}
+.sint{font-size:16px;color:var(--sub);margin:10px 0 0}
+.safe-line{margin:12px 0 0;padding:12px 14px;border:2px solid #b8e5e1;border-radius:12px;background:var(--teal-l);
+  font-size:16px;font-weight:700;color:var(--teal-d);line-height:1.55}
+
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
+legend{font-size:17px;font-weight:900;color:var(--teal-d);padding:0;letter-spacing:-.01em}
+label{display:block;font-weight:800;font-size:18px;margin:14px 0 6px;line-height:1.45}
+label small{font-weight:400;color:var(--sub);font-size:15px}
+.hint{font-size:15px;color:var(--sub);line-height:1.6;margin:6px 0 0}
+.hint b{color:var(--teal-d)}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:20px;font-weight:600;
+  padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:56px}
+textarea{min-height:86px;line-height:1.5;resize:vertical;font-weight:500}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:360px){.row2{grid-template-columns:1fr}}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .wide{grid-column:1/-1}
+@media(max-width:380px){.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}}
+button{font:inherit;font-weight:800;font-size:19px;border-radius:12px;border:2px solid var(--teal);
+  background:var(--teal);color:#fff;cursor:pointer;min-height:56px;padding:12px 16px;line-height:1.3}
+button:hover{background:var(--teal-d);border-color:var(--teal-d)}
+button.ghost{background:#fff;color:var(--teal-d)}
+button.ghost:hover{background:var(--teal-l)}
+button.navy{background:var(--navy);border-color:var(--navy)}
+button.navy:hover{background:var(--navy2);border-color:var(--navy2)}
+button.kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:12px;
+  border:2px solid #e5c100;border-radius:14px;background:var(--kakao);color:#191919;
+  font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+button.kakao:hover{background:#f6d900;border-color:#d9b900}
+button.kakao:active{background:#ebd000}
+
+.check{margin-top:18px;padding:16px 18px;border-left:6px solid var(--teal);background:var(--teal-l);border-radius:8px;font-size:17px;line-height:1.65}
+.check b{display:block;margin-bottom:6px;color:var(--navy);font-size:18px}
+.check ul{margin:4px 0 0;padding-left:20px}
+.check li{margin:5px 0}
+.privacy{margin-top:14px;padding:14px 16px;border:2px solid #e0a64b;background:#fff4e2;border-radius:12px;font-size:16px;line-height:1.65;color:#5b3e05;font-weight:600}
+.privacy b{color:#5b3e05}
+
+h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
+.note{font-size:16px;color:var(--sub);margin:0 0 10px}
+.snote{font-size:16px;color:var(--teal-d);font-weight:700;margin:0 0 10px}
+.snote.off{display:none}
+
+.stage{overflow-x:auto;overflow-y:hidden;padding:0 0 6px}
+.fitwrap{margin:0 auto}
+.sheet{width:210mm;height:297mm;background:#fff;transform-origin:top left;
+  box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(15,34,51,.5);
+  display:flex;flex-direction:column;padding:7mm 7mm 6mm;color:#000;font-size:10pt}
+
+/* ── 냉장고 카드 ── */
+.fridge{flex:1 1 auto;min-height:0;border:.6mm solid var(--navy);border-radius:2mm;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.fstrip{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:1.5mm 5mm;font-size:8.6pt;font-weight:800;letter-spacing:.14em}
+.fstrip .r{letter-spacing:0;font-weight:700;font-size:9pt}
+.fbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1.8mm;padding:3.4mm 5mm 3mm}
+.hd{flex:0 0 auto;border-bottom:.5mm solid var(--navy);padding-bottom:1.2mm}
+.nm{font-weight:900;color:var(--navy);line-height:1.16;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.hdlabel{font-size:9.4pt;font-weight:900;color:var(--teal-d);line-height:1.2}
+.meta{font-size:12pt;font-weight:800;color:#2b3a44;margin-top:.8mm;line-height:1.3}
+.blk{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.blk .lb{font-size:9.4pt;font-weight:900;color:var(--teal-d);letter-spacing:.02em;margin-bottom:.5mm;display:flex;align-items:baseline;gap:2mm}
+.blk .lb em{font-style:normal;font-weight:700;color:#6a7a85;font-size:7.6pt;letter-spacing:0}
+.blk .vl{flex:1 1 auto;min-height:0;overflow:hidden;font-weight:800;color:#0b0b0b;line-height:1.38;white-space:pre-line}
+.addr{flex:0 0 22mm}
+.cond{flex:0 0 26mm;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
+.meds{flex:0 0 30mm;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
+.hosp{flex:0 0 16mm}
+.door{font-size:10.2pt;font-weight:700;color:#2b3a44;margin-top:.7mm;line-height:1.35;white-space:pre-line}
+.door b{color:var(--teal-d);font-weight:900}
+.guards{flex:1 1 auto;min-height:34mm;display:grid;grid-template-rows:1fr 1fr;gap:1.4mm}
+.g{display:flex;align-items:center;gap:2.6mm;border:.35mm solid #c9d6db;border-left:1.6mm solid var(--teal);
+  border-radius:1mm;padding:0 3mm;background:#f1f7f7;min-height:0;overflow:hidden}
+.g .gl{flex:0 0 auto;font-size:9.4pt;font-weight:900;color:var(--teal-d)}
+.g .gr{flex:1 1 auto;min-width:0;font-size:13pt;font-weight:900;color:#16262e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .gp{flex:0 0 auto;font-size:23pt;font-weight:900;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
+.fnote{flex:0 0 auto;border-top:.3mm dotted #9fb0ba;padding-top:.9mm;font-size:6.9pt;line-height:1.45;color:#4a5a66;font-weight:600}
+.fnote div+div{margin-top:.3mm}
+.bl{height:7.4mm;border-bottom:.3mm dotted #8a9aa3;margin:0 0 1.4mm}
+.bl.sm{height:4.6mm}
+.bl-inline{display:inline-block;border-bottom:.3mm dotted #8a9aa3;vertical-align:bottom}
+.bl-inline.fill{flex:1 1 auto;height:4.6mm}
+
+/* ── 컷선 ── */
+.cut{flex:0 0 8mm;display:flex;align-items:center;gap:2.5mm;color:#5a6b76;font-size:8.4pt;font-weight:800}
+.cut::before,.cut::after{content:"";flex:1 1 auto;border-top:.35mm dashed #6f7f88}
+.cut .sc{font-size:11pt;line-height:1}
+
+/* ── 지갑 카드 ── */
+.wallet{flex:0 0 81mm;display:flex;flex-direction:column;justify-content:center;gap:1.6mm;min-height:0}
+.wtitle{font-size:8.4pt;font-weight:800;color:#5a6b76;text-align:center;letter-spacing:.02em}
+.wrow{display:flex;justify-content:center;gap:10mm}
+.wcard{width:86mm;height:54mm;border:.35mm dashed #6f7f88;border-radius:1.4mm;background:#fff;overflow:hidden;
+  padding:2mm 2.2mm;display:flex;flex-direction:column}
+.whead{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;
+  font-size:6.6pt;font-weight:800;letter-spacing:.08em;padding:.7mm 1.6mm;border-radius:.6mm}
+.whead .r{letter-spacing:0;font-weight:700;font-size:6.4pt}
+.wnm{font-size:15pt;font-weight:900;color:var(--navy);line-height:1.22;margin-top:.9mm;white-space:nowrap;overflow:hidden}
+.wmeta{font-size:6.9pt;font-weight:800;color:#3a4a54;margin-top:.5mm;line-height:1.25}
+.wblks{display:flex;flex-direction:column;gap:.5mm;margin-top:.6mm;flex:1 1 auto;min-height:0}
+.wblk{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;border-top:.25mm solid #d3dde1;padding-top:.5mm}
+.wblk .wl{font-size:5.9pt;font-weight:900;color:var(--teal-d);letter-spacing:.04em;line-height:1.2}
+.wblk .wv{flex:1 1 auto;min-height:0;font-size:7pt;font-weight:700;color:#111;line-height:1.3;white-space:pre-line;overflow:hidden}
+.wblk .wv.ph{font-size:9.6pt;font-weight:900;color:var(--navy)}
+.wfoot{margin-top:auto;border-top:.25mm dotted #c3cdd3;padding-top:.5mm;font-size:5.5pt;font-weight:700;color:#5a6b76;line-height:1.25}
+
+/* ── 화면: 인쇄 전 주의 ── */
+.xlink{margin:28px 0 0;padding:16px;border:2px solid #b8e5e1;border-radius:14px;background:var(--teal-l)}
+.xlink .xt{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--teal-d);text-align:center;line-height:1.5}
+.xlink a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 14px;
+  border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal-d);
+  font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.xlink a:hover{background:var(--teal);color:#fff}
+.xlink a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.xlink a+a{margin-top:10px}
+.xlink a.paid{background:var(--navy);border-color:var(--navy);color:#fff}
+.xlink a.paid:hover{background:var(--navy2)}
+.xlink a.paid small{display:block;font-size:15px;font-weight:700;color:#bcd3d6;margin-top:2px}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{font-weight:800;color:var(--navy);cursor:pointer;list-style:none;font-size:18px;line-height:1.5}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--teal);font-weight:900}
+details[open] summary::after{content:" –"}
+details p{margin:10px 0 0;color:#2b3a44;line-height:1.7;font-size:17px}
+
+footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:19px;font-weight:900;color:var(--navy)}
+footer p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.6}
+footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--navy);color:#fff;font-size:17px;font-weight:700;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(15,34,51,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 인쇄: A4 한 장 ── */
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm;height:297mm;overflow:hidden;background:#fff}
+  body{font-size:10pt}
+  .wrap{max-width:none;padding:0;margin:0}
+  .wrap>*:not(.printzone){display:none!important}
+  .printzone h2,.printzone .note,.printzone .snote,.printzone .zoomline{display:none!important}
+  .stage{overflow:visible;padding:0;height:auto!important}
+  .fitwrap{width:auto!important;height:auto!important;margin:0!important}
+  .sheet{transform:none!important;box-shadow:none;margin:0;page-break-after:avoid;break-after:avoid}
+  .toast{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"부모님 응급정보 카드 만들기","url":"https://aimami5691.github.io/tools/emergency-card.html","description":"119 신고 때 구급대원이 묻는 순서대로 부모님의 이름·주소·지병·알레르기·복용약·단골 병원·보호자 연락처를 적어, 냉장고에 붙일 A4 카드와 지갑에 넣을 명함 크기 카드 2장을 한 장에 인쇄하는 무료 웹 도구입니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["냉장고 부착용 A4 응급정보 카드","지갑용 85.6×54mm 카드 2장","빈 양식(손글씨용) 인쇄","입력값 서버 저장 없음"],"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"냉장고 응급정보 카드에는 무엇을 적어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"이름·생년월일·혈액형, 집 주소, 지병과 알레르기, 드시는 약, 자주 가는 병원과 담당과, 보호자 연락처 2명 — 이 6가지입니다. 이 도구는 12칸만 채우면 A4 한 장에 그대로 나옵니다."}},{"@type":"Question","name":"지갑 카드는 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"A4 아래쪽 점선을 따라 자르면 명함 크기(가로 85.6mm × 세로 54mm) 카드 2장이 나옵니다. 앞면과 뒷면을 겹쳐 넣거나 부모님 지갑과 보호자 지갑에 한 장씩 넣어 두세요. 카드에는 요약만 들어가고 자세한 내용은 냉장고 카드에 있습니다."}},{"@type":"Question","name":"공동현관 비밀번호도 카드에 적어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"이 도구에는 비밀번호 입력칸이 없습니다. 냉장고에 붙은 종이는 집에 오는 사람에게 보이기 때문입니다. 호수·초인종 위치처럼 찾아가는 방법만 적고, 공동현관·집 비밀번호는 가족이 구급대원께 구두로 알려 주세요."}},{"@type":"Question","name":"입력한 내용이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"저장되지 않습니다. 서버로 보내지 않고 브라우저 안에서만 종이를 만들기 때문에, 새로 고치거나 창을 닫으면 사라집니다. 공용 컴퓨터나 태블릿에서는 인쇄 뒤 '입력 지우기'를 눌러 주세요."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>부모님 응급정보 카드 만들기</h1>
+<p class="lead"><b>119에 신고했을 때 부모님이 드시는 약과 다니는 병원을 한눈에 보여주려면 어떻게 정리해 둬야 하나요?</b>
+결론부터 말하면, A4 한 장에 ① 이름·생년·혈액형 ② 집 주소 ③ 지병·알레르기 ④ 드시는 약 ⑤ 단골 병원 ⑥ 보호자 연락처 2명을 큰글씨로 적어 냉장고에 붙이고, 같은 내용을 명함 크기(가로 85.6mm × 세로 54mm) 카드 2장으로 잘라 지갑에 넣어 두면 됩니다.
+이 도구는 그 종이를 3~5분 안에 만들어 주고, 입력한 내용은 서버로 보내지 않고 휴대폰 안에서만 처리합니다. 예외로, 공동현관·집 비밀번호는 이 종이에 적지 않는 편이 안전합니다.</p>
+<p class="sint">부모님 두 분이면 이름만 바꿔 두 번 인쇄하세요. 아래 미리보기는 예시로 채워 두었습니다.</p>
+<div class="safe-line">🔒 입력한 주소·병력·연락처는 서버로 가지 않습니다. 인쇄는 이 휴대폰에서만.</div>
+
+<div class="panel">
+<form id="form" autocomplete="off" onsubmit="return false">
+
+<fieldset>
+<legend>1. 어르신</legend>
+<label for="nm">성함</label>
+<input type="text" id="nm" maxlength="12" placeholder="예: 김순자" autocomplete="off">
+<div class="row2">
+<div>
+<label for="bd">생년월일 <small>(선택)</small></label>
+<input type="text" id="bd" maxlength="10" placeholder="1945-03-02" inputmode="numeric" autocomplete="off">
+</div>
+<div>
+<label for="bt">혈액형 <small>(선택)</small></label>
+<select id="bt">
+<option value="">모름 · 비워 두기</option>
+<option value="A+">A형 Rh+</option>
+<option value="A-">A형 Rh-</option>
+<option value="B+">B형 Rh+</option>
+<option value="B-">B형 Rh-</option>
+<option value="O+">O형 Rh+</option>
+<option value="O-">O형 Rh-</option>
+<option value="AB+">AB형 Rh+</option>
+<option value="AB-">AB형 Rh-</option>
+</select>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. 집</legend>
+<label for="ad">집 주소 <small>(도로명)</small></label>
+<input type="text" id="ad" maxlength="70" placeholder="경기도 부천시 원미구 길주로 123, 101동 502호" autocomplete="off">
+<label for="dr">현관 안내 <small>(찾아가는 방법만)</small></label>
+<input type="text" id="dr" maxlength="60" placeholder="101동 엘리베이터 오른쪽 끝 502호, 초인종 3번" autocomplete="off">
+<p class="hint"><b>공동현관·집 비밀번호는 적지 마세요.</b> 냉장고에 붙은 종이는 집에 오는 사람에게 보입니다. 호수·초인종 위치만 적고, 비밀번호는 가족이 구급대원께 구두로 알려 주세요.</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 건강</legend>
+<label for="cd">지병 · 알레르기</label>
+<textarea id="cd" maxlength="150" placeholder="고혈압, 당뇨&#10;페니실린 알레르기"></textarea>
+<p class="hint">약 알레르기가 있으면 <b>맨 앞줄에</b> 적어 주세요. 없으면 “알레르기 없음”이라고 적어 두면 구급대원이 바로 확인합니다.</p>
+<label for="md">드시는 약</label>
+<textarea id="md" maxlength="200" placeholder="아침 혈압약 1정, 아침·저녁 당뇨약 각 1정&#10;정확한 약 이름은 냉장고 옆 복약 시간표에"></textarea>
+<label for="hp">자주 가는 병원 · 담당과</label>
+<input type="text" id="hp" maxlength="70" placeholder="○○병원 순환기내과 · 단골 약국 ○○약국" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>4. 보호자 <small>(먼저 연락할 순서)</small></legend>
+<div class="row2">
+<div>
+<label for="g1r">보호자 ① 관계·이름</label>
+<input type="text" id="g1r" maxlength="16" placeholder="아들 김민수" autocomplete="off">
+</div>
+<div>
+<label for="g1p">보호자 ① 전화</label>
+<input type="tel" id="g1p" maxlength="14" placeholder="010-1234-5678" inputmode="tel" autocomplete="off">
+</div>
+<div>
+<label for="g2r">보호자 ② 관계·이름</label>
+<input type="text" id="g2r" maxlength="16" placeholder="딸 김영희" autocomplete="off">
+</div>
+<div>
+<label for="g2p">보호자 ② 전화</label>
+<input type="tel" id="g2p" maxlength="14" placeholder="010-2345-6789" inputmode="tel" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<div class="actions">
+<button type="button" id="mk" class="navy">카드 만들기</button>
+<button type="button" id="pr">인쇄 / PDF 저장</button>
+<button type="button" id="sample" class="ghost">예시 채우기</button>
+<button type="button" id="clr" class="ghost">입력 지우기</button>
+<button type="button" id="blankPr" class="ghost wide">✍️ 빈 양식으로 인쇄 (손글씨용)</button>
+</div>
+<button type="button" id="kakao" class="kakao">카카오톡으로 가족에게 보내기</button>
+</form>
+</div>
+
+<div class="check">
+<b>출력 전 꼭 확인하세요</b>
+<ul>
+<li>용지 <b>A4</b>, 배율 <b>100%(실제 크기)</b>, 여백은 <b>없음</b>, 머리글·바닥글은 <b>끔</b>으로 맞춰 주세요. 그래야 한 장에 딱 들어갑니다.</li>
+<li>인쇄 창의 <b>‘배경 그래픽’</b>을 켜면 위쪽 네이비 띠가 그대로 나옵니다. 꺼져 있어도 글씨는 읽히도록 만들었고, 흑백 인쇄도 괜찮습니다.</li>
+<li>카카오톡 안에서 열었을 때는 우측 상단 <b>⋮ → 다른 브라우저로 열기</b>를 누른 뒤 인쇄·PDF 저장을 해 주세요.</li>
+<li>지갑 카드는 아래 점선을 따라 자르면 명함 크기(85.6×54mm)가 됩니다. 모서리를 살짝 둥글게 자르면 지갑에서 덜 구겨집니다.</li>
+</ul>
+</div>
+
+<div class="privacy">
+🔒 <b>인쇄한 종이는 개인정보입니다.</b> 주소·병력·연락처가 담기니 냉장고 문 안쪽이나 현관 안쪽처럼 집 안에 붙이고, 새로 인쇄했거나 필요 없어지면 파쇄해 주세요. 보호자 연락처는 어르신께 미리 허락을 받아 적으세요.
+</div>
+
+<div class="printzone">
+<h2 class="sec">미리보기 (A4 한 장)</h2>
+<p class="note">위쪽은 냉장고에 붙이는 큰 카드, 점선 아래는 잘라서 지갑에 넣는 미니 카드 2장입니다. 화면에서는 폭에 맞춰 줄여 보여 줍니다.</p>
+<p class="snote" id="snote">예시로 채운 미리보기입니다. 위에 적으면 바로 이 종이에 채워집니다.</p>
+<p class="zoomline"><button type="button" id="zoom" class="ghost" style="min-height:48px;font-size:17px;padding:8px 14px">🔍 실제 크기로 보기</button></p>
+<div class="stage" id="stage"><div class="fitwrap" id="fitwrap"><div class="sheet" id="sheet"></div></div></div>
+</div>
+
+<h2 class="sec">자주 묻는 질문</h2>
+<details>
+<summary>냉장고 응급정보 카드에는 무엇을 적어야 하나요?</summary>
+<p>이름·생년월일·혈액형, 집 주소, 지병과 알레르기, 드시는 약, 자주 가는 병원과 담당과, 보호자 연락처 2명 — 이 6가지입니다. 이 도구는 12칸만 채우면 A4 한 장에 그대로 나옵니다. 생년월일·혈액형은 비워 두어도 되고, 혈액형을 모르면 “모름”으로 두면 카드에 적히지 않습니다.</p>
+</details>
+<details>
+<summary>지갑 카드는 어떻게 쓰나요?</summary>
+<p>A4 아래쪽 점선을 따라 자르면 명함 크기(가로 85.6mm × 세로 54mm) 카드 2장이 나옵니다. 앞면과 뒷면을 겹쳐 넣거나, 부모님 지갑과 보호자 지갑에 한 장씩 넣어 두세요. 카드에는 요약만 들어가고 자세한 내용은 냉장고 카드에 있습니다. 지갑을 바꾸거나 카드가 헤어지면 같은 화면에서 다시 인쇄하면 됩니다.</p>
+</details>
+<details>
+<summary>공동현관 비밀번호도 카드에 적어야 하나요?</summary>
+<p>이 도구에는 비밀번호 입력칸이 없습니다. 냉장고에 붙은 종이는 집에 오는 사람 누구에게나 보이기 때문입니다. 호수·초인종 위치처럼 찾아가는 방법만 적고, 공동현관·집 비밀번호는 가족이 구급대원께 구두로 알려 주세요. 부재중일 때를 대비해 이웃이나 경비실에 미리 말해 두는 방법도 있습니다.</p>
+</details>
+<details>
+<summary>입력한 내용이 어디에 저장되나요?</summary>
+<p>어디에도 저장되지 않습니다. 서버로 보내지 않고 이 브라우저 안에서만 종이를 만들기 때문에, 새로 고치거나 창을 닫으면 입력한 내용은 사라집니다. 공용 컴퓨터나 태블릿이라면 인쇄 뒤 ‘입력 지우기’를 눌러 주세요.</p>
+</details>
+<details>
+<summary>인쇄하면 두 장이 나오거나 아래가 잘려요.</summary>
+<p>인쇄 창에서 용지 A4, 배율 100%(실제 크기), 여백 없음, 머리글·바닥글 끔으로 맞춰 주세요. 이 카드는 A4 한 장(210×297mm)에 맞춰 만들어서, 배율만 100%면 한 장에 그대로 들어갑니다. 휴대폰 기본 인쇄 앱이 배율을 바꾸는 경우가 있으니, 미리보기에서 ‘한 장’인지 확인해 주세요.</p>
+</details>
+
+<div class="xlink">
+<p class="xt">함께 준비하면 좋은 서식</p>
+<a href="./med-schedule.html">💊 부모님 복약 시간표·약통 라벨 만들기</a>
+<a href="./senior-label.html">🏷️ 부모님 입원 준비물 이름 라벨 만들기</a>
+<a href="./care-log.html">📋 부모님 간병 일일 인수인계표 만들기</a>
+<a class="paid" href="https://litt.ly/lifenavigator/sale/iaeMVaK" target="_blank" rel="noopener noreferrer">📔 병원 갈 때 들고 가는 병원동행 수첩<small>유료 · 새 탭에서 열립니다</small></a>
+</div>
+
+<footer>
+<div class="brand">라이프나침반</div>
+<p>생활 속 일을 1분 안에 정리하는 무료 도구</p>
+<p><a href="https://aimami5691.github.io/tools/">무료 도구 더 보기 →</a></p>
+<p>이 카드는 정보를 적어 두는 참고 서식입니다. 응급 상황의 판단과 처치는 119 구급대원과 의료진이 합니다.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var MM=3.7795275591, PW=210*MM, PH=297*MM;
+var sheet=$('sheet'), stage=$('stage'), fitwrap=$('fitwrap'), snote=$('snote');
+var zoomed=false, mode='sample', lastPrintBlank=false;
+var BT={'A+':'A형 Rh+','A-':'A형 Rh-','B+':'B형 Rh+','B-':'B형 Rh-','O+':'O형 Rh+','O-':'O형 Rh-','AB+':'AB형 Rh+','AB-':'AB형 Rh-'};
+var FIELDS=['nm','bd','bt','ad','dr','cd','md','hp','g1r','g1p','g2r','g2p'];
+var SAMPLE={
+  nm:'김순자',bd:'1945-03-02',bt:'A+',
+  ad:'경기도 부천시 원미구 길주로 123, 101동 502호',
+  dr:'101동 엘리베이터에서 내려 오른쪽 끝 502호, 초인종 3번',
+  cd:'고혈압, 당뇨\n페니실린 알레르기',
+  md:'아침 혈압약 1정 · 아침·저녁 당뇨약 각 1정\n자기 전 고지혈증약 1정 · 정확한 약 이름은 냉장고 옆 복약 시간표에',
+  hp:'○○병원 순환기내과 · 단골 약국 ○○약국',
+  g1r:'아들 김민수',g1p:'010-1234-5678',g2r:'딸 김영희',g2p:'010-2345-6789'
+};
+
+function E(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null&&text!=='')e.textContent=text;return e}
+function fit(tag,cls,text,base,min,axis){var e=E(tag,cls,text);e.dataset.base=base;e.dataset.min=min||9;if(axis)e.dataset.axis=axis;e.style.fontSize=base+'pt';return e}
+function blk(label,note,cls){
+  var b=E('div','blk'+(cls?' '+cls:''));
+  var l=E('div','lb');l.appendChild(E('span',null,label));
+  if(note)l.appendChild(E('em',null,note));
+  b.appendChild(l);return b;
+}
+function lines(n,cls){var f=document.createDocumentFragment();for(var i=0;i<n;i++)f.appendChild(E('div','bl '+(cls||'')));return f}
+
+/* 생년월일 → "1945년 3월 2일생 · 81세" */
+function birthText(s){
+  var d=(s||'').replace(/\D/g,'');
+  if(!d)return '';
+  var y=0,m=0,day=0;
+  if(d.length>=8){y=+d.slice(0,4);m=+d.slice(4,6);day=+d.slice(6,8)}
+  else if(d.length>=6){y=2000+(+d.slice(0,2));if(y>2025)y-=100;m=+d.slice(2,4);day=+d.slice(4,6)}
+  else if(d.length===4){y=+d}
+  if(!y||y<1900||y>2025)return s.trim();
+  var out=y+'년생';
+  if(m&&m<=12)out=(day&&day<=31)?(y+'년 '+m+'월 '+day+'일생'):(y+'년 '+m+'월생');
+  var age=ageFrom(y,m,day);
+  if(age!==null&&age>=0&&age<130)out+=' · '+age+'세';
+  return out;
+}
+function ageFrom(y,m,d){
+  if(!y)return null;
+  var t=new Date(),a=t.getFullYear()-y;
+  if(m&&(t.getMonth()+1<m||((t.getMonth()+1)===m&&d&&t.getDate()<d)))a--;
+  return a;
+}
+function fmtPhone(s){
+  var d=(s||'').replace(/\D/g,'');
+  if(d.length===11)return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  if(d.length===10){
+    if(d.slice(0,2)==='02')return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+    return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  }
+  if(d.length===9&&d.slice(0,2)==='02')return d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5);
+  return (s||'').trim();
+}
+function metaText(v){
+  var a=[];
+  var b=birthText(v.bd); if(b)a.push(b);
+  if(v.bt&&BT[v.bt])a.push(BT[v.bt]);
+  return a.join(' · ');
+}
+
+/* ── 냉장고 카드 ── */
+function buildFridge(v,blank){
+  var card=E('section','fridge');
+  var st=E('div','fstrip');
+  st.appendChild(E('span',null,'응급정보 · EMERGENCY INFO'));
+  st.appendChild(E('span','r','119 신고 때 이 카드를 보여 주세요'));
+  card.appendChild(st);
+
+  var body=E('div','fbody');
+
+  var hd=E('div','hd');
+  if(blank){
+    hd.appendChild(E('div','hdlabel','성함'));
+    var nl=E('div','bl');nl.style.height='12mm';nl.style.margin='0 0 1mm';hd.appendChild(nl);
+    var l2=E('div','hdlabel','생년월일 · 나이 · 혈액형');l2.style.marginTop='1.2mm';hd.appendChild(l2);
+    hd.appendChild(E('div','bl sm'));
+  }else{
+    hd.appendChild(fit('div','nm',v.nm||'이름',38,22,'w'));
+    var m=metaText(v);
+    if(m)hd.appendChild(E('div','meta',m));
+  }
+  body.appendChild(hd);
+
+  /* 집 주소 */
+  var addr=blk('집 주소',null,'addr');
+  if(blank||!v.ad)addr.appendChild(lines(2));
+  else addr.appendChild(fit('div','vl',v.ad,16,9));
+  var door=E('div','door');
+  door.appendChild(E('b',null,'현관 '));
+  if(blank||!v.dr){
+    var dl=E('span','bl-inline');dl.style.width='78%';dl.style.height='4.6mm';door.appendChild(dl);
+  }else{
+    door.appendChild(document.createTextNode(v.dr));
+  }
+  addr.appendChild(door);
+  body.appendChild(addr);
+
+  /* 지병 · 알레르기 */
+  var cond=blk('지병 · 알레르기','약 알레르기는 맨 앞줄','cond');
+  if(blank||!v.cd)cond.appendChild(lines(3));
+  else cond.appendChild(fit('div','vl',v.cd,17,9));
+  body.appendChild(cond);
+
+  /* 드시는 약 */
+  var meds=blk('드시는 약','냉장고 옆 복약 시간표도 함께','meds');
+  if(blank||!v.md)meds.appendChild(lines(3));
+  else meds.appendChild(fit('div','vl',v.md,16,8.5));
+  body.appendChild(meds);
+
+  /* 병원 */
+  var hosp=blk('자주 가는 병원 · 담당과',null,'hosp');
+  if(blank||!v.hp)hosp.appendChild(lines(1));
+  else hosp.appendChild(fit('div','vl',v.hp,13.5,9));
+  body.appendChild(hosp);
+
+  /* 보호자 */
+  var gs=E('div','guards');
+  gs.appendChild(guardRow('①',v.g1r,fmtPhone(v.g1p),blank));
+  gs.appendChild(guardRow('②',v.g2r,fmtPhone(v.g2p),blank));
+  body.appendChild(gs);
+
+  var fn=E('div','fnote');
+  fn.appendChild(E('div',null,'기록·확인용 참고 카드입니다. 응급 상황의 판단과 처치는 119 구급대원과 의료진이 합니다.'));
+  fn.appendChild(E('div',null,'공동현관·집 비밀번호는 카드에 적지 않았습니다. 필요할 때는 가족이 구두로 알려 주세요. · 병원 갈 때 쓰는 병원동행 수첩 litt.ly/lifenavigator/sale/iaeMVaK'));
+  body.appendChild(fn);
+
+  card.appendChild(body);
+  return card;
+}
+function guardRow(n,rel,ph,blank){
+  var g=E('div','g');
+  g.appendChild(E('span','gl','보호자 '+n));
+  if(blank||!rel)g.appendChild(E('span','gr bl-inline fill'));
+  else g.appendChild(E('span','gr',rel));
+  if(blank||!ph)g.appendChild(E('span','gp bl-inline fill'));
+  else g.appendChild(E('span','gp',ph));
+  return g;
+}
+
+/* ── 지갑 카드 ── */
+function wcard(title,face){
+  var c=E('div','wcard');
+  var h=E('div','whead');
+  h.appendChild(E('span',null,title));
+  h.appendChild(E('span','r',face));
+  c.appendChild(h);
+  return c;
+}
+function wblk(label,text,cls,base){
+  var b=E('div','wblk');
+  b.appendChild(E('div','wl',label));
+  if(text){b.appendChild(fit('div','wv '+(cls||''),text,base||7,5.2))}
+  else{b.appendChild((function(){var d=E('div','bl');d.style.height='3.6mm';d.style.margin='0';return d})())}
+  return b;
+}
+function clip(t,n){
+  t=(t||'').replace(/\s+/g,' ').trim();
+  return t.length>n?(t.slice(0,n-1)+'…'):t;
+}
+function buildWallet(v,blank){
+  var wrap=E('div','wallet');
+  wrap.appendChild(E('div','wtitle','지갑 카드 2장 — 한 장은 부모님 지갑에, 한 장은 보호자 지갑에 넣어 두세요'));
+  var row=E('div','wrow');
+
+  /* 앞면 — 알레르기·보호자 */
+  var a=wcard('응급정보','앞면');
+  if(blank||!v.nm){var nb=E('div','bl');nb.style.height='7mm';nb.style.margin='1mm 0 0';a.appendChild(nb)}
+  else a.appendChild(fit('div','wnm',v.nm,15,9,'w'));
+  a.appendChild(E('div','wmeta',blank?'생년월일 · 혈액형':(metaText(v)||'생년월일 · 혈액형 모름')));
+  var ab=E('div','wblks');
+  ab.appendChild(wblk('알레르기 · 지병',blank?'':clip(v.cd,70),'',7));
+  ab.appendChild(wblk('보호자 ①',blank?'':(clip(v.g1r,14)+(fmtPhone(v.g1p)?'  '+fmtPhone(v.g1p):'')),'ph',9.6));
+  ab.appendChild(wblk('보호자 ②',blank?'':(clip(v.g2r,14)+(fmtPhone(v.g2p)?'  '+fmtPhone(v.g2p):'')),'ph',9.2));
+  a.appendChild(ab);
+  a.appendChild(E('div','wfoot','자세한 내용은 집 냉장고 카드에 있습니다 · 119 신고 시 이 카드를 보여 주세요'));
+  row.appendChild(a);
+
+  /* 뒷면 — 약·병원·주소 */
+  var b=wcard('복용약 · 병원','뒷면');
+  b.appendChild(E('div','wmeta','약 이름·용량은 냉장고 옆 복약 시간표와 같습니다'));
+  var bb=E('div','wblks');
+  bb.appendChild(wblk('드시는 약',blank?'':clip(v.md,100),'',6.8));
+  bb.appendChild(wblk('병원 · 담당과',blank?'':clip(v.hp,52),'',6.8));
+  bb.appendChild(wblk('집 주소',blank?'':clip(v.ad,52),'',6.6));
+  b.appendChild(bb);
+  b.appendChild(E('div','wfoot','기록용 카드입니다 · 판단과 처치는 119 구급대원과 의료진이'));
+  row.appendChild(b);
+
+  wrap.appendChild(row);
+  return wrap;
+}
+
+/* ── 조립 ── */
+function draw(){
+  var v=mode==='sample'?SAMPLE:values();
+  var blank=(mode==='blank');
+  if(mode==='sample')blank=false;
+  var f=document.createDocumentFragment();
+  f.appendChild(buildFridge(v,blank));
+  var cut=E('div','cut');
+  cut.appendChild(E('span','sc','✂️'));
+  cut.appendChild(E('span',null,'여기서 자르세요 — 아래는 지갑에 넣는 카드 2장(85.6×54mm)'));
+  f.appendChild(cut);
+  f.appendChild(buildWallet(v,blank));
+  sheet.innerHTML='';
+  sheet.appendChild(f);
+
+  snote.className='snote';
+  if(mode==='sample')snote.textContent='예시로 채운 미리보기입니다. 위에 적으면 바로 이 종이에 채워집니다.';
+  else if(mode==='blank')snote.textContent='빈 양식 미리보기입니다. 이대로 인쇄해 손으로 적어도 됩니다.';
+  else snote.className='snote off';
+
+  fitAll();
+  scaleSheet();
+}
+
+/* 넘치는 글자만 조금씩 줄여 카드 안에 넣는다 (레이아웃은 그대로 두고 글자만) */
+function fitAll(){
+  var els=sheet.querySelectorAll('[data-base]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i],fs=parseFloat(el.dataset.base),min=parseFloat(el.dataset.min)||8,g=0;
+    var chkW=el.dataset.axis!=='h', chkH=el.dataset.axis!=='w';
+    el.style.fontSize=fs+'pt';
+    while(g++<80&&fs>min&&((chkW&&el.scrollWidth>el.clientWidth+1)||(chkH&&el.scrollHeight>el.clientHeight+1))){
+      fs=Math.max(min,fs*0.95);
+      el.style.fontSize=fs+'pt';
+    }
+  }
+}
+
+/* 화면 미리보기 축소 */
+function scaleSheet(){
+  var k=zoomed?1:Math.min(1,stage.clientWidth/PW);
+  sheet.style.transform='scale('+k+')';
+  fitwrap.style.width=(PW*k)+'px';
+  fitwrap.style.height=(PH*k)+'px';
+}
+
+function values(){
+  var v={};
+  for(var i=0;i<FIELDS.length;i++){v[FIELDS[i]]=($(FIELDS[i]).value||'').trim()}
+  return v;
+}
+function isEmpty(){
+  var v=values();
+  for(var k in v){if(v[k])return false}
+  return true;
+}
+
+/* ── 입력 반응 ── */
+var raf=0;
+function redraw(){
+  if(raf)return;
+  raf=requestAnimationFrame(function(){
+    raf=0;
+    mode=$('nm').value.trim()?'real':'blank';
+    draw();
+  });
+}
+FIELDS.forEach(function(id){
+  var e=$(id);
+  e.addEventListener('input',redraw);
+  if(id==='g1p'||id==='g2p'){
+    e.addEventListener('blur',function(){
+      var f=fmtPhone(e.value);
+      if(f!==e.value){e.value=f;redraw()}
+    });
+  }
+});
+
+/* ── 버튼 ── */
+$('mk').addEventListener('click',function(){
+  if(!$('nm').value.trim()){toast('어르신 성함을 먼저 적어 주세요.');$('nm').focus();return}
+  mode='real';draw();
+  sheet.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('pr').addEventListener('click',function(){
+  if(!$('nm').value.trim()){
+    mode='blank';draw();
+    toast('성함이 비어 있어 빈 양식으로 인쇄합니다. 손으로 적어 쓰세요.');
+  }else{
+    mode='real';draw();
+  }
+  setTimeout(function(){window.print()},160);
+});
+$('blankPr').addEventListener('click',function(){
+  mode='blank';draw();
+  setTimeout(function(){window.print()},160);
+});
+$('sample').addEventListener('click',function(){
+  FIELDS.forEach(function(id){$(id).value=SAMPLE[id]||''});
+  mode='real';draw();
+  toast('예시로 채웠습니다. 숫자와 이름을 실제 내용으로 바꿔 주세요.');
+});
+$('clr').addEventListener('click',function(){
+  FIELDS.forEach(function(id){$(id).value=''});
+  mode='blank';draw();
+  toast('입력한 내용을 지웠습니다.');
+});
+$('zoom').addEventListener('click',function(){
+  zoomed=!zoomed;
+  this.textContent=zoomed?'🔍 폭에 맞춰 보기':'🔍 실제 크기로 보기';
+  scaleSheet();
+  if(zoomed)stage.scrollLeft=0;
+});
+
+/* ── 카카오톡 공유 ── */
+var URL_SELF='https://aimami5691.github.io/tools/emergency-card.html';
+var TITLE='부모님 응급정보 카드, A4 한 장에';
+var TEXT='냉장고에 붙이는 큰 카드와 지갑에 넣는 명함 크기 카드 2장을 A4 한 장으로 만듭니다. 이름·주소·지병·복용약·병원·보호자 2명만 넣으면 끝. 무료, 입력값은 서버에 저장되지 않아요.';
+var toastTimer;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast'},3000);
+}
+function copyText(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  toast(ok?'복사했어요. 카카오톡 대화방에 붙여 넣으세요.':'복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요.');
+}
+$('kakao').addEventListener('click',function(){
+  var payload={title:TITLE,text:TEXT,url:URL_SELF};
+  function fallback(){copyText(TITLE+'\n'+TEXT+'\n'+URL_SELF)}
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){
+      if(!err||err.name!=='AbortError')fallback();
+    });
+  }
+});
+
+/* ── 인쇄 ── */
+window.addEventListener('beforeprint',function(){
+  sheet.style.transform='none';
+  fitwrap.style.width='auto';fitwrap.style.height='auto';
+  fitAll();
+});
+window.addEventListener('afterprint',function(){
+  scaleSheet();
+});
+var rz=0;
+window.addEventListener('resize',function(){
+  clearTimeout(rz);rz=setTimeout(scaleSheet,120);
+});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fitAll();scaleSheet()})}
+
+/* 시작: 예시 미리보기 */
+draw();
+setTimeout(scaleSheet,60);
+})();
+</script>
+</body>
+</html>
