@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2537">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/senior-label.html">
+<title>부모님 입원 준비물 이름 라벨 만들기 (무료, A4 한 장)</title>
+<meta name="description" content="부모님 입원 준비물에 붙일 이름 라벨을 이름만 넣어 A4 한 장에 만듭니다. 병실·보호자 연락처까지 넣고 인쇄하거나 PDF로 저장하세요. 가입·설치 없이 무료, 서버에 저장되지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부모님 입원 준비물 이름 라벨 만들기">
+<meta property="og:description" content="이름만 넣으면 옷·틀니통·약통에 붙일 이름 라벨이 A4 한 장에 나옵니다. 무료, 서버 저장 없음.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/senior-label.html">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0F2537;--navy2:#17384F;--teal:#0F766E;--teal-d:#0B5B55;--teal-l:#E4F5F3;
+  --bg:#F3F6FA;--card:#fff;--line:#D8E2E8;--ink:#18262E;--sub:#52646E;--red:#A3261F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.35;margin:8px 0 6px;font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 20px;font-size:18px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+label small{font-weight:400;color:var(--sub);font-size:16px}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:24px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes label{margin:0;flex:1 1 30%}
+.sizes input{position:absolute;opacity:0;width:1px;height:1px}
+.sizes span{display:block;text-align:center;padding:12px 6px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer}
+.sizes input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sizes input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;font-size:20px;padding:14px 22px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;flex:1 1 200px}
+button:hover{background:var(--teal-d)}
+button.ghost{background:#fff;color:var(--teal-d)}
+button.ghost:hover{background:var(--teal-l)}
+button.kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;flex:none;
+  margin-top:12px;padding:14px 16px;border:2px solid #E5C100;border-radius:12px;
+  background:#FEE500;color:#191919;font-size:21px;font-weight:900;line-height:1.35;letter-spacing:-.02em}
+button.kakao:hover{background:#F6D900}
+button.kakao:active{background:#EBD000}
+.check{margin-top:22px;padding:16px 18px;border-left:6px solid var(--teal);background:var(--teal-l);border-radius:6px;font-size:18px}
+.check b{display:block;margin-bottom:4px}
+.check ul{margin:6px 0 0;padding-left:22px}
+.check li{margin:4px 0}
+.err{color:var(--red);font-weight:700;min-height:1.6em;margin-top:10px}
+h2{font-size:20px;margin:28px 0 10px}
+.note{font-size:16px;color:var(--sub);margin:6px 0 0}
+.stage{overflow-x:auto;padding-bottom:8px}
+.sheet{width:210mm;height:297mm;background:#fff;padding:8mm;margin:0 auto;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line);transform-origin:top left}
+.grid{display:grid;gap:2mm;margin-bottom:3mm}
+.g1{grid-template-columns:repeat(2,1fr);grid-auto-rows:30mm}
+.g2{grid-template-columns:repeat(3,1fr);grid-auto-rows:20mm}
+.g3{grid-template-columns:repeat(4,1fr);grid-auto-rows:12mm}
+.g4{grid-template-columns:repeat(3,1fr);grid-auto-rows:14mm}
+.cell{border:.3mm dashed #8a9aa3;border-radius:2.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;padding:0 1.5mm;color:#000;line-height:1.15}
+.cell .n{font-weight:900;white-space:nowrap}
+.cell .s{font-weight:700;white-space:nowrap;margin-top:.8mm}
+.printmsg{padding:40mm 10mm;font-size:24pt;font-weight:900;text-align:center;line-height:1.4}
+footer{margin-top:26px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:19px;font-weight:800;color:var(--navy)}
+footer p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--navy);color:#fff;font-size:17px;font-weight:700;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(15,37,55,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm;height:297mm;overflow:hidden;background:#fff}
+  body{font-size:12pt}
+  .wrap{padding:0;max-width:none}
+  .wrap>*:not(.printzone){display:none!important}
+  .printzone h2,.printzone .note,.printzone .sample-note{display:none!important}
+  .stage{overflow:visible;padding:0;height:auto!important}
+  .sheet{width:210mm;height:297mm;overflow:hidden;box-shadow:none;margin:0;
+    transform:none!important;page-break-after:avoid;break-after:avoid}
+  button.kakao,.toast{display:none!important}
+  .cell{border-color:#6f7f88}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부모님 입원 준비물 이름 라벨 만들기","url":"https://aimami5691.github.io/tools/senior-label.html","description":"이름만 넣으면 옷·틀니통·약통에 붙일 이름 라벨이 A4 한 장에 나오는 무료 도구. 병실·보호자 연락처까지 넣고 인쇄하거나 PDF로 저장합니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}}</script>
+</head>
+<body>
+<div class="wrap">
+<h1>부모님 입원 준비물 이름 라벨</h1>
+<p class="lead">이름만 넣으면 옷·틀니통·약통에 붙일 이름 라벨이 A4 한 장에 나옵니다. 가입·설치 없이 무료이고, 입력한 이름은 서버에 저장되지 않습니다.</p>
+
+<div class="panel">
+<label for="nm">어르신 이름</label>
+<input type="text" id="nm" maxlength="8" placeholder="예: 김순자" autocomplete="off">
+<label for="rm">병실·호수 <small>(선택)</small></label>
+<input type="text" id="rm" maxlength="10" placeholder="예: 302호" autocomplete="off">
+<label for="ph">보호자 연락처 <small>(선택)</small></label>
+<input type="tel" id="ph" maxlength="13" placeholder="예: 010-1234-5678" autocomplete="off">
+<label>글자 크기</label>
+<div class="sizes" role="radiogroup" aria-label="글자 크기">
+<label><input type="radio" name="sz" value="1"><span>보통</span></label>
+<label><input type="radio" name="sz" value="1.15" checked><span>크게</span></label>
+<label><input type="radio" name="sz" value="1.3"><span>아주 크게</span></label>
+</div>
+<div class="err" id="err" role="alert"></div>
+<div class="actions">
+<button id="mk" type="button">라벨 만들기</button>
+<button id="pr" class="ghost" type="button">인쇄 / PDF로 저장</button>
+</div>
+<button id="kakao" class="kakao" type="button">카카오톡으로 가족에게 공유하기</button>
+</div>
+
+<div class="check">
+<b>출력 전 꼭 확인하세요</b>
+<ul>
+<li>용지: A4 전지 스티커용지를 쓰면 바로 붙일 수 있어요. 방수 라벨지는 세탁·물기에 더 잘 버텨요.</li>
+<li>일반 용지에 인쇄하면 세탁하면 지워질 수 있어요. 옷에는 방수 라벨지나 다림질 라벨을 권해요.</li>
+<li>인쇄 창에서 배율 100%(실제 크기), 여백 없음으로 맞춰야 칸 크기가 정확해요.</li>
+<li>처음에는 일반 종이로 한 장 시험 인쇄해 보세요.</li>
+<li>카카오톡 안에서 열었을 때는 우측 상단(⋮) → 다른 브라우저로 열기 후 인쇄/PDF 저장을 눌러 주세요.</li>
+</ul>
+</div>
+
+<div class="printzone">
+<h2>미리보기</h2>
+<p class="note">점선은 자르는 선이에요. 인쇄하면 점선도 함께 나와요.</p>
+<p class="note sample-note" id="snote">예시 미리보기입니다. 이름을 넣으면 바로 바뀝니다.</p>
+<div class="stage" id="stage"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<footer>
+<div class="brand">라이프나침반</div>
+<p>생활 속 일을 1분 안에 정리하는 무료 도구 · <a href="https://aimami5691.github.io/tools/">무료 도구 더 보기</a></p>
+<p>병동마다 이름 표기 규칙이 다를 수 있으니 입원 안내를 함께 확인해 주세요.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var sheet=$('sheet'), stage=$('stage'), snote=$('snote');
+var SAMPLE={n:'김순자',r:'302호',p:'010-1234-5678'};
+var PAGE_MM=210, PT_PER_MM=3.7795;
+
+function scaleSheet(){
+  var w=stage.clientWidth, full=PAGE_MM*PT_PER_MM;
+  var k=Math.min(1,w/full);
+  sheet.style.transform=k<1?'scale('+k+')':'none';
+  stage.style.height=k<1?(297*PT_PER_MM*k+16)+'px':'auto';
+}
+
+function last4(p){var d=p.replace(/\D/g,'');return d.length>=4?d.slice(-4):''}
+
+function cell(main,sub,base){
+  var c=document.createElement('div');c.className='cell';
+  var n=document.createElement('div');n.className='n';n.textContent=main;n.style.fontSize=base+'pt';
+  c.appendChild(n);
+  if(sub){var s=document.createElement('div');s.className='s';s.textContent=sub;s.style.fontSize=(base*0.5)+'pt';c.appendChild(s)}
+  return c;
+}
+
+/* 같은 줄(그리드) 안의 글자 크기를 똑같이 줄여, 칸마다 크기가 달라 보이지 않게 한다 */
+function fit(g){
+  var cs=g.querySelectorAll('.cell'), i, j, k=1, guard=0, base=[];
+  for(i=0;i<cs.length;i++){
+    base[i]=[];
+    for(j=0;j<cs[i].children.length;j++)base[i][j]=parseFloat(cs[i].children[j].style.fontSize);
+  }
+  function overflow(){
+    for(var n=0;n<cs.length;n++){
+      var c=cs[n];
+      if(c.scrollWidth>c.clientWidth+1||c.scrollHeight>c.clientHeight+1)return true;
+    }
+    return false;
+  }
+  while(guard++<90&&overflow()){
+    k*=0.93;
+    for(i=0;i<cs.length;i++)for(j=0;j<cs[i].children.length;j++)
+      cs[i].children[j].style.fontSize=(base[i][j]*k)+'pt';
+  }
+}
+
+function grid(cls,count,make){
+  var g=document.createElement('div');g.className='grid '+cls;
+  for(var i=0;i<count;i++)g.appendChild(make(i));
+  sheet.appendChild(g);return g;
+}
+
+function values(){return {n:$('nm').value.trim(),r:$('rm').value.trim(),p:$('ph').value.trim()}}
+
+function sizeK(){return parseFloat(document.querySelector('input[name=sz]:checked').value)}
+
+function draw(d,sample){
+  sheet.innerHTML='';
+  var k=sizeK(), l4=last4(d.p), ph=d.p;
+  var a=grid('g1',6,function(){return cell(d.n,d.r,26*k)});
+  var b=grid('g2',12,function(){return cell(d.n,l4?('번호 '+l4):'',19*k)});
+  var c=grid('g3',16,function(){return cell(d.n,'',13*k)});
+  var e=grid('g4',6,function(){return ph?cell('보호자 '+ph,'',11):cell(d.n,'',14*k)});
+  [a,b,c,e].forEach(fit);
+  snote.style.display=sample?'block':'none';
+  scaleSheet();
+}
+
+/* 화면에 보이는 라벨을 실제로 만든다. 이름이 없으면 경고만 하고 만들지 않는다. */
+function build(){
+  var d=values();
+  if(!d.n){$('err').textContent='어르신 이름을 입력해 주세요.';$('nm').focus();return false}
+  $('err').textContent='';
+  draw(d,false);
+  return true;
+}
+
+/* 첫 화면: 예시로 한 번 그려 둔다 */
+draw(SAMPLE,true);
+
+['nm','rm','ph'].forEach(function(id){
+  $(id).addEventListener('input',function(){
+    var d=values();
+    if(d.n) draw(d,false); else draw(SAMPLE,true);
+    if($('err').textContent)$('err').textContent='';
+  });
+});
+document.querySelectorAll('input[name=sz]').forEach(function(r){
+  r.addEventListener('change',function(){var d=values();draw(d.n?d:SAMPLE,!d.n)});
+});
+
+$('mk').addEventListener('click',function(){
+  if(build()) sheet.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('pr').addEventListener('click',function(){
+  if(build()) setTimeout(function(){window.print()},150);
+});
+
+/* ── 카카오톡 공유 ── */
+var URL_SELF='https://aimami5691.github.io/tools/senior-label.html';
+var TITLE='부모님 입원 준비물 이름 라벨, 1분에 만들기';
+var TEXT='이름만 넣으면 옷·틀니통·약통에 붙일 이름 라벨이 A4 한 장에 나옵니다. 설치 없이 무료, 입력한 이름은 서버에 저장되지 않아요.';
+
+var toastTimer;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast'},2600);
+}
+function copyText(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  toast(ok?'복사했어요. 카카오톡 대화방에 붙여 넣으세요.':'복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요.');
+}
+$('kakao').addEventListener('click',function(){
+  var payload={title:TITLE,text:TEXT,url:URL_SELF};
+  function fallback(){copyText(TITLE+'\n'+TEXT+'\n'+URL_SELF)}
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){
+      if(!err||err.name!=='AbortError')fallback();
+    });
+  }
+});
+
+/* ── 인쇄: 1장 고정, 이름 없이 인쇄하면 빈 라벨 대신 안내 ── */
+var backup=null;
+window.addEventListener('beforeprint',function(){
+  sheet.style.transform='none';
+  if(!values().n){
+    backup=sheet.innerHTML;
+    sheet.innerHTML='<div class="printmsg">이름을 입력한 뒤 다시 인쇄해 주세요.</div>';
+  }
+});
+window.addEventListener('afterprint',function(){
+  if(backup){sheet.innerHTML=backup;backup=null}
+  scaleSheet();
+});
+window.addEventListener('resize',scaleSheet);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(scaleSheet)}
+})();
+</script>
+</body>
+</html>
