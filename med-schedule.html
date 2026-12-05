@@ -118,6 +118,15 @@ h2.pvttl{font-size:20px;margin:28px 0 6px}
 .empty{padding:28px 12px;text-align:center;color:#555;font-size:15px}
 .printmsg{padding:60mm 10mm;font-size:22pt;font-weight:900;text-align:center;line-height:1.45}
 
+.xlink{margin:26px 0 0;padding:16px 16px 18px;border:2px solid #B8E5E1;border-radius:14px;background:var(--teal-l)}
+.xlink .xt{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--teal-d);text-align:center;line-height:1.5}
+.xlink a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 14px;
+  border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal-d);
+  font-size:20px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.xlink a:hover{background:var(--teal);color:#fff}
+.xlink a:active{background:var(--teal-d);color:#fff}
+.xlink a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
 footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
 footer .brand{font-size:19px;font-weight:800;color:var(--navy)}
 footer p{margin:6px 0 0;font-size:15px;color:var(--sub)}
@@ -156,6 +165,7 @@ footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
   .wrap{padding:0;max-width:none}
   .wrap>*:not(.printzone){display:none!important}
   .printzone h2.pvttl,.printzone .sample-note{display:none!important}
+  .xlink{display:none!important}
   .stage{overflow:visible}
   .paper{width:190mm;height:277mm;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
     display:flex;flex-direction:column;font-size:12pt;overflow:hidden}
@@ -241,6 +251,11 @@ footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
 <h2 class="pvttl">미리보기</h2>
 <p class="sample-note" id="snote">예시 미리보기입니다. 약 이름을 입력하면 바로 바뀝니다.</p>
 <div class="stage"><div class="paper" id="paper"></div></div>
+</div>
+
+<div class="xlink">
+<p class="xt">옷과 수건에 붙일 이름 라벨도 있어요</p>
+<a href="./senior-label.html">🏷️ 부모님 입원 준비물 이름 라벨 만들기</a>
 </div>
 
 <footer>
