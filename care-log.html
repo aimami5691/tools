@@ -102,7 +102,7 @@ table.idt{margin-top:2.6mm}
 table.idt th{width:auto;font-size:8.4pt}
 table.idt td{font-size:10.5pt;font-weight:800;letter-spacing:-.01em}
 h3.sh{font-size:10pt;margin:3.2mm 0 1mm;font-weight:900;letter-spacing:-.02em}
-h3.sh i{color:#0f6b73;font-style:normal;margin-right:1.2mm}
+h3.sh i{color:#0f6b73;font-style:normal;margin-right:.6mm}
 p.hint{margin:0 0 1mm;font-size:7.2pt;color:#5a6b73;line-height:1.35}
 td.mc{font-size:8.3pt;white-space:nowrap;padding:1.4mm 1.6mm}
 .opt{display:inline-flex;align-items:center;gap:1mm;white-space:nowrap;margin-right:2.8mm}
@@ -454,7 +454,7 @@ function draw(d){
   sh.appendChild(t1);
 
   /* 1. 식사 · 수분 · 배변 */
-  var h1=mk('h3','sh');h1.appendChild(mk('i',null,'1'));h1.appendChild(document.createTextNode('식사 · 수분 · 배변'));
+  var h1=mk('h3','sh');h1.appendChild(mk('i',null,'1'));h1.appendChild(document.createTextNode(' 식사 · 수분 · 배변'));
   sh.appendChild(h1);
   var t2=mk('table','rec');
   t2.appendChild(colgroup(['22mm','56mm','56mm','56mm']));
@@ -487,7 +487,7 @@ function draw(d){
   sh.appendChild(t2);
 
   /* 2. 복약 */
-  var h2b=mk('h3','sh');h2b.appendChild(mk('i',null,'2'));h2b.appendChild(document.createTextNode('복약'));
+  var h2b=mk('h3','sh');h2b.appendChild(mk('i',null,'2'));h2b.appendChild(document.createTextNode(' 복약'));
   sh.appendChild(h2b);
   sh.appendChild(mk('p','hint','약 이름·용량은 집에 붙여 둔 복약표를 보고 확인하세요.'));
   var t3=mk('table','rec');
@@ -514,7 +514,7 @@ function draw(d){
   sh.appendChild(t3);
 
   /* 3. 활력 */
-  var h3b=mk('h3','sh');h3b.appendChild(mk('i',null,'3'));h3b.appendChild(document.createTextNode('활력'));
+  var h3b=mk('h3','sh');h3b.appendChild(mk('i',null,'3'));h3b.appendChild(document.createTextNode(' 활력'));
   sh.appendChild(h3b);
   sh.appendChild(mk('p','hint','잰 때만 적고, 안 쟀으면 비워 두세요.'));
   var t4=mk('table','rec');
@@ -531,7 +531,7 @@ function draw(d){
   sh.appendChild(t4);
 
   /* 4. 특이사항 */
-  var h4=mk('h3','sh');h4.appendChild(mk('i',null,'4'));h4.appendChild(document.createTextNode('특이사항 · 전달 메모'));
+  var h4=mk('h3','sh');h4.appendChild(mk('i',null,'4'));h4.appendChild(document.createTextNode(' 특이사항 · 전달 메모'));
   sh.appendChild(h4);
   sh.appendChild(mk('p','hint','잠은 잘 잤는지, 기분·통증·식사 태도, 보호자에게 알릴 일, 내일 예정(검사·면회)을 적어 주세요.'));
   var memo=mk('div','memo');
