@@ -96,16 +96,17 @@ h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
 .blk .lb em{font-style:normal;font-weight:700;color:#6a7a85;font-size:7.6pt;letter-spacing:0}
 .blk .vl{flex:1 1 auto;min-height:0;overflow:hidden;font-weight:800;color:#0b0b0b;line-height:1.38;white-space:pre-line}
 .addr{flex:0 0 22mm}
-.cond,.meds{flex:1 1 0;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
+.cond{flex:0 0 28mm;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
+.meds{flex:0 0 32mm;background:#f2f8f8;border:.3mm solid #cfe0e0;border-radius:1.2mm;padding:1.5mm 2.6mm 1.2mm}
 .hosp{flex:0 0 16mm}
 .door{font-size:10.2pt;font-weight:700;color:#2b3a44;margin-top:.7mm;line-height:1.35;white-space:pre-line}
 .door b{color:var(--teal-d);font-weight:900}
-.guards{flex:0 0 29mm;display:grid;grid-template-rows:1fr 1fr;gap:1.4mm}
+.guards{flex:1 1 auto;min-height:34mm;display:grid;grid-template-rows:1fr 1fr;gap:1.4mm}
 .g{display:flex;align-items:center;gap:2.6mm;border:.35mm solid #c9d6db;border-left:1.6mm solid var(--teal);
   border-radius:1mm;padding:0 3mm;background:#f1f7f7;min-height:0;overflow:hidden}
 .g .gl{flex:0 0 auto;font-size:9.4pt;font-weight:900;color:var(--teal-d)}
 .g .gr{flex:1 1 auto;min-width:0;font-size:13pt;font-weight:900;color:#16262e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g .gp{flex:0 0 auto;font-size:22pt;font-weight:900;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
+.g .gp{flex:0 0 auto;font-size:23pt;font-weight:900;color:var(--navy);letter-spacing:.01em;white-space:nowrap}
 .fnote{flex:0 0 auto;border-top:.3mm dotted #9fb0ba;padding-top:.9mm;font-size:6.9pt;line-height:1.45;color:#4a5a66;font-weight:600}
 .fnote div+div{margin-top:.3mm}
 .bl{height:7.4mm;border-bottom:.3mm dotted #8a9aa3;margin:0 0 1.4mm}
@@ -419,7 +420,7 @@ function buildFridge(v,blank){
     hd.appendChild(E('div','bl','')).style.height='14mm';
     var mb=E('div','meta','생년월일 · 나이 · 혈액형');hd.appendChild(mb);mb.style.color='#7a8a94';
   }else{
-    hd.appendChild(fit('div','nm',v.nm||'이름',34,20,'w'));
+    hd.appendChild(fit('div','nm',v.nm||'이름',38,22,'w'));
     var m=metaText(v);
     if(m)hd.appendChild(E('div','meta',m));
   }
@@ -442,13 +443,13 @@ function buildFridge(v,blank){
   /* 지병 · 알레르기 */
   var cond=blk('지병 · 알레르기','약 알레르기는 맨 앞줄','cond');
   if(blank||!v.cd)cond.appendChild(lines(3));
-  else cond.appendChild(fit('div','vl',v.cd,16,9));
+  else cond.appendChild(fit('div','vl',v.cd,17,9));
   body.appendChild(cond);
 
   /* 드시는 약 */
   var meds=blk('드시는 약','냉장고 옆 복약 시간표도 함께','meds');
   if(blank||!v.md)meds.appendChild(lines(3));
-  else meds.appendChild(fit('div','vl',v.md,14.5,8.5));
+  else meds.appendChild(fit('div','vl',v.md,16,8.5));
   body.appendChild(meds);
 
   /* 병원 */
@@ -503,7 +504,7 @@ function clip(t,n){
 }
 function buildWallet(v,blank){
   var wrap=E('div','wallet');
-  wrap.appendChild(E('div','wtitle','✂️ 점선을 따라 자르면 지갑용 카드 2장(85.6×54mm) · 한 장은 부모님 지갑, 한 장은 보호자 지갑에'));
+  wrap.appendChild(E('div','wtitle','지갑 카드 2장 — 한 장은 부모님 지갑에, 한 장은 보호자 지갑에 넣어 두세요'));
   var row=E('div','wrow');
 
   /* 앞면 — 알레르기·보호자 */
@@ -543,7 +544,7 @@ function draw(){
   f.appendChild(buildFridge(v,blank));
   var cut=E('div','cut');
   cut.appendChild(E('span','sc','✂️'));
-  cut.appendChild(E('span',null,'여기서 자르세요 — 아래는 지갑에 넣는 미니 카드'));
+  cut.appendChild(E('span',null,'여기서 자르세요 — 아래는 지갑에 넣는 카드 2장(85.6×54mm)'));
   f.appendChild(cut);
   f.appendChild(buildWallet(v,blank));
   sheet.innerHTML='';
