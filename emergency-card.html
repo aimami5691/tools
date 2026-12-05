@@ -431,7 +431,7 @@ function buildFridge(v,blank){
 
   /* 집 주소 */
   var addr=blk('집 주소',null,'addr');
-  if(blank||!v.ad)addr.appendChild(lines(2));
+  if(blank||!v.ad)addr.appendChild(lines(1));
   else addr.appendChild(fit('div','vl',v.ad,16,9));
   var door=E('div','door');
   door.appendChild(E('b',null,'현관 '));
@@ -445,13 +445,13 @@ function buildFridge(v,blank){
 
   /* 지병 · 알레르기 */
   var cond=blk('지병 · 알레르기','약 알레르기는 맨 앞줄','cond');
-  if(blank||!v.cd)cond.appendChild(lines(3));
+  if(blank||!v.cd)cond.appendChild(lines(2));
   else cond.appendChild(fit('div','vl',v.cd,17,9));
   body.appendChild(cond);
 
   /* 드시는 약 */
   var meds=blk('드시는 약','냉장고 옆 복약 시간표도 함께','meds');
-  if(blank||!v.md)meds.appendChild(lines(3));
+  if(blank||!v.md)meds.appendChild(lines(2));
   else meds.appendChild(fit('div','vl',v.md,16,8.5));
   body.appendChild(meds);
 
