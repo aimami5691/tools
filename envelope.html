@@ -390,7 +390,8 @@ function frontHTML(d,w,h){
   var ph=d.phrase||phrase();
   var chars=Array.from(ph.han);
   var n=chars.length;
-  var fs=w*(n>=3?0.255:0.285);
+  /* 가로뿐 아니라 세로에도 맞춰, 작은 봉투에서 글자가 넘치지 않게 한다 */
+  var fs=Math.min(w*(n>=3?0.255:0.285),h*(n>=3?0.145:0.21));
   var gap=fs*0.30;
   var extra=chars[0]==='祝'?fs*0.45:0;
   var boxH=n*fs*1.08+(n-1)*gap+extra;
@@ -406,16 +407,20 @@ function frontHTML(d,w,h){
 /* ── 봉투 뒷면: 왼쪽 아래 소속(오른쪽 위) · 이름(왼쪽 아래) ── */
 function backHTML(d,w,h){
   var k=w/90;
-  var nmSize=8.2*k, ssSize=4.5*k;
   var left=13*k, bottom=17*k, gapCol=3.6*k;
+  var nmLen=Math.max(1,Array.from(d.name||'').length);
+  var ssLen=Math.max(1,Array.from(d.sosok||'').length);
+  var nmSize=Math.min(8.2*k,(h-bottom*2)/Math.max(1,nmLen*1.12));
+  var nameH0=nmLen*nmSize*1.12;
+  var lift0=Math.min(nameH0*0.55,h*0.18);
+  var ssSize=Math.min(4.5*k,(h-bottom*2-lift0)/Math.max(1,ssLen*1.12));
   var nameCol='',i;
   var nm=Array.from(d.name||'');
   for(i=0;i<nm.length;i++)nameCol+='<span style="font-size:'+nmSize.toFixed(2)+'mm">'+esc(nm[i])+'</span>';
   var ssCol='';
   var ss=Array.from(d.sosok||'');
   for(i=0;i<ss.length;i++)ssCol+='<span style="font-size:'+ssSize.toFixed(2)+'mm">'+esc(ss[i])+'</span>';
-  var nameH=nm.length*nmSize*1.12;
-  var lift=Math.max(0,nameH*0.55);
+  var lift=Math.max(0,lift0);
   var sosokBox=ss.length?('<div class="bcol" style="font-size:'+ssSize.toFixed(2)+'mm;margin-bottom:'+lift.toFixed(2)+'mm">'+ssCol+'</div>'):'';
   return '<div class="bgroup" style="left:'+left.toFixed(2)+'mm;bottom:'+bottom.toFixed(2)+'mm;gap:'+gapCol.toFixed(2)+'mm;font-family:'+FONTS[d.font||'gungsuh']+'">'
     +sosokBox
