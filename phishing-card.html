@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2233">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/phishing-card.html">
+<title>의심 전화 3초 대응 카드 만들기 (전화기 옆 큰글씨 A4, 무료)</title>
+<meta name="description" content="부모님이 보이스피싱·사칭 전화를 받았을 때 3초 안에 끊고 자녀에게 전화하도록, ① 일단 끊기 ② 문자 링크 누르지 않기 ③ 자녀 번호로 직접 전화 3줄과 자녀 번호 2개를 32~40pt 큰글씨로 적은 A4 한 장을 만듭니다. 신고 번호 경찰 112·금융감독원 1332·한국인터넷진흥원 118, 가입·설치 없이 무료, 입력값은 서버에 저장되지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="의심 전화 3초 대응 카드 (전화기 옆 큰글씨 A4)">
+<meta property="og:description" content="끊기·링크 금지·자녀에게 전화 3줄과 자녀 번호 2개를 큰글씨로. A4 한 장에 포스터 + 지갑·휴대폰 케이스용 미니 카드. 무료, 서버 저장 없음.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/phishing-card.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0f2233;--navy2:#16324a;--teal:#0f6b73;--teal-d:#0a5459;--teal-l:#e7f2f2;
+  --bg:#f7f8f9;--card:#fff;--line:#dcdcdc;--ink:#1a1a1a;--sub:#4a5a66;--kakao:#FEE500;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:19px;line-height:1.66;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+
+h1{font-size:29px;line-height:1.32;font-weight:900;letter-spacing:-.02em;color:var(--navy);margin:8px 0 10px}
+.lead{font-size:18px;line-height:1.7;color:#2b3a44;margin:0 0 6px}
+.lead b{color:var(--navy)}
+.sint{font-size:16px;color:var(--sub);margin:10px 0 0}
+.safe-line{margin:12px 0 0;padding:12px 14px;border:2px solid #b8e5e1;border-radius:12px;background:var(--teal-l);
+  font-size:16px;font-weight:700;color:var(--teal-d);line-height:1.55}
+
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
+legend{font-size:17px;font-weight:900;color:var(--teal-d);padding:0;letter-spacing:-.01em}
+label{display:block;font-weight:800;font-size:18px;margin:14px 0 6px;line-height:1.45}
+label small{font-weight:400;color:var(--sub);font-size:15px}
+.hint{font-size:15px;color:var(--sub);line-height:1.6;margin:6px 0 0}
+.hint b{color:var(--teal-d)}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:20px;font-weight:600;
+  padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:56px}
+input:focus,button:focus-visible,a:focus-visible,.chk:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:360px){.row2{grid-template-columns:1fr}}
+.kid+.kid{margin-top:12px;padding-top:6px;border-top:2px dashed #e6eeef}
+.kid label:first-child{margin-top:8px}
+
+.chk{display:flex;align-items:flex-start;gap:12px;margin:10px 0 0;padding:12px 14px;
+  border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.chk input{flex:0 0 auto;width:28px;height:28px;margin:4px 0 0;accent-color:var(--teal)}
+.chk .ct{font-size:18px;font-weight:800;line-height:1.45;color:var(--navy)}
+.chk .cd{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:3px;line-height:1.5}
+.chk input:checked~.ct{color:var(--teal-d)}
+.chk:has(input:checked){border-color:#9ed9d1;background:#f4fbfa}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .wide{grid-column:1/-1}
+@media(max-width:380px){.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}}
+button{font:inherit;font-weight:800;font-size:19px;border-radius:12px;border:2px solid var(--teal);
+  background:var(--teal);color:#fff;cursor:pointer;min-height:56px;padding:12px 16px;line-height:1.3}
+button:hover{background:var(--teal-d);border-color:var(--teal-d)}
+button.ghost{background:#fff;color:var(--teal-d)}
+button.ghost:hover{background:var(--teal-l)}
+button.navy{background:var(--navy);border-color:var(--navy)}
+button.navy:hover{background:var(--navy2);border-color:var(--navy2)}
+button.kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:12px;
+  border:2px solid #e5c100;border-radius:14px;background:var(--kakao);color:#191919;
+  font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+button.kakao:hover{background:#f6d900;border-color:#d9b900}
+button.kakao:active{background:#ebd000}
+
+.check{margin-top:18px;padding:16px 18px;border-left:6px solid var(--teal);background:var(--teal-l);border-radius:8px;font-size:17px;line-height:1.65}
+.check>b{display:block;margin-bottom:6px;color:var(--navy);font-size:18px}
+.check li b{color:var(--navy);font-size:inherit;display:inline}
+.check ul{margin:4px 0 0;padding-left:20px}
+.check li{margin:5px 0}
+.privacy{margin-top:14px;padding:14px 16px;border:2px solid #e0a64b;background:#fff4e2;border-radius:12px;font-size:16px;line-height:1.65;color:#5b3e05;font-weight:600}
+.privacy b{color:#5b3e05}
+
+h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
+.note{font-size:16px;color:var(--sub);margin:0 0 10px}
+.snote{font-size:16px;color:var(--teal-d);font-weight:700;margin:0 0 10px}
+.snote.off{display:none}
+
+.stage{overflow-x:auto;overflow-y:hidden;padding:0 0 6px}
+.fitwrap{margin:0 auto}
+.sheet{width:210mm;height:297mm;background:#fff;transform-origin:top left;
+  box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(15,34,51,.5);
+  display:flex;flex-direction:column;padding:6mm;color:#000;font-size:10pt}
+
+/* ── 포스터 (전화기 옆) ── */
+.poster{flex:1 1 auto;min-height:0;border:.7mm solid var(--navy);border-radius:2mm;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.pstrip{flex:0 0 auto;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:1.6mm 5mm;font-size:9pt;font-weight:800;letter-spacing:.12em}
+.pstrip .r{letter-spacing:0;font-weight:700;font-size:9.4pt}
+.pbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:2.2mm;padding:3.6mm 5mm 3mm}
+
+.phead{flex:0 0 auto;border-bottom:.5mm solid var(--navy);padding-bottom:1.6mm}
+.phead .kick{font-size:12.5pt;font-weight:900;color:var(--teal-d);letter-spacing:-.01em;line-height:1.25}
+.phead .big{font-weight:900;color:var(--navy);line-height:1.12;letter-spacing:-.03em;margin-top:.8mm;white-space:nowrap;overflow:hidden}
+.phead .sub{font-size:9.6pt;font-weight:800;color:#2b3a44;margin-top:1mm;line-height:1.3}
+
+.steps{flex:0 0 auto;display:grid;grid-template-rows:1fr 1fr 1fr;gap:1.4mm}
+.st{display:flex;align-items:center;gap:3mm;border:.35mm solid #c9d6db;border-left:1.8mm solid var(--teal);
+  border-radius:1mm;background:#f1f7f7;padding:1.5mm 3mm;min-height:0;overflow:hidden}
+.st .n{flex:0 0 auto;width:7.6mm;height:7.6mm;border-radius:50%;background:var(--teal);color:#fff;
+  font-weight:900;font-size:13pt;display:flex;align-items:center;justify-content:center;line-height:1}
+.st .tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.st .t1{font-weight:900;color:#12262e;line-height:1.18;letter-spacing:-.02em}
+.st .t2{font-size:8pt;font-weight:600;color:#4a5a66;line-height:1.25;margin-top:.3mm}
+
+.phones{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:1.4mm}
+.pnote{flex:0 0 auto;font-size:8.6pt;font-weight:900;color:var(--teal-d);letter-spacing:-.01em}
+.prow{display:flex;align-items:center;gap:3mm;border:.4mm solid #b6d4d2;border-left:1.8mm solid var(--navy);
+  border-radius:1mm;background:#eef7f6;padding:0 3.2mm;min-height:0;overflow:hidden}
+.prow .pn{flex:0 0 auto;font-size:12pt;font-weight:900;color:var(--teal-d);white-space:nowrap;max-width:44mm;overflow:hidden;text-overflow:ellipsis}
+.prow .pp{flex:1 1 auto;min-width:0;text-align:right;font-size:38pt;font-weight:900;color:var(--navy);
+  letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.prow .pp.fill{display:block;height:9mm;border-bottom:.4mm dotted #6f7f88}
+.prow.blank{flex-direction:column;align-items:stretch;justify-content:center;gap:1.6mm;padding:2mm 3.2mm 3mm}
+.prowtop{display:flex;align-items:baseline;gap:2.6mm;min-width:0}
+.prowtop .nf{flex:0 0 42mm;height:5.4mm;border-bottom:.35mm dotted #6f7f88}
+.prow .pp.full{display:block;flex:0 0 auto;width:100%;height:10mm;border-bottom:.4mm dotted #6f7f88}
+
+.tblock{flex:0 0 auto;display:flex;flex-direction:column;gap:.8mm;min-height:0}
+.tblock .tl{font-size:9pt;font-weight:900;color:var(--teal-d)}
+.trow{display:flex;align-items:flex-start;gap:2.5mm;border-top:.25mm solid #dde6e8;padding:.9mm 0;overflow:hidden}
+.trow .tn{flex:0 0 52mm;font-size:8.6pt;font-weight:900;color:var(--navy);line-height:1.3}
+.trow .tv{flex:1 1 auto;min-width:0;font-size:8.6pt;font-weight:700;color:#2b3a44;line-height:1.3}
+.trow .tv b{color:var(--teal-d);font-weight:900}
+
+.codes{flex:0 0 auto;display:flex;align-items:center;gap:3mm;background:var(--navy);color:#fff;
+  border-radius:1.2mm;padding:1.8mm 3.6mm;overflow:hidden}
+.codes .cl{flex:0 0 auto;font-size:8.4pt;font-weight:900;letter-spacing:.06em}
+.codes .cc{flex:1 1 auto;display:flex;justify-content:space-between;gap:2mm;min-width:0}
+.codes .cd{font-size:8.6pt;font-weight:800;white-space:nowrap}
+.codes .cd b{font-size:16pt;font-weight:900;letter-spacing:.01em;margin-left:1mm}
+
+.pass{flex:0 0 auto;display:flex;align-items:baseline;gap:2.5mm;border:.3mm dashed #8a9aa3;border-radius:1mm;
+  padding:1.5mm 3mm;background:#fafcfc;overflow:hidden}
+.pass .pl{flex:0 0 auto;font-size:8.4pt;font-weight:900;color:var(--teal-d);white-space:nowrap}
+.pass .pv{flex:1 1 auto;min-width:0;font-size:11pt;font-weight:900;color:#12262e;line-height:1.3}
+.pass .pv.fill{display:block;height:5.6mm;border-bottom:.35mm dotted #6f7f88}
+.pass .px{flex:0 0 auto;font-size:7.6pt;font-weight:700;color:#5a6b76;white-space:nowrap}
+
+.pfoot{flex:0 0 auto;border-top:.3mm dotted #9fb0ba;padding-top:.9mm;font-size:6.8pt;line-height:1.4;color:#4a5a66;font-weight:600}
+.pfoot div+div{margin-top:.2mm}
+
+/* ── 컷선 ── */
+.cut{flex:0 0 6mm;display:flex;align-items:center;gap:2.5mm;color:#5a6b76;font-size:8.4pt;font-weight:800}
+.cut::before,.cut::after{content:"";flex:1 1 auto;border-top:.35mm dashed #6f7f88}
+.cut .sc{font-size:11pt;line-height:1}
+
+/* ── 아래: 미니 카드 + 수칙 ── */
+.footzone{flex:0 0 57mm;display:flex;gap:4mm;min-height:0}
+.mcard{flex:0 0 85.6mm;height:54mm;border:.35mm dashed #6f7f88;border-radius:1.6mm;background:#fff;overflow:hidden;
+  padding:2mm 2.4mm;display:flex;flex-direction:column}
+.mhead{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;
+  font-size:7pt;font-weight:800;letter-spacing:.08em;padding:.8mm 1.6mm;border-radius:.6mm}
+.mhead .r{letter-spacing:0;font-weight:700;font-size:6.8pt}
+.mtitle{font-size:11pt;font-weight:900;color:var(--navy);line-height:1.2;margin-top:1mm}
+.msub{font-size:6.6pt;font-weight:800;color:var(--teal-d);margin-top:.4mm}
+.mlist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.9mm;margin-top:.6mm}
+.mrow{display:flex;align-items:baseline;gap:1.6mm;overflow:hidden}
+.mrow .ml{flex:0 0 auto;font-size:6.6pt;font-weight:900;color:var(--teal-d)}
+.mrow .mn{flex:0 1 auto;font-size:7.2pt;font-weight:800;color:#2b3a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26mm}
+.mrow .mp{flex:1 1 auto;min-width:0;text-align:right;font-size:11pt;font-weight:900;color:var(--navy);white-space:nowrap;letter-spacing:.01em}
+.mrow .mp.fill{display:block;height:4.4mm;border-bottom:.3mm dotted #8a9aa3}
+.mrule{margin-top:.8mm;border-top:.25mm solid #d3dde1;padding-top:.7mm;font-size:6.4pt;font-weight:800;color:#12262e;line-height:1.35}
+.mrule b{color:var(--teal-d)}
+.mcode{font-size:6.6pt;font-weight:900;color:var(--navy);margin-top:.5mm;letter-spacing:.01em}
+.mfoot{margin-top:auto;border-top:.25mm dotted #c3cdd3;padding-top:.5mm;font-size:5.6pt;font-weight:700;color:#5a6b76;line-height:1.25}
+
+.bside{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1.4mm;overflow:hidden}
+.bside .bh{font-size:8.6pt;font-weight:900;color:var(--teal-d)}
+.bside ul{margin:0;padding-left:4.4mm;font-size:8pt;font-weight:700;color:#2b3a44;line-height:1.42}
+.bside li{margin:0 0 .5mm}
+.bside .bw{font-size:8pt;font-weight:900;color:var(--navy);background:#eef7f6;border:.3mm solid #b6d4d2;
+  border-radius:1mm;padding:1.4mm 2.4mm;line-height:1.35}
+.bside .bt{font-size:7.6pt;font-weight:700;color:#2b3a44;background:#fafcfc;border:.3mm dashed #b6c6cc;
+  border-radius:1mm;padding:1.4mm 2.4mm;line-height:1.4}
+.bside .bt b{color:var(--teal-d)}
+.bside .bs{font-size:6.4pt;font-weight:600;color:#5a6b76;line-height:1.35;margin-top:auto}
+
+/* ── 화면: 인쇄 전 주의 ── */
+.xlink{margin:28px 0 0;padding:16px;border:2px solid #b8e5e1;border-radius:14px;background:var(--teal-l)}
+.xlink .xt{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--teal-d);text-align:center;line-height:1.5}
+.xlink a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 14px;
+  border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal-d);
+  font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.xlink a:hover{background:var(--teal);color:#fff}
+.xlink a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.xlink a+a{margin-top:10px}
+.xlink a.paid{background:var(--navy);border-color:var(--navy);color:#fff}
+.xlink a.paid:hover{background:var(--navy2)}
+.xlink a.paid small{display:block;font-size:15px;font-weight:700;color:#bcd3d6;margin-top:2px}
+
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{font-weight:800;color:var(--navy);cursor:pointer;list-style:none;font-size:18px;line-height:1.5}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--teal);font-weight:900}
+details[open] summary::after{content:" –"}
+details p{margin:10px 0 0;color:#2b3a44;line-height:1.7;font-size:17px}
+
+footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:19px;font-weight:900;color:var(--navy)}
+footer p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.6}
+footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--navy);color:#fff;font-size:17px;font-weight:700;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(15,34,51,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 인쇄: A4 한 장 ── */
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm;height:297mm;overflow:hidden;background:#fff}
+  body{font-size:10pt}
+  .wrap{max-width:none;padding:0;margin:0}
+  .wrap>*:not(.printzone){display:none!important}
+  .printzone h2,.printzone .note,.printzone .snote,.printzone .zoomline{display:none!important}
+  .stage{overflow:visible;padding:0;height:auto!important}
+  .fitwrap{width:auto!important;height:auto!important;margin:0!important}
+  .sheet{transform:none!important;box-shadow:none;margin:0;page-break-after:avoid;break-after:avoid}
+  .toast{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"의심 전화 3초 대응 카드 만들기","url":"https://aimami5691.github.io/tools/phishing-card.html","description":"보이스피싱·사칭 전화를 받았을 때 3초 안에 끊고 자녀에게 전화할 수 있도록, ① 일단 끊기 ② 문자 링크 누르지 않기 ③ 자녀 번호로 직접 전화 3줄과 자녀 연락처 2개를 32~40pt 큰글씨로 적은 A4 한 장(전화기 옆 포스터 + 지갑·휴대폰 케이스용 미니 카드)을 만드는 무료 웹 도구입니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["전화기 옆 부착용 A4 큰글씨 포스터","지갑·휴대폰 케이스용 미니 카드","사칭 유형 3종 선택 대응표","경찰 112·금융감독원 1332·한국인터넷진흥원 118 신고번호","빈 양식(손글씨용) 인쇄","입력값 서버 저장 없음"],"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"의심 전화를 받으면 3초 안에 어떻게 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"① 일단 끊기 ② 문자에 온 링크는 누르지 않기 ③ 자녀 번호로 직접 전화하기, 세 가지입니다. 돈·계좌·원격 앱 이야기가 나오는 순간은 모두 사기이므로 더 듣지 말고 끊은 뒤, 이 카드에 적힌 자녀 번호로 직접 거는 것이 가장 빠릅니다."}},{"@type":"Question","name":"보이스피싱 신고는 어디에 전화하나요?","acceptedAnswer":{"@type":"Answer","text":"피해신고·상담은 경찰 112, 계좌 지급정지와 피해 상담은 금융감독원 1332, 금융기관을 사칭한 문자·스미싱 신고는 한국인터넷진흥원 118입니다. 돈을 보낸 직후라면 금융회사에 먼저 지급정지를 요청하고 112에 신고하세요."}},{"@type":"Question","name":"전화기 옆에 무엇을 붙여 두면 되나요?","acceptedAnswer":{"@type":"Answer","text":"A4 한 장에 3초 행동 3줄과 자녀 번호 2개를 32~40pt 큰글씨로 적어 전화기 옆에 붙입니다. 같은 종이 아래쪽 점선을 따라 자르면 지갑·휴대폰 케이스에 넣는 미니 카드가 한 장 나옵니다."}},{"@type":"Question","name":"가족 암호는 어떻게 정하나요?","acceptedAnswer":{"@type":"Answer","text":"가족만 아는 질문 하나를 정해 카드에 적어 둡니다. 예를 들어 '우리 집 첫 반려견 이름은?'처럼 밖에서 알기 어려운 질문입니다. 돈이나 신분증 사진을 요구하는 전화가 오면 그 질문의 답을 먼저 확인하고, 답하지 못하면 끊으면 됩니다."}},{"@type":"Question","name":"입력한 번호가 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"저장되지 않습니다. 서버로 보내지 않고 브라우저 안에서만 종이를 만들기 때문에 새로 고치거나 창을 닫으면 사라집니다. 공용 컴퓨터나 태블릿에서는 인쇄 뒤 '입력 지우기'를 눌러 주세요."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>의심 전화 3초 대응 카드 만들기</h1>
+<p class="lead"><b>부모님이 보이스피싱·사칭 전화를 받았을 때 3초 만에 확인하고 끊으시려면 전화기 옆에 무엇을 붙여 둬야 하나요?</b>
+결론부터 말하면, ① 일단 끊기 ② 문자 링크 누르지 않기 ③ 자녀 번호로 직접 전화 — 이 3줄과 자녀 번호 2개를 32~40pt 큰글씨로 적은 <b>A4 한 장</b>입니다.
+신고 전화는 <b>경찰 112 · 금융감독원 1332 · 한국인터넷진흥원 118</b> 세 번호만 적어 두면 됩니다. 이 도구는 그 종이를 3~5분 안에 만들어 주고, 입력한 번호는 서버로 보내지 않습니다.</p>
+<p class="sint">부모님 댁 전화기 옆, 현관문 안쪽, 냉장고에 한 장씩 붙여 두세요. 아래 미리보기는 예시로 채워 두었습니다.</p>
+<div class="safe-line">🔒 입력한 이름·전화번호는 서버로 가지 않습니다. 인쇄는 이 휴대폰에서만.</div>
+
+<div class="panel">
+<form id="form" autocomplete="off" onsubmit="return false">
+
+<fieldset>
+<legend>1. 자녀·보호자 연락처</legend>
+<div class="kid">
+<label for="g1r">첫 번째 호칭 <small>(그대로 인쇄됩니다)</small></label>
+<input type="text" id="g1r" maxlength="16" placeholder="큰아들 홍길동" autocomplete="off">
+<label for="g1p">첫 번째 전화번호</label>
+<input type="tel" id="g1p" maxlength="14" placeholder="010-1234-5678" inputmode="tel" autocomplete="off">
+</div>
+<div class="kid">
+<label for="g2r">두 번째 호칭 <small>(선택)</small></label>
+<input type="text" id="g2r" maxlength="16" placeholder="딸 홍길순" autocomplete="off">
+<label for="g2p">두 번째 전화번호 <small>(선택)</small></label>
+<input type="tel" id="g2p" maxlength="14" placeholder="010-2345-6789" inputmode="tel" autocomplete="off">
+</div>
+<p class="hint"><b>받는 분이 바로 알아볼 호칭</b>으로 적어 주세요. “큰아들 홍길동”, “딸 홍길순”, “막내 민수”처럼요. 번호는 저장하지 않으니 인쇄할 때마다 다시 적으면 됩니다.</p>
+</fieldset>
+
+<fieldset>
+<legend>2. 자주 오는 사칭 전화 <small>(고른 것만 인쇄)</small></legend>
+<label class="chk"><input type="checkbox" id="t1" checked>
+<span class="ct">검찰·경찰·금융감독원 사칭
+<span class="cd">수사·계좌 보호·원격 앱 설치 요구 → 100% 끊기</span></span></label>
+<label class="chk"><input type="checkbox" id="t2" checked>
+<span class="ct">자녀·손주 사칭
+<span class="cd">휴대폰 고장·액정 수리·상품권·신분증 사진 요구 → 기존 번호로 직접 전화 확인</span></span></label>
+<label class="chk"><input type="checkbox" id="t3" checked>
+<span class="ct">택배·카드·건강보험공단 사칭
+<span class="cd">문자 속 파란 링크(URL) 절대 누르지 않기</span></span></label>
+<p class="hint">세 가지를 다 켜 두면 A4 한 장에 그대로 들어갑니다. 부모님이 실제로 받은 유형만 골라도 됩니다.</p>
+</fieldset>
+
+<fieldset>
+<legend>3. 우리 집 가족 암호 <small>(선택)</small></legend>
+<label for="pass">돈·신분증을 요구할 때 물어볼 질문 1가지</label>
+<input type="text" id="pass" maxlength="34" placeholder="우리 집 첫 반려견 이름은?" autocomplete="off">
+<p class="hint">밖에서 알기 어려운 질문 하나면 됩니다. 답을 못 하면 끊으라는 한 줄이 카드에 함께 인쇄됩니다. <b>비워 두어도 됩니다.</b></p>
+</fieldset>
+
+<div class="actions">
+<button type="button" id="mk" class="navy">카드 만들기</button>
+<button type="button" id="pr">인쇄 / PDF 저장</button>
+<button type="button" id="sample" class="ghost">예시 채우기</button>
+<button type="button" id="clr" class="ghost">입력 지우기</button>
+<button type="button" id="blankPr" class="ghost wide">✍️ 빈 양식으로 인쇄 (손글씨용)</button>
+</div>
+<button type="button" id="kakao" class="kakao">카카오톡으로 가족에게 보내기</button>
+</form>
+</div>
+
+<div class="check">
+<b>출력 전 꼭 확인하세요</b>
+<ul>
+<li>용지 <b>A4</b>, 배율 <b>100%(실제 크기)</b>, 여백은 <b>없음</b>, 머리글·바닥글은 <b>끔</b>으로 맞춰 주세요. 그래야 한 장에 딱 들어갑니다.</li>
+<li>인쇄 창의 <b>‘배경 그래픽’</b>을 켜면 위쪽 네이비 띠와 강조 상자가 그대로 나옵니다. 꺼져 있어도 글씨는 읽히도록 만들었고, 흑백 인쇄도 괜찮습니다.</li>
+<li>카카오톡 안에서 열었을 때는 우측 상단 <b>⋮ → 다른 브라우저로 열기</b>를 누른 뒤 인쇄·PDF 저장을 해 주세요.</li>
+<li>아래 점선을 따라 자르면 지갑·휴대폰 케이스 뒤에 넣는 미니 카드가 나옵니다. 코팅하거나 투명 테이프로 감싸면 오래갑니다.</li>
+</ul>
+</div>
+
+<div class="privacy">
+🔒 <b>인쇄한 종이에는 자녀 전화번호가 담깁니다.</b> 집 안(전화기 옆·냉장고·현관 안쪽)에 붙이고, 새로 인쇄했거나 필요 없어지면 파쇄해 주세요. 번호를 적기 전에 자녀에게 한 번 알려 주세요.
+</div>
+
+<div class="printzone">
+<h2 class="sec">미리보기 (A4 한 장)</h2>
+<p class="note">위쪽은 전화기 옆에 붙이는 큰 포스터, 점선 아래는 잘라서 지갑·휴대폰 케이스에 넣는 미니 카드와 작은 수칙입니다. 화면에서는 폭에 맞춰 줄여 보여 주니, 글씨는 ‘실제 크기로 보기’를 눌러 확인하세요.</p>
+<p class="snote" id="snote">예시로 채운 미리보기입니다. 위에 적으면 바로 이 종이에 채워집니다.</p>
+<p class="zoomline"><button type="button" id="zoom" class="ghost" style="min-height:48px;font-size:17px;padding:8px 14px">🔍 실제 크기로 보기</button></p>
+<div class="stage" id="stage"><div class="fitwrap" id="fitwrap"><div class="sheet" id="sheet"></div></div></div>
+</div>
+
+<h2 class="sec">자주 묻는 질문</h2>
+<details>
+<summary>의심 전화를 받으면 3초 안에 어떻게 해야 하나요?</summary>
+<p>① 일단 끊기 ② 문자에 온 링크는 누르지 않기 ③ 자녀 번호로 직접 전화하기, 세 가지입니다. 돈·계좌·원격 앱 이야기가 나오는 순간은 모두 사기이므로 더 듣지 말고 끊은 뒤, 이 카드에 적힌 자녀 번호로 직접 거시면 됩니다. 금융감독원도 “금감원·검찰 등 국가기관은 절대 직접 자금이체를 요구하지 않는다”고 안내합니다.</p>
+</details>
+<details>
+<summary>보이스피싱 신고는 어디에 전화하나요?</summary>
+<p>피해신고·상담은 경찰 112, 계좌 지급정지와 피해 상담은 금융감독원 1332, 금융기관을 사칭한 문자·스미싱 신고는 한국인터넷진흥원 118입니다. 이미 돈을 보냈다면 금융회사에 먼저 지급정지를 요청하고 112에 신고하세요. 카드는 이 세 번호를 크게 인쇄합니다.</p>
+</details>
+<details>
+<summary>전화기 옆에는 무엇을 붙여 두면 되나요?</summary>
+<p>A4 한 장에 3초 행동 3줄과 자녀 번호 2개를 32~40pt 큰글씨로 적어 전화기 옆에 붙입니다. 안경 없이도 보이도록 번호를 가장 크게 넣었습니다. 같은 종이 아래쪽 점선을 따라 자르면 지갑·휴대폰 케이스에 넣는 미니 카드가 한 장 나옵니다.</p>
+</details>
+<details>
+<summary>가족 암호는 어떻게 정하나요?</summary>
+<p>가족만 아는 질문 하나를 정해 카드에 적어 둡니다. “우리 집 첫 반려견 이름은?”처럼 밖에서 알기 어려운 질문이면 됩니다. 돈이나 신분증 사진을 요구하는 전화가 오면 그 질문의 답을 먼저 확인하고, 답하지 못하면 끊으면 됩니다. 비워 두면 그 줄은 인쇄되지 않습니다.</p>
+</details>
+<details>
+<summary>입력한 번호가 어디에 저장되나요?</summary>
+<p>어디에도 저장되지 않습니다. 서버로 보내지 않고 이 브라우저 안에서만 종이를 만들기 때문에 새로 고치거나 창을 닫으면 입력한 내용은 사라집니다. 공용 컴퓨터나 태블릿이라면 인쇄 뒤 ‘입력 지우기’를 눌러 주세요.</p>
+</details>
+<details>
+<summary>인쇄하면 두 장이 나오거나 아래가 잘려요.</summary>
+<p>인쇄 창에서 용지 A4, 배율 100%(실제 크기), 여백 없음, 머리글·바닥글 끔으로 맞춰 주세요. 이 카드는 A4 한 장(210×297mm)에 맞춰 만들어서 배율만 100%면 한 장에 그대로 들어갑니다. 휴대폰 기본 인쇄 앱이 배율을 바꾸는 경우가 있으니, 미리보기에서 ‘한 장’인지 확인해 주세요.</p>
+</details>
+
+<div class="xlink">
+<p class="xt">함께 준비하면 좋은 서식</p>
+<a href="./emergency-card.html">🚑 부모님 응급정보 카드 (냉장고 A4 + 지갑 카드)</a>
+<a href="./med-schedule.html">💊 부모님 복약 시간표·약통 라벨 만들기</a>
+<a href="./senior-label.html">🏷️ 부모님 입원 준비물 이름 라벨 만들기</a>
+<a href="./care-log.html">📋 부모님 간병 일일 인수인계표 만들기</a>
+<a class="paid" href="https://litt.ly/lifenavigator/sale/iaeMVaK" target="_blank" rel="noopener noreferrer">📔 병원 갈 때 들고 가는 병원동행 수첩<small>유료 · 새 탭에서 열립니다</small></a>
+<a class="paid" href="https://litt.ly/lifenavigator/sale/aEWPEQD" target="_blank" rel="noopener noreferrer">🎁 부모님 효도 3종 세트<small>유료 · 새 탭에서 열립니다</small></a>
+</div>
+
+<footer>
+<div class="brand">라이프나침반</div>
+<p>생활 속 일을 1분 안에 정리하는 무료 도구</p>
+<p><a href="https://aimami5691.github.io/tools/">무료 도구 더 보기 →</a></p>
+<p>이 카드는 예방 안내용 서식입니다. 피해가 의심되면 즉시 112에 신고하고, 송금한 사실이 있으면 금융회사에 지급정지를 요청하세요.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var MM=3.7795275591, PW=210*MM, PH=297*MM;
+var sheet=$('sheet'), stage=$('stage'), fitwrap=$('fitwrap'), snote=$('snote');
+var zoomed=false, mode='sample';
+var PHONE_FIELDS=['g1r','g1p','g2r','g2p','pass'];
+var FIELDS=PHONE_FIELDS.concat(['t1','t2','t3']);
+var SAMPLE={
+  g1r:'큰아들 홍길동',g1p:'010-1234-5678',
+  g2r:'딸 홍길순',g2p:'010-2345-6789',
+  pass:'우리 집 첫 반려견 이름은?'
+};
+var TYPES=[
+  {id:'t1',name:'검찰·경찰·금융감독원 사칭',act:'수사·계좌 보호·원격 앱 설치 요구 → <b>100% 끊기</b>'},
+  {id:'t2',name:'자녀·손주 사칭',act:'휴대폰 고장·액정 수리·상품권·신분증 사진 요구 → <b>기존 번호로 직접 전화 확인</b>'},
+  {id:'t3',name:'택배·카드·건강보험공단 사칭',act:'문자 속 파란 링크(URL) <b>절대 누르지 않기</b>'}
+];
+var CODES=[['경찰','112'],['금융감독원','1332'],['인터넷진흥원','118']];
+
+function E(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null&&text!=='')e.textContent=text;return e}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fit(tag,cls,text,base,min,axis){var e=E(tag,cls);e.innerHTML=esc(text);e.dataset.base=base;e.dataset.min=min||9;if(axis)e.dataset.axis=axis;e.style.fontSize=base+'pt';return e}
+function fitHTML(cls,html,base,min,axis){var e=E('div',cls);e.innerHTML=html;e.dataset.base=base;e.dataset.min=min||9;if(axis)e.dataset.axis=axis;e.style.fontSize=base+'pt';return e}
+function fmtPhone(s){
+  var d=(s||'').replace(/\D/g,'');
+  if(d.length===11)return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  if(d.length===10){
+    if(d.slice(0,2)==='02')return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+    return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  }
+  if(d.length===9&&d.slice(0,2)==='02')return d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5);
+  return (s||'').trim();
+}
+function checkedTypes(){
+  var out=[];
+  for(var i=0;i<TYPES.length;i++){if($(TYPES[i].id).checked)out.push(TYPES[i])}
+  return out;
+}
+
+/* ── 포스터 ── */
+function buildPoster(v,blank,types){
+  var p=E('section','poster');
+
+  var st=E('div','pstrip');
+  st.appendChild(E('span',null,'의심 전화 · 3초 대응'));
+  st.appendChild(E('span','r','이 종이는 전화기 옆에 붙여 두세요'));
+  p.appendChild(st);
+
+  var b=E('div','pbody');
+
+  /* 제목 */
+  var hd=E('div','phead');
+  hd.appendChild(E('div','kick','돈 · 계좌 · 원격 앱 얘기가 나오면'));
+  hd.appendChild(fit('div','big','무조건 끊으세요!',34,26,'w'));
+  hd.appendChild(E('div','sub','아래 번호로 직접 전화하면 됩니다. 더 듣지 마세요.'));
+  b.appendChild(hd);
+
+  /* 3초 행동 3줄 */
+  var steps=E('div','steps');
+  steps.appendChild(stepRow('1','일단 끊기','대꾸하지 말고 그대로 전화를 내려놓습니다.'));
+  steps.appendChild(stepRow('2','문자 링크 누르지 않기','문자에 온 파란 주소(URL)는 손대지 않습니다.'));
+  steps.appendChild(stepRow('3','자녀 번호로 직접 전화','끊은 다음, 아래 번호로 직접 겁니다.'));
+  b.appendChild(steps);
+
+  /* 자녀 번호 */
+  b.appendChild(E('div','pnote','③ 자녀에게 직접 전화 — 이 번호로'));
+  var ph=E('div','phones');
+  ph.appendChild(phoneRow('①',v.g1r,fmtPhone(v.g1p),blank,'큰아들 이름'));
+  ph.appendChild(phoneRow('②',v.g2r,fmtPhone(v.g2p),blank,'딸 이름'));
+  b.appendChild(ph);
+
+  /* 사칭 유형 */
+  if(types.length){
+    var tb=E('div','tblock');
+    tb.appendChild(E('div','tl','자주 오는 사칭 전화 — 이렇게 대응하세요'));
+    for(var i=0;i<types.length;i++){
+      var r=E('div','trow');
+      r.appendChild(E('div','tn',types[i].name));
+      r.appendChild(fitHTML('tv',types[i].act,8.6,7));
+      tb.appendChild(r);
+    }
+    b.appendChild(tb);
+  }
+
+  /* 신고 번호 */
+  var cd=E('div','codes');
+  cd.appendChild(E('span','cl','바로 신고'));
+  var wrap=E('span','cc');
+  for(var j=0;j<CODES.length;j++){
+    var d=E('span','cd');
+    d.appendChild(document.createTextNode(CODES[j][0]+' '));
+    d.appendChild(E('b',null,CODES[j][1]));
+    wrap.appendChild(d);
+  }
+  cd.appendChild(wrap);
+  b.appendChild(cd);
+
+  /* 가족 암호 */
+  if(blank||v.pass){
+    var ps=E('div','pass');
+    ps.appendChild(E('span','pl','우리 집 가족 암호'));
+    if(blank||!v.pass){ps.appendChild(E('span','pv fill'))}
+    else{ps.appendChild(fit('span','pv',v.pass,12,8.6))}
+    ps.appendChild(E('span','px','답 못 하면 끊기'));
+    b.appendChild(ps);
+  }
+
+  /* 작은 안내 */
+  var fn=E('div','pfoot');
+  fn.appendChild(E('div',null,'검찰·경찰·금융감독원은 돈을 직접 보내라고 하지 않습니다. 카드사·공공기관은 앱 설치를 요구하지 않습니다.'));
+  fn.appendChild(E('div',null,'전화를 끊은 뒤 자녀에게 먼저 확인하세요. 이미 돈을 보냈다면 금융회사에 지급정지를 요청하고 112에 신고하세요.'));
+  b.appendChild(fn);
+
+  p.appendChild(b);
+  return p;
+}
+function stepRow(n,t1,t2){
+  var s=E('div','st');
+  s.appendChild(E('span','n',n));
+  var tx=E('div','tx');
+  tx.appendChild(fit('div','t1',t1,19.5,13,'h'));
+  tx.appendChild(fit('div','t2',t2,8.2,7,'h'));
+  s.appendChild(tx);
+  return s;
+}
+function phoneRow(num,name,phone,blank,ph){
+  var r=E('div','prow');
+  if(blank){
+    r.className='prow blank';
+    var top=E('div','prowtop');
+    top.appendChild(E('span','pn',num));
+    var hint=E('span','pn','('+ph+')');
+    hint.style.color='#8a9aa3';hint.style.fontWeight='700';hint.style.fontSize='8.6pt';
+    top.appendChild(hint);
+    top.appendChild(E('span','nf'));
+    r.appendChild(top);
+    r.appendChild(E('span','pp full'));
+  }else{
+    r.appendChild(E('span','pn',(num+' '+(name||'')).trim()));
+    if(!phone){r.appendChild(E('span','pp fill'))}
+    else{r.appendChild(fit('span','pp',phone,38,32,'w'))}
+  }
+  return r;
+}
+
+/* ── 아래 미니 카드 + 수칙 ── */
+function buildFoot(v,blank){
+  var f=E('div','footzone');
+
+  var c=E('div','mcard');
+  var mh=E('div','mhead');
+  mh.appendChild(E('span',null,'의심 전화 3초 대응'));
+  mh.appendChild(E('span','r','끊고 · 확인'));
+  c.appendChild(mh);
+  c.appendChild(E('div','mtitle','돈·계좌·앱 얘기 = 사기'));
+  c.appendChild(E('div','msub','아래 번호로 바로 전화하세요'));
+
+  var list=E('div','mlist');
+  list.appendChild(mCardRow('①',blank?'':(v.g1r||''),fmtPhone(v.g1p),blank));
+  list.appendChild(mCardRow('②',blank?'':(v.g2r||''),fmtPhone(v.g2p),blank));
+  c.appendChild(list);
+
+  c.appendChild(fitHTML('mrule','먼저 끊기 · 링크 누르지 않기 · <b>자녀에게 직접 전화</b>',6.6,5.6,'h'));
+  c.appendChild(E('div','mcode','경찰 112 · 금감원 1332 · 인터넷진흥원 118'));
+  c.appendChild(E('div','mfoot','전화기 옆 A4 카드에 자세히 · 라이프나침반 무료 도구'));
+  f.appendChild(c);
+
+  var side=E('div','bside');
+  side.appendChild(E('div','bh','전화가 오면 이 순서로'));
+  var ul=E('ul');
+  ['대꾸하지 말고 <b>먼저 끊습니다.</b>',
+   '문자 속 파란 주소는 <b>누르지 않습니다.</b>',
+   '끊고 <b>자녀 번호로 직접</b> 겁니다.',
+   '돈·신분증 사진은 <b>절대 보내지 않습니다.</b>'].forEach(function(t){
+     var li=E('li');li.innerHTML=t;ul.appendChild(li);
+   });
+  side.appendChild(ul);
+  side.appendChild(fitHTML('bw','수사·계좌 보호·앱 설치·상품권·액정 수리 → <b>모두 사기입니다.</b>',8,7,'h'));
+  side.appendChild(fitHTML('bt','<b>6개월에 한 번</b> 자녀 번호가 바뀌지 않았는지 확인해 주세요. 번호가 바뀌면 이 종이도 새로 인쇄합니다.',7.6,6.6,'h'));
+  side.appendChild(fitHTML('bs','출처: 금융감독원 보이스피싱지킴이 · 경찰 112는 피해신고, 1332는 지급정지·상담, 118은 사칭 문자 신고입니다.<br>이 카드는 예방 안내용입니다 · aimami5691.github.io/tools/phishing-card.html',6.4,5.6));
+  f.appendChild(side);
+
+  return f;
+}
+function mCardRow(num,name,phone,blank){
+  var r=E('div','mrow');
+  r.appendChild(E('span','ml',num));
+  if(!blank&&name)r.appendChild(fit('span','mn',name,7.4,6,'w'));
+  if(blank||!phone)r.appendChild(E('span','mp fill'));
+  else r.appendChild(fit('span','mp',phone,11.5,8.6,'w'));
+  return r;
+}
+
+/* ── 조립 ── */
+function draw(){
+  var v=mode==='sample'?SAMPLE:values();
+  var blank=(mode==='blank');
+  var types=(mode==='sample')?TYPES:checkedTypes();
+  var f=document.createDocumentFragment();
+  f.appendChild(buildPoster(v,blank,types));
+  var cut=E('div','cut');
+  cut.appendChild(E('span','sc','✂️'));
+  cut.appendChild(E('span',null,'여기서 잘라 휴대폰 케이스 뒤·지갑에 넣으세요'));
+  f.appendChild(cut);
+  f.appendChild(buildFoot(v,blank));
+  sheet.innerHTML='';
+  sheet.appendChild(f);
+
+  snote.className='snote';
+  if(mode==='sample')snote.textContent='예시로 채운 미리보기입니다. 위에 적으면 바로 이 종이에 채워집니다.';
+  else if(mode==='blank')snote.textContent='빈 양식 미리보기입니다. 이대로 인쇄해 손으로 적어도 됩니다.';
+  else snote.className='snote off';
+
+  fitAll();
+  scaleSheet();
+}
+
+/* 넘치는 글자만 조금씩 줄여 칸 안에 넣는다 (레이아웃은 그대로) */
+function fitAll(){
+  var els=sheet.querySelectorAll('[data-base]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i],fs=parseFloat(el.dataset.base),min=parseFloat(el.dataset.min)||8,g=0;
+    var chkW=el.dataset.axis!=='h', chkH=el.dataset.axis!=='w';
+    el.style.fontSize=fs+'pt';
+    while(g++<80&&fs>min&&((chkW&&el.scrollWidth>el.clientWidth+1)||(chkH&&el.scrollHeight>el.clientHeight+1))){
+      fs=Math.max(min,fs*0.96);
+      el.style.fontSize=fs+'pt';
+    }
+  }
+  /* 포스터가 A4를 넘으면 종이 안쪽 여백을 줄여 한 장에 맞춘다 */
+  var poster=sheet.querySelector('.poster');
+  if(poster){
+    var body=poster.querySelector('.pbody');
+    var guard=0;
+    while(guard++<14&&(body.scrollHeight>body.clientHeight+1||poster.scrollHeight>poster.clientHeight+1)){
+      body.style.gap=Math.max(.8,(parseFloat(getComputedStyle(body).rowGap)||2.2)-.3)+'mm';
+    }
+  }
+}
+
+function scaleSheet(){
+  var k=zoomed?1:Math.min(1,stage.clientWidth/PW);
+  sheet.style.transform='scale('+k+')';
+  fitwrap.style.width=(PW*k)+'px';
+  fitwrap.style.height=(PH*k)+'px';
+}
+
+function values(){
+  var v={};
+  for(var i=0;i<PHONE_FIELDS.length;i++){v[PHONE_FIELDS[i]]=($(PHONE_FIELDS[i]).value||'').trim()}
+  return v;
+}
+
+/* ── 입력 반응 ── */
+var raf=0;
+function redraw(){
+  if(raf)return;
+  raf=requestAnimationFrame(function(){
+    raf=0;
+    var v=values(),has=false;
+    for(var k in v){if(v[k])has=true}
+    mode=has?'real':'blank';
+    draw();
+  });
+}
+PHONE_FIELDS.forEach(function(id){
+  var e=$(id);
+  e.addEventListener('input',redraw);
+  if(id==='g1p'||id==='g2p'){
+    e.addEventListener('blur',function(){
+      var f=fmtPhone(e.value);
+      if(f!==e.value){e.value=f;redraw()}
+    });
+  }
+});
+['t1','t2','t3'].forEach(function(id){$(id).addEventListener('change',function(){
+  if(mode==='sample'){mode='blank';snote.className='snote off'}
+  draw();
+})});
+
+/* ── 버튼 ── */
+$('mk').addEventListener('click',function(){
+  if(!$('g1p').value.trim()){toast('자녀 전화번호를 먼저 적어 주세요.');$('g1p').focus();return}
+  mode='real';draw();
+  sheet.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('pr').addEventListener('click',function(){
+  if(!$('g1p').value.trim()){
+    mode='blank';draw();
+    toast('전화번호가 비어 있어 빈 양식으로 인쇄합니다. 손으로 적어 쓰세요.');
+  }else{
+    mode='real';draw();
+  }
+  setTimeout(function(){window.print()},160);
+});
+$('blankPr').addEventListener('click',function(){
+  mode='blank';draw();
+  setTimeout(function(){window.print()},160);
+});
+$('sample').addEventListener('click',function(){
+  PHONE_FIELDS.forEach(function(id){$(id).value=SAMPLE[id]||''});
+  ['t1','t2','t3'].forEach(function(id){$(id).checked=true});
+  mode='real';draw();
+  toast('예시로 채웠습니다. 이름과 번호를 실제 내용으로 바꿔 주세요.');
+});
+$('clr').addEventListener('click',function(){
+  PHONE_FIELDS.forEach(function(id){$(id).value=''});
+  mode='blank';draw();
+  toast('입력한 내용을 지웠습니다.');
+});
+$('zoom').addEventListener('click',function(){
+  zoomed=!zoomed;
+  this.textContent=zoomed?'🔍 폭에 맞춰 보기':'🔍 실제 크기로 보기';
+  scaleSheet();
+  if(zoomed)stage.scrollLeft=0;
+});
+
+/* ── 카카오톡 공유 ── */
+var URL_SELF='https://aimami5691.github.io/tools/phishing-card.html';
+var TITLE='의심 전화 3초 대응 카드, 전화기 옆에 한 장';
+var TEXT='돈·계좌·원격앱 얘기가 나오면 무조건 끊고, ① 일단 끊기 ② 문자 링크 누르지 않기 ③ 자녀 번호로 직접 전화. 자녀 번호 2개를 큰글씨로 넣어 A4 한 장으로 만듭니다. 무료, 입력값은 서버에 저장되지 않아요.';
+var toastTimer;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast'},3000);
+}
+function copyText(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  toast(ok?'복사했어요. 카카오톡 대화방에 붙여 넣으세요.':'복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요.');
+}
+$('kakao').addEventListener('click',function(){
+  var payload={title:TITLE,text:TEXT,url:URL_SELF};
+  function fallback(){copyText(TITLE+'\n'+TEXT+'\n'+URL_SELF)}
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){
+      if(!err||err.name!=='AbortError')fallback();
+    });
+  }
+});
+
+/* ── 인쇄 ── */
+window.addEventListener('beforeprint',function(){
+  sheet.style.transform='none';
+  fitwrap.style.width='auto';fitwrap.style.height='auto';
+  fitAll();
+});
+window.addEventListener('afterprint',function(){
+  scaleSheet();
+});
+var rz=0;
+window.addEventListener('resize',function(){
+  clearTimeout(rz);rz=setTimeout(scaleSheet,120);
+});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fitAll();scaleSheet()})}
+
+/* 시작: 예시 미리보기 */
+draw();
+setTimeout(scaleSheet,60);
+})();
+</script>
+</body>
+</html>
