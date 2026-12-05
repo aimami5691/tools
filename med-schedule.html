@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2537">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/med-schedule.html">
+<title>복약 시간표·약통 라벨 만들기 (무료, A4 한 장)</title>
+<meta name="description" content="약 이름과 복용 시간만 넣으면 냉장고에 붙일 복약표와 약통 라벨이 A4 한 장으로 나옵니다. 아침·점심·저녁·자기 전을 한글 배지로 표시해 흑백 인쇄도 잘 보입니다. 가입·설치 없이 무료, 입력한 내용은 서버에 저장되지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="복약 시간표·약통 라벨 만들기">
+<meta property="og:description" content="약 이름만 넣으면 냉장고 복약표와 약통 라벨이 A4 한 장에 나옵니다. 무료, 서버 저장 없음.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/med-schedule.html">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0F2537;--navy2:#17384F;--teal:#0F766E;--teal-d:#0B5B55;--teal-l:#E4F5F3;
+  --bg:#F3F6FA;--card:#fff;--line:#D8E2E8;--ink:#18262E;--sub:#52646E;--red:#A3261F;
+  --m:#F2A43A;--n:#3FAE6B;--e:#3B6FD4;--s:#8A5FC9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.35;margin:8px 0 6px;font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 18px;font-size:18px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.disc{margin:0 0 16px;padding:12px 14px;border-left:6px solid var(--teal);background:var(--teal-l);border-radius:6px;font-size:17px;line-height:1.55}
+label.field{display:block;font-weight:700;margin:14px 0 6px}
+label.field small{font-weight:400;color:var(--sub);font-size:16px}
+input[type=text],select{width:100%;font:inherit;font-size:22px;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+.row{border-top:2px solid var(--line);padding:14px 0 4px}
+.row .no{font-weight:800;font-size:16px;color:var(--sub);margin-bottom:6px}
+.rowhead{display:flex;gap:8px;align-items:stretch}
+.rowhead input{flex:1 1 auto;min-width:0}
+button{font:inherit;font-weight:700;border-radius:10px;cursor:pointer}
+button.del{flex:0 0 auto;padding:0 16px;font-size:17px;border:2px solid #E3BDB9;background:#fff;color:var(--red)}
+button.del:hover{background:#FBEFEE}
+button.del:disabled{opacity:.4;cursor:default}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chk label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;user-select:none;font-size:19px;font-weight:700}
+.chk label.on{border-color:var(--teal);background:var(--teal-l)}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.row select{margin-top:10px}
+.addbar{margin-top:16px}
+button.add{width:100%;padding:14px;font-size:20px;border:2px dashed var(--teal);background:#fff;color:var(--teal-d)}
+button.add:hover{background:var(--teal-l)}
+button.add:disabled{opacity:.45;cursor:default}
+.maxnote{margin:8px 0 0;font-size:16px;color:var(--sub)}
+
+.tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+.tabs button{flex:1 1 45%;padding:13px 10px;font-size:19px;border:2px solid var(--teal);background:#fff;color:var(--teal-d)}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff}
+.actions{margin-top:16px}
+button.pri{width:100%;padding:16px;font-size:21px;border:2px solid var(--teal);background:var(--teal);color:#fff}
+button.pri:hover{background:var(--teal-d)}
+.tip{font-size:16px;color:var(--sub);margin:8px 0 0;line-height:1.55}
+button.kakao{display:flex;align-items:center;justify-content:center;width:100%;height:60px;min-height:60px;
+  margin-top:14px;padding:0 16px;border:2px solid #E5C100;border-radius:12px;
+  background:#FEE500;color:#191919;font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.02em}
+button.kakao:hover{background:#F6D900}
+button.kakao:active{background:#EBD000}
+.err{color:var(--red);font-weight:700;min-height:1.6em;margin:10px 0 0;font-size:17px}
+
+h2.pvttl{font-size:20px;margin:28px 0 6px}
+.sample-note{display:none;margin:0 0 8px;padding:10px 12px;border:2px dashed var(--teal);border-radius:8px;background:#fff;font-size:16px;color:var(--teal-d);font-weight:700}
+.stage{overflow:hidden}
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:8mm;max-width:210mm;margin:0 auto;
+  box-shadow:0 8px 20px -14px rgba(15,37,55,.5);font-size:16px}
+.paper h2{font-size:24px;margin:0 0 2px;line-height:1.3;font-weight:900}
+.paper .sub{font-size:13px;color:#444;margin:0 0 10px}
+.grid{display:flex;flex-direction:column;border:2px solid #111}
+.grow{display:grid;grid-template-columns:2.2fr repeat(4,1fr);border-bottom:1px solid #888}
+.grow:last-child{border-bottom:0}
+.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;min-height:54px;
+  border-right:1px solid #888;font-size:16px;min-width:0}
+.cell:last-child{border-right:0}
+.grow.h .cell{min-height:48px;font-weight:900;gap:4px}
+.cell.nmh{background:#222;color:#fff;justify-content:center}
+.cell.hc{flex-direction:column;gap:2px;line-height:1.15}
+.cell.hc .hl{font-size:13px;font-weight:800}
+.hc.hc-m{background:var(--m);color:#111}
+.hc.hc-n{background:var(--n);color:#fff}
+.hc.hc-e{background:var(--e);color:#fff}
+.hc.hc-s{background:var(--s);color:#fff}
+.nm{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;font-weight:900;font-size:20px;line-height:1.25}
+.nm small{font-size:12px;font-weight:700;color:#333;margin-top:2px}
+.bd{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #111;
+  font-weight:900;line-height:1;flex:0 0 auto}
+.bd{width:34px;height:34px;font-size:17px}
+.bd-m{background:var(--m);color:#111}
+.bd-n{background:var(--n);color:#fff}
+.bd-e{background:var(--e);color:#fff}
+.bd-s{background:var(--s);color:#fff}
+.paper.t3 .nm{font-size:18px}
+.paper.t4 .nm{font-size:17px}
+.foot{margin-top:8px;font-size:12px;color:#333;border-top:1px solid #888;padding-top:6px;line-height:1.5}
+.promo{margin-top:6px;padding:8px 10px;border:1px solid #888;border-radius:6px;font-size:13px;color:#222;line-height:1.5}
+.promo a{color:#0B5B55;font-weight:800;text-decoration:underline;overflow-wrap:break-word;word-break:normal}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lb{border:2px dashed #111;border-radius:10px;padding:12px 14px;break-inside:avoid;page-break-inside:avoid}
+.lb .who{font-size:12px;color:#333;font-weight:700}
+.lb b{font-size:24px;display:block;line-height:1.25;margin:2px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:5px;margin:4px 6px 0 0;padding:3px 10px 3px 4px;border-radius:999px;
+  background:#eee;border:1px solid #111;font-weight:800;font-size:14px;color:#111}
+.chip .cb{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #111;font-size:11px;font-weight:900}
+.chip.c-m{background:#FBE7C8}.chip.c-n{background:#D9F0E1}.chip.c-e{background:#DCE6FA}.chip.c-s{background:#E7DDF5}
+.chip.c-m .cb{background:var(--m);color:#111}
+.chip.c-n .cb{background:var(--n);color:#fff}
+.chip.c-e .cb{background:var(--e);color:#fff}
+.chip.c-s .cb{background:var(--s);color:#fff}
+.lb .w{font-size:14px;margin-top:6px;font-weight:700}
+.empty{padding:28px 12px;text-align:center;color:#555;font-size:15px}
+.printmsg{padding:60mm 10mm;font-size:22pt;font-weight:900;text-align:center;line-height:1.45}
+
+footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:19px;font-weight:800;color:var(--navy)}
+footer p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--navy);color:#fff;font-size:17px;font-weight:700;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(15,37,55,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:560px){
+  body{font-size:18px}
+  h1{font-size:24px}
+  .lead{font-size:16px}
+  input[type=text],select{font-size:20px}
+  .chk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk label{padding:7px 13px;font-size:18px;justify-content:center}
+  .paper{padding:12px;font-size:13px}
+  .paper h2{font-size:18px}
+  .paper .sub{font-size:11px}
+  .cell{padding:6px 2px;font-size:13px;min-height:46px}
+  .grow.h .cell{min-height:44px}
+  .cell.hc .hl{font-size:11px}
+  .bd{width:28px;height:28px;font-size:14px}
+  .nm{font-size:15px}
+  .paper.t3 .nm,.paper.t4 .nm{font-size:14px}
+  .nm small{font-size:10px}
+  .foot,.promo{font-size:10px}
+  .labels{grid-template-columns:1fr}
+  .lb b{font-size:20px}
+}
+
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .wrap>*:not(.printzone){display:none!important}
+  .printzone h2.pvttl,.printzone .sample-note{display:none!important}
+  .stage{overflow:visible}
+  .paper{width:190mm;height:277mm;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+    display:flex;flex-direction:column;font-size:12pt;overflow:hidden}
+  .paper.t3 .nm,.paper.t4 .nm{font-size:inherit}
+  .paper h2{font-size:26px;margin:0 0 1mm}
+  .paper .sub{font-size:11px;margin:0 0 3mm}
+  .grid{flex:1 1 auto;min-height:0}
+  .grow{flex:1 1 0;min-height:0}
+  .grow.h{flex:0 0 auto}
+  .cell{min-height:0;padding:1.5mm 1mm;font-size:11px;overflow:hidden}
+  .grow.h .cell{min-height:0;padding:1.5mm 1mm;font-size:15px;gap:3px}
+  .cell.hc .hl{font-size:13px}
+  .bd{width:36px;height:36px;font-size:18px}
+  .nm{font-size:calc(26px * var(--nmk,1));line-height:1.2;overflow-wrap:anywhere}
+  .nm small{font-size:calc(13px * var(--nmk,1));margin-top:1mm}
+  .paper.t1 .nm{font-size:calc(48px * var(--nmk,1))}
+  .paper.t1 .nm small{font-size:calc(19px * var(--nmk,1))}
+  .paper.t1 .bd{width:64px;height:64px;font-size:32px}
+  .paper.t1 .grow.h .cell{font-size:20px}
+  .paper.t1 .foot{font-size:11px}
+  .paper.t1 .promo{font-size:11px}
+  .paper.t2 .nm{font-size:calc(32px * var(--nmk,1))}
+  .paper.t2 .nm small{font-size:calc(15px * var(--nmk,1))}
+  .paper.t2 .bd{width:46px;height:46px;font-size:23px}
+  .paper.t2 .grow.h .cell{font-size:16px}
+  .paper.t3 .nm{font-size:calc(28px * var(--nmk,1))}
+  .paper.t3 .bd{width:40px;height:40px;font-size:20px}
+  .paper.t4 .nm{font-size:calc(24px * var(--nmk,1))}
+  .paper.t4 .nm small{font-size:calc(12px * var(--nmk,1))}
+  .paper.t4 .bd{width:34px;height:34px;font-size:17px}
+  .foot{flex:none;margin-top:2.5mm;font-size:10px;padding-top:1.5mm}
+  .promo{flex:none;margin-top:1.5mm;padding:1.5mm 2mm;font-size:10px;border-radius:0}
+  .promo a{color:#111}
+  .labels{grid-template-columns:1fr 1fr;gap:3mm}
+  .lb{padding:2.5mm 3mm}
+  .lb b{font-size:17pt;margin:0 0 1.5mm}
+  .lb .who{font-size:9pt}
+  .lb .w{font-size:9pt;margin-top:1.5mm}
+  .chip{font-size:9.5pt;padding:0.8mm 3mm 0.8mm 1.2mm;margin:1.2mm 1.8mm 0 0}
+  .chip .cb{width:5.6mm;height:5.6mm;font-size:8pt;border-width:.4mm}
+  .empty{font-size:12pt;padding:40mm 10mm}
+  .printmsg{padding:60mm 10mm;font-size:22pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"복약 시간표·약통 라벨 만들기","url":"https://aimami5691.github.io/tools/med-schedule.html","description":"약 이름과 복용 시간을 넣으면 냉장고 복약표와 약통 라벨이 A4 한 장으로 나오는 무료 도구. 아침·점심·저녁·자기 전을 한글 배지로 표시합니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}}</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>복약 시간표·약통 라벨</h1>
+<p class="lead">약 이름과 먹는 시간만 넣으면 냉장고에 붙일 복약표와 약통 라벨이 A4 한 장으로 나옵니다. 가입·설치 없이 무료이고, 입력한 내용은 서버에 저장되지 않습니다.</p>
+
+<div class="panel ui">
+<div class="disc">기록용 참고 서식이에요. 복용 방법과 약 변경은 반드시 의사·약사와 확인하세요. 입력한 내용은 이 기기 밖으로 나가지 않고 저장되지도 않아요.</div>
+
+<label class="field" for="who">복용하시는 분 이름</label>
+<input type="text" id="who" maxlength="12" placeholder="예: 어머니" autocomplete="off">
+
+<div id="rows"></div>
+
+<div class="addbar">
+<button type="button" class="add" id="add">+ 약 추가</button>
+<p class="maxnote" id="maxnote">약은 최대 12개까지 넣을 수 있어요. A4 한 장에 맞춰집니다.</p>
+</div>
+
+<div class="err" id="err" role="alert"></div>
+
+<div class="tabs" role="group" aria-label="출력 형태">
+<button type="button" id="tab-table" aria-pressed="true">냉장고 복약표</button>
+<button type="button" id="tab-label" aria-pressed="false">약통 라벨</button>
+</div>
+
+<div class="actions">
+<button type="button" class="pri" id="print">인쇄하기 · PDF로 저장</button>
+<p class="tip">인쇄 창에서 대상을 “PDF로 저장”으로 바꾸면 파일로 받을 수 있어요. 용지는 A4, 배율은 100%로 맞추고, 머리글·바닥글은 끄면 한 장에 딱 맞아요.</p>
+<p class="tip">카카오톡 안에서 열었을 때는 우측 상단(⋮) → 다른 브라우저로 열기 후 인쇄/PDF 저장을 눌러 주세요.</p>
+<button type="button" class="kakao" id="kakao">카카오톡으로 가족에게 공유하기</button>
+</div>
+</div>
+
+<div class="printzone">
+<h2 class="pvttl">미리보기</h2>
+<p class="sample-note" id="snote">예시 미리보기입니다. 약 이름을 입력하면 바로 바뀝니다.</p>
+<div class="stage"><div class="paper" id="paper"></div></div>
+</div>
+
+<footer>
+<div class="brand">라이프나침반</div>
+<p>생활 속 일을 1분 안에 정리하는 무료 도구</p>
+<p><a href="https://aimami5691.github.io/tools/">무료 도구 더 보기 →</a></p>
+<p>이 도구는 기록을 돕는 참고 서식입니다. 복용 방법과 약 변경은 의사·약사 안내를 따라 주세요.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var TIMES=[['m','아침','아'],['n','점심','점'],['e','저녁','저'],['s','자기 전','밤']];
+var WHEN=['상관없음','식전','식후','식사 중'];
+var PROMO_URL='https://litt.ly/lifenavigator/sale/iaeMVaK';
+var PROMO_SHOW='litt.ly/lifenavigator/sale/iaeMVaK';
+var SAMPLE_WHO='어머니';
+var SAMPLE=[
+  {name:'혈압약',t:{m:true,n:false,e:true,s:false},w:2},
+  {name:'당뇨약',t:{m:true,n:true,e:true,s:false},w:1}
+];
+var view='table';
+
+function blank(){return {name:'',t:{m:false,n:false,e:false,s:false},w:0}}
+var rows=[blank(),blank(),blank()];
+
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function val(id){return $(id).value.trim()}
+
+/* ── 입력 폼 ── */
+function buildForm(){
+  var box=$('rows');box.innerHTML='';
+  rows.forEach(function(r,i){
+    var d=mk('div','row');
+    d.appendChild(mk('div','no','약 '+(i+1)));
+    var head=mk('div','rowhead');
+    var nm=mk('input');nm.type='text';nm.value=r.name;
+    nm.placeholder='약 이름 (예: 혈압약)';
+    nm.setAttribute('aria-label','약 '+(i+1)+' 이름');nm.autocomplete='off';nm.maxLength=30;
+    nm.oninput=function(){r.name=nm.value;clearErr();render()};
+    head.appendChild(nm);
+    var del=mk('button','del','삭제');del.type='button';
+    del.setAttribute('aria-label','약 '+(i+1)+' 삭제');
+    del.disabled=rows.length<=1;
+    del.onclick=function(){removeRow(i)};
+    head.appendChild(del);
+    d.appendChild(head);
+
+    var c=mk('div','chk');
+    TIMES.forEach(function(t){
+      var l=mk('label',r.t[t[0]]?'on':'');
+      var cb=mk('input');cb.type='checkbox';cb.checked=r.t[t[0]];
+      cb.setAttribute('aria-label',t[1]+' 복용');
+      cb.onchange=function(){r.t[t[0]]=cb.checked;l.className=cb.checked?'on':'';render()};
+      l.appendChild(cb);l.appendChild(document.createTextNode(t[1]));c.appendChild(l);
+    });
+    d.appendChild(c);
+
+    var sel=mk('select');sel.setAttribute('aria-label','약 '+(i+1)+' 식사와의 관계');
+    WHEN.forEach(function(w,k){var o=mk('option',null,w);o.value=k;sel.appendChild(o)});
+    sel.value=r.w;sel.onchange=function(){r.w=+sel.value;render()};
+    d.appendChild(sel);
+    box.appendChild(d);
+  });
+  var full=rows.length>=12;
+  $('add').disabled=full;
+  $('maxnote').textContent=full?'약 12개를 모두 넣었어요. A4 한 장에 맞춰집니다.':'약은 최대 12개까지 넣을 수 있어요. A4 한 장에 맞춰집니다.';
+}
+
+function removeRow(i){
+  rows.splice(i,1);
+  if(!rows.length)rows.push(blank());
+  buildForm();render();
+}
+
+function clearErr(){if($('err').textContent)$('err').textContent=''}
+
+/* ── 출력물 렌더 ── */
+function whenText(r){return r.w?WHEN[r.w]:''}
+function tier(n){return n<=4?'t1':n<=6?'t2':n<=9?'t3':'t4'}
+function today(){var d=new Date();return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
+
+function render(){
+  var who=val('who');
+  var real=rows.filter(function(r){return r.name.trim()});
+  var sample=!real.length;
+  var list=sample?SAMPLE:real.map(function(r){return {name:r.name.trim(),t:r.t,w:r.w}});
+  var title=(sample?(who||SAMPLE_WHO):who);
+
+  var p=$('paper');
+  p.className='paper '+tier(list.length);
+  p.innerHTML='';
+  $('snote').style.display=sample?'block':'none';
+
+  if(view==='table'){
+    p.appendChild(mk('h2',null,title?title+'님 복약표':'복약표'));
+    p.appendChild(mk('div','sub','작성일 '+today()));
+
+    var g=mk('div','grid');
+    var h=mk('div','grow h');
+    h.appendChild(mk('div','cell nmh','약 이름'));
+    TIMES.forEach(function(t){
+      var c=mk('div','cell hc hc-'+t[0]);
+      c.appendChild(mk('span','hl',t[1]));
+      h.appendChild(c);
+    });
+    g.appendChild(h);
+
+    list.forEach(function(r){
+      var row=mk('div','grow');
+      var len=r.name.length;
+      if(len>10)row.style.setProperty('--nmk',len>20?'0.72':'0.86');
+      var n=mk('div','cell nm');
+      n.appendChild(mk('span',null,r.name));
+      if(whenText(r))n.appendChild(mk('small',null,whenText(r)));
+      row.appendChild(n);
+      TIMES.forEach(function(t){
+        var c=mk('div','cell');
+        if(r.t[t[0]])c.appendChild(mk('span','bd bd-'+t[0],t[2]));
+        row.appendChild(c);
+      });
+      g.appendChild(row);
+    });
+    p.appendChild(g);
+
+    p.appendChild(mk('div','foot','기록용 참고 자료예요. 복용 방법과 약 변경은 반드시 의사·약사와 확인하세요.'));
+
+    var promo=mk('div','promo');
+    promo.appendChild(document.createTextNode('병원 갈 때 이 표를 함께 가져가 보세요. 진료 내용을 적어 두는 [부모님 병원 동행 수첩]은 '));
+    var a=mk('a',null,PROMO_SHOW);a.href=PROMO_URL;a.target='_blank';a.rel='noopener';
+    promo.appendChild(a);
+    promo.appendChild(document.createTextNode(' 에서 보실 수 있어요.'));
+    p.appendChild(promo);
+  }else{
+    var wrap=mk('div','labels');
+    list.forEach(function(r){
+      var b=mk('div','lb');
+      if(title)b.appendChild(mk('div','who',title));
+      b.appendChild(mk('b',null,r.name));
+      TIMES.forEach(function(t){
+        if(r.t[t[0]]){
+          var ch=mk('span','chip c-'+t[0]);
+          ch.appendChild(mk('span','cb',t[2]));
+          ch.appendChild(document.createTextNode(t[1]));
+          b.appendChild(ch);
+        }
+      });
+      if(whenText(r))b.appendChild(mk('div','w',whenText(r)+' 복용'));
+      wrap.appendChild(b);
+    });
+    p.appendChild(wrap);
+    p.appendChild(mk('div','foot','기록용 라벨이에요. 복용 방법은 의사·약사 안내를 따르세요.'));
+  }
+}
+
+function setView(v){
+  view=v;
+  $('tab-table').setAttribute('aria-pressed',v==='table');
+  $('tab-label').setAttribute('aria-pressed',v==='label');
+  render();
+}
+
+/* ── 공유 ── */
+var URL_SELF='https://aimami5691.github.io/tools/med-schedule.html';
+var SHARE_TITLE='복약 시간표·약통 라벨, 1분에 만들기';
+var SHARE_TEXT='약 이름만 넣으면 냉장고 복약표와 약통 라벨이 A4 한 장에 나옵니다. 설치 없이 무료, 입력한 내용은 서버에 저장되지 않아요.';
+
+var toastTimer;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast'},2800);
+}
+function copyText(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  toast(ok?'복사했어요. 카카오톡 대화방에 붙여 넣으세요.':'복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요.');
+}
+
+/* ── 이벤트 ── */
+$('tab-table').onclick=function(){setView('table')};
+$('tab-label').onclick=function(){setView('label')};
+$('who').oninput=function(){clearErr();render()};
+$('add').onclick=function(){
+  if(rows.length>=12){toast('약은 최대 12개까지 넣을 수 있어요.');return}
+  rows.push(blank());buildForm();render();
+};
+$('print').onclick=function(){
+  var named=rows.filter(function(r){return r.name.trim()}).length;
+  if(!named){
+    $('err').textContent='약 이름을 먼저 입력해 주세요. 지금 보이는 화면은 예시라서 인쇄되지 않아요.';
+    $('rows').querySelector('input').focus();
+    toast('약 이름을 먼저 입력해 주세요.');
+    return;
+  }
+  $('err').textContent='';
+  window.print();
+};
+$('kakao').onclick=function(){
+  var payload={title:SHARE_TITLE,text:SHARE_TEXT,url:URL_SELF};
+  function fallback(){copyText(SHARE_TITLE+'\n'+SHARE_TEXT+'\n'+URL_SELF)}
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){
+      if(!err||err.name!=='AbortError')fallback();
+    });
+  }
+};
+
+/* ── 인쇄: 줄 높이에 맞춰 약 이름 글자 크기 자동 조절 ── */
+function fitNames(){
+  if(!window.matchMedia||!matchMedia('print').matches)return;
+  var list=$('paper').querySelectorAll('.grow:not(.h)');
+  Array.prototype.forEach.call(list,function(row){
+    var n=row.querySelector('.nm');if(!n)return;
+    row.style.setProperty('--nmk','1');
+    n.getBoundingClientRect();
+    var k=1,guard=0;
+    while(guard++<20&&k>0.5&&(n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1)){
+      k*=0.93;row.style.setProperty('--nmk',k.toFixed(3));
+      n.getBoundingClientRect();
+    }
+  });
+}
+
+/* ── 인쇄: 약 이름이 없으면 예시 대신 안내 ── */
+var backup=null;
+window.addEventListener('beforeprint',function(){
+  var named=rows.filter(function(r){return r.name.trim()}).length;
+  if(named)fitNames();
+  var p=$('paper');
+  if(!named){
+    backup=p.innerHTML;
+    p.innerHTML='<div class="printmsg">약 이름을 입력한 뒤 다시 인쇄해 주세요.</div>';
+  }
+});
+window.addEventListener('afterprint',function(){
+  if(backup){backup=null;render()}
+});
+window.matchMedia&&window.matchMedia('print').addEventListener&&window.matchMedia('print').addEventListener('change',fitNames);
+
+buildForm();
+render();
+})();
+</script>
+</body>
+</html>
