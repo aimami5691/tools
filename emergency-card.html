@@ -90,6 +90,7 @@ h2.sec{font-size:20px;color:var(--navy);margin:32px 0 6px;letter-spacing:-.01em}
 .fbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1.8mm;padding:3.4mm 5mm 3mm}
 .hd{flex:0 0 auto;border-bottom:.5mm solid var(--navy);padding-bottom:1.2mm}
 .nm{font-weight:900;color:var(--navy);line-height:1.16;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.hdlabel{font-size:9.4pt;font-weight:900;color:var(--teal-d);line-height:1.2}
 .meta{font-size:12pt;font-weight:800;color:#2b3a44;margin-top:.8mm;line-height:1.3}
 .blk{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .blk .lb{font-size:9.4pt;font-weight:900;color:var(--teal-d);letter-spacing:.02em;margin-bottom:.5mm;display:flex;align-items:baseline;gap:2mm}
@@ -417,8 +418,10 @@ function buildFridge(v,blank){
 
   var hd=E('div','hd');
   if(blank){
-    hd.appendChild(E('div','bl','')).style.height='14mm';
-    var mb=E('div','meta','생년월일 · 나이 · 혈액형');hd.appendChild(mb);mb.style.color='#7a8a94';
+    hd.appendChild(E('div','hdlabel','성함'));
+    var nl=E('div','bl');nl.style.height='12mm';nl.style.margin='0 0 1mm';hd.appendChild(nl);
+    var l2=E('div','hdlabel','생년월일 · 나이 · 혈액형');l2.style.marginTop='1.2mm';hd.appendChild(l2);
+    hd.appendChild(E('div','bl sm'));
   }else{
     hd.appendChild(fit('div','nm',v.nm||'이름',38,22,'w'));
     var m=metaText(v);
@@ -433,7 +436,7 @@ function buildFridge(v,blank){
   var door=E('div','door');
   door.appendChild(E('b',null,'현관 '));
   if(blank||!v.dr){
-    var dl=E('div','bl sm');dl.style.margin='1mm 0 0';door.appendChild(dl);
+    var dl=E('span','bl-inline');dl.style.width='78%';dl.style.height='4.6mm';door.appendChild(dl);
   }else{
     door.appendChild(document.createTextNode(v.dr));
   }
