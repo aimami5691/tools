@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/care-cost.html">
+<title>부모님 노후 돌봄비 계산기 (무료) · 매달 자녀 부담액·형제 분담</title>
+<meta name="description" content="부모님 생활비·병원비·돌봄비와 연금을 넣으면 매달 자녀가 더 보태야 하는 금액과 형제 N명 1인당 월·연 부담 예상액이 바로 나옵니다. 가입·설치 없이 무료, 입력값은 서버에 저장되지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부모님 노후 돌봄비 계산기">
+<meta property="og:description" content="생활비·병원비·돌봄비와 부모님 연금을 넣으면 매달 추가로 필요한 금액과 형제 1인당 부담 예상액이 나옵니다. 무료, 서버 저장 없음.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/care-cost.html">
+<style>
+:root{
+  color-scheme:light;
+  --head:#0F172A;--ink:#16232F;--sub:#4E6470;
+  --teal:#0F766E;--teal-d:#0A5A54;--teal-l:#E7F4F1;
+  --bg:#F1F5F7;--card:#FFFFFF;--line:#D6E1E6;
+  --gap:#B45309;--gap-l:#FDF1E1;--gap-ink:#7A3B05;
+  --kakao:#FEE500;--kakao-b:#E3C400;--btn-ink:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --head:#F2F7FA;--ink:#E6EFF4;--sub:#A7BBC7;
+    --teal:#3EC1B0;--teal-d:#8FE0D4;--teal-l:#10312D;
+    --bg:#0B1320;--card:#131E2C;--line:#2A3B4C;
+    --gap:#F0B072;--gap-l:#2B2113;--gap-ink:#F8D3A8;
+    --btn-ink:#06201C;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:19px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 56px}
+.hero{background:linear-gradient(158deg,#0F172A 0%,#123B3A 62%,#0F766E 130%);
+  border-radius:18px;padding:22px 20px 22px;color:#fff;margin:0 0 18px;box-shadow:0 14px 30px -22px rgba(15,23,42,.85)}
+.hero .badge{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  font-size:18px;font-weight:700;color:#DFF3EF;letter-spacing:-.01em}
+h1{font-size:29px;line-height:1.32;margin:0 0 10px;font-weight:900;letter-spacing:-.025em;color:#fff}
+.hero p{margin:0;font-size:18.5px;line-height:1.72;color:#D9E6EC}
+.hero p b{color:#9FE6D8;font-weight:800}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:10px;
+  border-left:6px solid var(--teal);background:var(--teal-l);font-size:18px;line-height:1.55;color:var(--ink)}
+.privacy b{color:var(--teal-d)}
+.card{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:2px 16px 18px;margin:0 0 16px;min-width:0}
+.gh{font-size:21px;font-weight:900;color:var(--head);letter-spacing:-.02em;margin:16px 0 2px;line-height:1.35}
+.fld{margin:14px 0 0}
+.fld label{display:block;font-size:19px;font-weight:800;color:var(--head);margin:0 0 6px;line-height:1.45}
+.fld label small{display:block;font-size:18px;font-weight:500;color:var(--sub);margin-top:2px}
+.fld input[type=text]{width:100%;min-width:0;min-height:62px;padding:12px 14px;font:inherit;font-size:26px;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--ink);background:var(--card);
+  border:2px solid var(--line);border-radius:12px}
+.fld input[type=text]::placeholder{font-size:20px;font-weight:500;color:var(--sub);opacity:.75}
+.fld input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hint{min-height:1.5em;margin:4px 0 0;font-size:18px;line-height:1.5;color:var(--teal-d);font-weight:700}
+.kidsrow{display:flex;align-items:center;gap:12px;margin-top:2px}
+.kidsrow input[type=text]{width:104px;min-height:62px;text-align:center;font-size:28px}
+.kidsrow button{width:62px;height:62px;flex:none;font-size:30px;font-weight:900;line-height:1;
+  border:2px solid var(--teal);border-radius:12px;background:var(--card);color:var(--teal-d);cursor:pointer}
+.kidsrow button:hover{background:var(--teal-l)}
+.unit{font-size:19px;font-weight:700;color:var(--sub)}
+.err{min-height:1.6em;margin:12px 0 0;font-size:18px;font-weight:800;line-height:1.5;color:var(--gap-ink)}
+.actions{display:grid;gap:10px;margin-top:6px}
+button.act{font:inherit;font-weight:900;border-radius:12px;cursor:pointer;width:100%}
+button.pri{min-height:66px;font-size:23px;letter-spacing:-.02em;border:2px solid var(--teal);
+  background:var(--teal);color:var(--btn-ink)}
+button.pri:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.ghost{min-height:56px;font-size:19px;border:2px solid var(--teal);background:var(--card);color:var(--teal-d)}
+button.ghost:hover{background:var(--teal-l)}
+
+/* ── 결과 ── */
+#result[hidden]{display:none}
+.res{background:var(--card);border:2px solid var(--teal);border-radius:16px;padding:18px 16px 20px;margin:24px 0 0}
+.res h2{font-size:22px;margin:0 0 4px;font-weight:900;color:var(--head);letter-spacing:-.02em}
+.res .sub{margin:0;font-size:18px;color:var(--sub);line-height:1.55}
+.kpi{padding:16px 0;border-bottom:1px dashed var(--line)}
+.kpi:last-of-type{border-bottom:0}
+.klab{display:block;font-size:19px;font-weight:800;color:var(--sub);line-height:1.45}
+.kval{display:block;margin-top:2px;font-size:clamp(30px,8.6vw,40px);font-weight:900;letter-spacing:-.03em;
+  line-height:1.2;color:var(--head);font-variant-numeric:tabular-nums}
+.kval.teal{color:var(--teal-d)}
+.kval.gap{color:var(--gap-ink)}
+.knote{margin:4px 0 0;font-size:18px;line-height:1.55;color:var(--sub)}
+.split{margin:6px 0 0;padding:16px;border-radius:12px;background:var(--teal-l);border:1px solid var(--line)}
+.split .slab{display:block;font-size:19px;font-weight:800;color:var(--teal-d);line-height:1.45}
+.split .sval{display:block;margin-top:2px;font-size:clamp(28px,8vw,36px);font-weight:900;color:var(--head);
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.split .snote{margin:6px 0 0;font-size:18px;color:var(--ink);line-height:1.6}
+.split .snote b{color:var(--teal-d)}
+.rows{margin:14px 0 0;border-top:2px solid var(--line)}
+.rows .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:19px}
+.rows .r dt{margin:0;color:var(--sub);font-weight:700;min-width:0;line-height:1.45}
+.rows .r dd{margin:0;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows .r.sum dt,.rows .r.sum dd{color:var(--head);font-weight:900}
+.mix{margin:16px 0 0}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.bar .b1{background:var(--teal)}
+.bar .b2{background:var(--gap)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:18px;color:var(--sub);line-height:1.4}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--teal);flex:none}
+.lg span.g::before{background:var(--gap)}
+.legal{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--gap-l);
+  font-size:18px;line-height:1.6;color:var(--gap-ink);font-weight:700}
+
+/* ── 공유 ── */
+.share{display:grid;gap:10px;margin:18px 0 0}
+button.kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 16px;
+  border:2px solid var(--kakao-b);border-radius:12px;background:var(--kakao);color:#191919;
+  font:inherit;font-size:22px;font-weight:900;letter-spacing:-.02em;cursor:pointer;line-height:1.35}
+button.kakao:hover{background:#F6D900}
+button.kakao:active{background:#EBD000}
+button.copyb{min-height:56px;font:inherit;font-size:19px;font-weight:800;border:2px solid var(--line);
+  border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+button.copyb:hover{background:var(--teal-l)}
+
+/* ── FAQ · 링크 · 푸터 ── */
+h2.sec{font-size:22px;margin:32px 0 10px;font-weight:900;color:var(--head);letter-spacing:-.02em}
+details{border:2px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 10px}
+details summary{display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:15px 16px;font-size:19px;font-weight:800;color:var(--head);cursor:pointer;list-style:none;line-height:1.5}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";flex:none;font-size:24px;font-weight:900;color:var(--teal-d);line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 16px 16px;font-size:18px;line-height:1.7;color:var(--ink)}
+details p b{color:var(--teal-d)}
+.xlink{margin:26px 0 0;padding:16px;border:2px solid #B8E5E1;border-radius:14px;background:var(--teal-l)}
+.xlink .xt{margin:0 0 12px;font-size:19px;font-weight:900;color:var(--teal-d);text-align:center;line-height:1.5}
+.xlink a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 14px;
+  border:2px solid var(--teal);border-radius:12px;background:var(--card);color:var(--teal-d);
+  font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.xlink a:hover{background:var(--teal);color:var(--btn-ink)}
+.xlink a+a{margin-top:10px}
+footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:20px;font-weight:900;color:var(--head)}
+footer p{margin:6px 0 0;font-size:18px;line-height:1.6;color:var(--sub)}
+footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--head);color:var(--bg);font-size:18px;font-weight:800;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 12px 26px -10px rgba(15,23,42,.65);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:400px){
+  .wrap{padding:14px 12px 48px}
+  .hero{padding:20px 16px;border-radius:16px}
+  h1{font-size:26px}
+  .hero p{font-size:18px}
+.card{padding:2px 13px 16px}
+  .kidsrow input[type=text]{width:88px}
+  .kidsrow button{width:58px;height:58px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<!-- BRIDGE-STYLE-START -->
+<style>
+  .bridge {
+    --b-bg: #f6f7f4;
+    --b-line: #cfd6cc;
+    --b-ink: #1f2a24;
+    --b-sub: #55625a;
+    --b-btn: #2f5d46;
+    --b-btn-ink: #ffffff;
+    --b-focus: #b36b00;
+    box-sizing: border-box;
+    max-width: 640px;
+    margin: 28px auto 0;
+    padding: 22px 20px 20px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-line);
+    border-radius: 10px;
+    color: var(--b-ink);
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+  }
+  .bridge[hidden] { display: none; }
+  .bridge p {
+    margin: 0 0 12px;
+    font-size: 19px;
+    word-break: keep-all;
+  }
+  .bridge p:last-of-type { margin-bottom: 18px; }
+  .bridge .bridge-btn {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 16px;
+    background: var(--b-btn);
+    color: var(--b-btn-ink);
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .bridge .bridge-btn small {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 400;
+    opacity: .92;
+  }
+  .bridge .bridge-btn:hover { filter: brightness(1.08); }
+  .bridge .bridge-btn:focus-visible {
+    outline: 4px solid var(--b-focus);
+    outline-offset: 3px;
+  }
+  .bridge .bridge-note {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: var(--b-sub);
+  }
+  @media (prefers-color-scheme: dark) {
+    .bridge {
+      --b-bg: #1b231e;
+      --b-line: #3a4a40;
+      --b-ink: #eef2ee;
+      --b-sub: #aab7ae;
+      --b-btn: #5fa17f;
+      --b-btn-ink: #0f1a14;
+      --b-focus: #ffb347;
+    }
+  }
+  @media (max-width: 420px) {
+    .bridge { margin: 22px 12px 0; padding: 18px 16px 16px; }
+    .bridge p { font-size: 18px; }
+  }
+</style>
+<!-- BRIDGE-STYLE-END -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부모님 노후 돌봄비 계산기","url":"https://aimami5691.github.io/tools/care-cost.html","description":"부모님 생활비·병원비·돌봄비와 연금을 넣으면 매달 자녀가 더 보태야 하는 금액과 형제 N명 1인당 월·연 부담 예상액이 바로 나옵니다. 가입·설치 없이 무료, 입력값은 서버에 저장되지 않아요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부모님 노후 돌봄비 계산기는 누가 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"부모님과 따로 사는 40·50대 자녀가 매달 들어가는 생활비·병원비·돌봄비를 한 번에 놓고, 부모님 연금을 빼고 자녀가 얼마를 더 보태야 하는지 확인할 때 씁니다. 형제가 여럿이면 1인당 부담 예상액도 함께 나옵니다."}},{"@type":"Question","name":"결과 금액이 실제 청구서와 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"입력한 숫자만으로 계산한 예상치이기 때문입니다. 병원 동행 횟수, 간병 일수, 계절별 공과금처럼 달마다 달라지는 항목은 실제 금액과 차이가 날 수 있어요."}},{"@type":"Question","name":"장기요양 인정 여부나 보험금도 계산에 넣나요?","acceptedAnswer":{"@type":"Answer","text":"이 도구는 인정 여부를 판단하지 않고, 그런 항목도 자동으로 반영하지 않아요. 실제로 받는 급여나 보험금이 있다면 병원비·돌봄비에서 빼고 입력해 주세요."}},{"@type":"Question","name":"형제 부담은 어떻게 나누나요?","acceptedAnswer":{"@type":"Answer","text":"함께 나누는 자녀 수로 똑같이 나눈 금액을 보여 드려요. 실제로는 소득이나 거리, 돌봄 시간에 따라 다르게 나누는 경우가 많으니 상의할 때 기준 금액으로 써 주세요."}},{"@type":"Question","name":"입력한 금액이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산은 휴대폰이나 PC 안에서만 이루어지고, 입력하신 정보는 서버에 저장되지 않아요."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">무료 · 서버 저장 없음</span>
+  <h1>부모님 노후 돌봄비 계산기</h1>
+  <p>부모님과 따로 사는 40·50대 자녀가 <b>매달 들어가는 생활비·병원비·돌봄비</b>를 한 번에 놓고, 부모님 연금을 빼고 나면 <b>자녀가 얼마를 더 보태야 하는지</b> 계산하는 무료 도구예요. 형제가 몇 명이든 1인당 월·연 부담 예상액까지 바로 나옵니다.</p>
+</header>
+
+<p class="privacy">🔒 <span><b>입력하신 정보는 서버에 저장되지 않아요.</b> 계산은 이 화면 안에서만 이루어지고, 어디에도 보내지 않습니다.</span></p>
+
+<form id="form" autocomplete="off" novalidate>
+<section class="card" aria-labelledby="g1">
+<h2 class="gh" id="g1">부모님께 매달 드리는 돈</h2>
+
+<div class="fld">
+  <label for="pension">① 부모님 월 연금·소득
+    <small>국민연금·기초연금·임대수입 등 다 더한 금액</small>
+  </label>
+  <input type="text" id="pension" inputmode="numeric" placeholder="예: 800,000" aria-describedby="h_pension">
+  <p class="hint" id="h_pension"></p>
+</div>
+
+<div class="fld">
+  <label for="living">② 월 기본 생활비
+    <small>식비·공과금·관리비·교통비 등</small>
+  </label>
+  <input type="text" id="living" inputmode="numeric" placeholder="예: 1,200,000" aria-describedby="h_living">
+  <p class="hint" id="h_living"></p>
+</div>
+
+<div class="fld">
+  <label for="hospital">③ 월 병원비·약값
+    <small>진료비·약값·검사비 등 (한 달 평균)</small>
+  </label>
+  <input type="text" id="hospital" inputmode="numeric" placeholder="예: 200,000" aria-describedby="h_hospital">
+  <p class="hint" id="h_hospital"></p>
+</div>
+
+<div class="fld">
+  <label for="care">④ 월 돌봄비
+    <small>요양보호사·간병·병원동행·주말 도우미 등</small>
+  </label>
+  <input type="text" id="care" inputmode="numeric" placeholder="예: 500,000" aria-describedby="h_care">
+  <p class="hint" id="h_care"></p>
+</div>
+</section>
+
+<section class="card" aria-labelledby="g2">
+<h2 class="gh" id="g2">형제끼리 나누기</h2>
+<div class="fld">
+  <label for="kids">⑤ 함께 나누는 자녀 수
+    <small>혼자면 1명, 형제가 있으면 전체 인원을 넣어 주세요</small>
+  </label>
+  <div class="kidsrow">
+    <button type="button" id="kminus" aria-label="자녀 수 줄이기">−</button>
+    <input type="text" id="kids" inputmode="numeric" value="1" maxlength="2" aria-label="함께 나누는 자녀 수">
+    <span class="unit">명</span>
+    <button type="button" id="kplus" aria-label="자녀 수 늘리기">＋</button>
+  </div>
+</div>
+</section>
+
+<p class="err" id="err" role="alert"></p>
+<div class="actions">
+  <button type="submit" class="act pri" id="calc">계산하기</button>
+  <div class="btn2">
+    <button type="button" class="act ghost" id="sample">예시 값 넣기</button>
+    <button type="button" class="act ghost" id="reset">모두 지우기</button>
+  </div>
+</div>
+</form>
+
+<section class="res" id="result" hidden aria-labelledby="res_title">
+  <h2 id="res_title" tabindex="-1">계산 결과</h2>
+  <p class="sub" id="res_sub">입력하신 금액 기준의 예상치예요.</p>
+
+  <div class="kpi">
+    <span class="klab">월간 총 돌봄·생활 지출 예상액</span>
+    <span class="kval" id="r_spend">0원</span>
+    <p class="knote" id="r_spend_note"></p>
+  </div>
+
+  <div class="kpi">
+    <span class="klab">부모님 연금을 빼고 매월 추가로 필요한 금액</span>
+    <span class="kval gap" id="r_gap">0원</span>
+    <p class="knote" id="r_gap_note"></p>
+  </div>
+
+  <div class="split">
+    <span class="slab" id="r_split_lab">자녀 1명이 부담하면</span>
+    <span class="sval" id="r_per">0원</span>
+    <p class="snote" id="r_per_note"></p>
+  </div>
+
+  <dl class="rows">
+    <div class="r"><dt>생활비</dt><dd id="r_living">0원</dd></div>
+    <div class="r"><dt>병원비·약값</dt><dd id="r_hospital">0원</dd></div>
+    <div class="r"><dt>돌봄비</dt><dd id="r_care">0원</dd></div>
+    <div class="r sum"><dt>월 지출 합계</dt><dd id="r_total">0원</dd></div>
+    <div class="r"><dt>부모님 연금·소득</dt><dd id="r_pension">0원</dd></div>
+    <div class="r sum"><dt>매월 추가로 필요한 금액</dt><dd id="r_gap2">0원</dd></div>
+    <div class="r"><dt>자녀 부담 연간 합계</dt><dd id="r_year_total">0원</dd></div>
+  </dl>
+
+  <div class="mix">
+    <div class="bar" aria-hidden="true"><i class="b1" id="bar_p" style="width:0%"></i><i class="b2" id="bar_g" style="width:100%"></i></div>
+    <p class="lg"><span id="lg_p">연금으로 충당</span><span class="g">자녀가 보태는 금액</span></p>
+  </div>
+
+  <p class="legal">참고용 계산이며 금융·의료·세무 판단을 대신하지 않아요.</p>
+
+  <div class="share">
+    <button type="button" class="kakao" id="kakao">카카오톡으로 결과 보내기</button>
+    <button type="button" class="copyb" id="copy">결과 요약 복사하기</button>
+  </div>
+</section>
+
+<!-- BRIDGE-BLOCK-START -->
+<!-- ============================================================
+     도구 1. 부모님 노후 돌봄비 계산기 -> 병원동행·간병비 키트 (2,900원)
+     ============================================================ -->
+<section class="bridge" id="bridge-care" aria-labelledby="bridge-care-title" hidden>
+  <p id="bridge-care-title">방금 나온 금액은 입력하신 숫자로 계산한 대략적인 예상치예요.</p>
+  <p>실제 부담은 병원 동행 횟수와 간병 일수에 따라 달라지는 경우가 많아요.</p>
+  <p>이번 달 내역부터 한 장에 적어두면 다음 계산이 훨씬 수월해져요. 정리용 서식을 준비해 뒀어요.</p>
+
+  <a class="bridge-btn" href="https://litt.ly/lifenavigator/sale/iaeMVaK" target="_blank" rel="noopener">
+    내 기록 정리 서식 보기
+    <small>병원동행·간병비 키트 · 2,900원 · 리틀리에서 열려요</small>
+  </a>
+
+  <p class="bridge-note">참고용 계산이며 금융·의료·세무 판단을 대신하지 않아요.</p>
+</section>
+<!-- BRIDGE-BLOCK-END -->
+
+<h2 class="sec">자주 묻는 질문</h2>
+<details>
+  <summary>이 계산기는 누가 쓰나요?</summary>
+  <p>부모님과 따로 사는 <b>40·50대 자녀</b>가 매달 들어가는 생활비·병원비·돌봄비를 한 번에 놓고, 부모님 연금을 빼고 자녀가 얼마를 더 보태야 하는지 확인할 때 씁니다. 형제가 여럿이면 1인당 부담 예상액도 함께 나옵니다.</p>
+</details>
+<details>
+  <summary>결과 금액이 실제 청구서와 다른 이유는 무엇인가요?</summary>
+  <p>입력한 숫자만으로 계산한 <b>예상치</b>이기 때문입니다. 병원 동행 횟수, 간병 일수, 계절별 공과금처럼 달마다 달라지는 항목은 실제 금액과 차이가 날 수 있어요.</p>
+</details>
+<details>
+  <summary>장기요양 인정 여부나 보험금도 계산에 넣나요?</summary>
+  <p>이 도구는 인정 여부를 판단하지 않고, 그런 항목도 자동으로 반영하지 않아요. 실제로 받는 급여나 보험금이 있다면 병원비·돌봄비에서 빼고 입력해 주세요.</p>
+</details>
+<details>
+  <summary>형제 부담은 어떻게 나누나요?</summary>
+  <p><b>함께 나누는 자녀 수</b>로 똑같이 나눈 금액을 보여 드려요. 실제로는 소득이나 거리, 돌봄 시간에 따라 다르게 나누는 경우가 많으니 상의할 때 기준 금액으로 써 주세요.</p>
+</details>
+<details>
+  <summary>입력한 금액이 저장되나요?</summary>
+  <p>아니요. 계산은 휴대폰이나 PC 안에서만 이루어지고, <b>입력하신 정보는 서버에 저장되지 않아요.</b></p>
+</details>
+
+<div class="xlink">
+  <p class="xt">돌봄 기록도 함께 준비해 보세요</p>
+  <a href="./care-log.html">📋 부모님 간병 일일 인수인계표 만들기</a>
+  <a href="./med-schedule.html">💊 부모님 복약 시간표·약통 라벨 만들기</a>
+  <a href="./senior-label.html">🏷️ 입원 준비물 이름 라벨 만들기</a>
+</div>
+
+<footer>
+  <div class="brand">라이프나침반</div>
+  <p>생활 속 일을 1분 안에 정리하는 무료 도구</p>
+  <p><a href="https://aimami5691.github.io/tools/">무료 도구 더 보기 →</a></p>
+  <p>참고용 계산이며 금융·의료·세무 판단을 대신하지 않아요.<br>입력하신 정보는 서버에 저장되지 않아요.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var URL_SELF='https://aimami5691.github.io/tools/care-cost.html';
+var TITLE='부모님 노후 돌봄비 계산기';
+var MONEY=['pension','living','hospital','care'];
+var kids=1, summary='';
+
+function digits(v){return (v||'').replace(/[^0-9]/g,'')}
+function cap(d){return d.slice(0,9)}
+function num(id){var d=cap(digits($(id).value));return d?parseInt(d,10):0}
+function won(n){return Number(n||0).toLocaleString('ko-KR')+'원'}
+function man(n){
+  if(!n) return '';
+  if(n<10000) return won(n);
+  var m=Math.round(n/1000)/10;
+  return String(m).replace(/\.0$/,'')+'만 원';
+}
+function fmtInput(el){
+  var d=cap(digits(el.value));
+  if(d!=='') el.value=parseInt(d,10).toLocaleString('ko-KR');
+  else el.value='';
+}
+function hintOf(v){return v?'= '+man(v):''}
+
+/* ── 입력칸: 숫자만 남기고, 아래에 '몇만 원'으로 한 번 더 보여 준다 ── */
+MONEY.forEach(function(id){
+  var el=$(id), h=$('h_'+id);
+  el.addEventListener('input',function(){
+    var raw=el.value, caret=el.selectionStart, d=cap(digits(raw));
+    if(d!==raw){
+      var before=cap(digits(raw.slice(0,caret))).length;
+      el.value=d;
+      try{el.setSelectionRange(Math.min(before,d.length),Math.min(before,d.length))}catch(e){}
+    }
+    h.textContent=hintOf(d?parseInt(d,10):0);
+    if($('err').textContent)$('err').textContent='';
+  });
+  el.addEventListener('blur',function(){
+    fmtInput(el);
+    h.textContent=hintOf(num(id));
+  });
+  el.addEventListener('focus',function(){
+    if(/[^0-9]/.test(el.value)) el.value=digits(el.value);
+  });
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();calc()}
+  });
+});
+
+/* ── 자녀 수 ── */
+function setKids(n){
+  kids=Math.max(1,Math.min(10,n||1));
+  $('kids').value=kids;
+}
+$('kminus').addEventListener('click',function(){setKids(kids-1)});
+$('kplus').addEventListener('click',function(){setKids(kids+1)});
+$('kids').addEventListener('input',function(){
+  var d=digits($('kids').value);
+  $('kids').value=d.slice(0,2);
+  if(d) kids=Math.max(1,Math.min(10,parseInt(d,10)));
+});
+$('kids').addEventListener('blur',function(){setKids(digits($('kids').value)?parseInt(digits($('kids').value),10):1)});
+
+/* ── 예시 / 초기화 ── */
+$('sample').addEventListener('click',function(){
+  $('pension').value='800,000';
+  $('living').value='1,200,000';
+  $('hospital').value='200,000';
+  $('care').value='500,000';
+  setKids(2);
+  MONEY.forEach(function(id){$('h_'+id).textContent=hintOf(num(id))});
+  $('err').textContent='';
+  calc();
+});
+$('reset').addEventListener('click',function(){
+  MONEY.forEach(function(id){$(id).value='';$('h_'+id).textContent=''});
+  setKids(1);
+  $('err').textContent='';
+  $('result').hidden=true;
+  summary='';
+  var bc=document.getElementById('bridge-care');
+  if(bc) bc.hidden=true;
+  $('pension').focus();
+});
+
+/* ── 계산 ── */
+function calc(){
+  var p=num('pension'), l=num('living'), h=num('hospital'), c=num('care'), n=kids||1;
+  var spend=l+h+c;
+  if(spend<=0){
+    $('err').textContent='생활비·병원비·돌봄비 중 한 곳 이상에 금액을 넣어 주세요.';
+    $('living').focus();
+    return;
+  }
+  $('err').textContent='';
+
+  var gap=Math.max(0,spend-p);
+  var rest=Math.max(0,p-spend);
+  var per=gap>0?Math.round(gap/n/100)*100:0;
+  if(gap>0&&per===0)per=gap;
+  var perYear=per*12, gapYear=gap*12;
+  var pct=spend>0?Math.min(100,Math.round(p/spend*1000)/10):0;
+
+  $('r_spend').textContent=won(spend);
+  $('r_spend_note').textContent=won(l)+' (생활비) + '+won(h)+' (병원비·약값) + '+won(c)+' (돌봄비)';
+  $('r_living').textContent=won(l);
+  $('r_hospital').textContent=won(h);
+  $('r_care').textContent=won(c);
+  $('r_total').textContent=won(spend);
+  $('r_pension').textContent=won(p);
+
+  if(gap>0){
+    $('r_gap').textContent=won(gap);
+    $('r_gap_note').textContent='부모님 연금·소득 '+won(p)+'을 빼고 남은 금액이에요.';
+    $('r_gap2').textContent=won(gap);
+    $('r_year_total').textContent=won(gapYear);
+    $('r_split_lab').textContent='자녀 '+n+'명이 똑같이 나누면 1인당';
+    $('r_per').textContent=won(per);
+    $('r_per_note').innerHTML='한 달 <b>'+won(per)+'</b> · 1년 <b>'+won(perYear)+'</b><br>'+
+      '자녀 '+n+'명 합쳐 1년 <b>'+won(gapYear)+'</b>이에요.'+
+      (per*n!==gap?'<br>1인당 금액은 100원 단위로 반올림했어요.':'');
+    $('lg_p').textContent='연금으로 충당 '+pct+'%';
+  }else{
+    $('r_gap').textContent='0원';
+    $('r_gap_note').textContent='부모님 연금·소득이 월 지출보다 '+won(rest)+' 많아서 추가 부담이 없어요.';
+    $('r_gap2').textContent='0원';
+    $('r_year_total').textContent='0원';
+    $('r_split_lab').textContent='나눌 금액이 없어요';
+    $('r_per').textContent='0원';
+    $('r_per_note').textContent='지금 입력한 금액 기준으로는 자녀가 보태지 않아도 되는 상태예요.';
+    $('lg_p').textContent='연금으로 충당 100%';
+  }
+  $('res_sub').textContent='입력하신 금액 기준의 예상치예요.';
+  $('bar_p').style.width=(gap>0?pct:100)+'%';
+  $('bar_g').style.width=(gap>0?(100-pct):0)+'%';
+
+  summary=
+    '['+TITLE+' 결과]\n'+
+    '· 월 지출 합계: '+won(spend)+'\n'+
+    '   (생활비 '+won(l)+' + 병원비·약값 '+won(h)+' + 돌봄비 '+won(c)+')\n'+
+    '· 부모님 연금·소득: '+won(p)+'\n'+
+    '· 매월 추가로 필요한 금액: '+won(gap)+'\n'+
+    (gap>0
+      ? '· 자녀 '+n+'명이 나누면 1인당 월 '+won(per)+' · 연 '+won(perYear)+'\n'
+      : '· 지금 기준으로는 추가 부담이 없어요\n')+
+    '\n※ 입력값 기준 참고용 계산입니다.';
+
+  $('result').hidden=false;
+
+  /* 결과가 화면에 나타나는 순간 리틀리 브릿지 블록을 함께 보여 준다 */
+  document.getElementById('bridge-care').hidden = false;
+
+  try{$('res_title').focus({preventScroll:true})}catch(e){}
+  if($('result').scrollIntoView)$('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('form').addEventListener('submit',function(e){e.preventDefault();calc()});
+
+/* ── 복사 · 카카오 공유 ── */
+var toastTimer;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast'},2800);
+}
+function copyText(text,msg){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='-1000px';
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);
+  toast(ok?(msg||'복사했어요. 카카오톡 대화방에 붙여 넣으세요.'):'복사가 안 되면 결과를 길게 눌러 직접 복사해 주세요.');
+}
+$('copy').addEventListener('click',function(){
+  if(!summary){toast('먼저 계산하기를 눌러 주세요.');return}
+  copyText(summary);
+});
+$('kakao').addEventListener('click',function(){
+  if(!summary){toast('먼저 계산하기를 눌러 주세요.');return}
+  var payload={title:TITLE,text:summary+' '+URL_SELF};
+  function fallback(){copyText(summary+'\n'+URL_SELF,'복사했어요. 카카오톡 대화방에 붙여 넣으세요.')}
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){
+      if(!err||err.name!=='AbortError')fallback();
+    });
+  }
+});
+
+setKids(1);
+})();
+</script>
+</body>
+</html>
