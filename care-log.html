@@ -141,6 +141,25 @@ details summary{font-weight:800;color:var(--navy);cursor:pointer;list-style:none
 details summary::-webkit-details-marker{display:none}
 details summary::before{content:"Q. ";color:var(--teal)}
 details p{margin:8px 0 0;color:var(--ink2);font-size:18px;line-height:1.7}
+.reco{margin:26px 0 0;padding:18px 16px 16px;border:2px solid var(--navy);border-radius:14px;background:var(--card,#fff)}
+.reco .rt{display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.reco h2{margin:0 0 8px;font-size:21px;line-height:1.35;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+.reco p{margin:0 0 8px;font-size:17px;line-height:1.6;color:var(--sub)}
+.reco ul{margin:0 0 14px;padding-left:20px;font-size:17px;line-height:1.65;color:var(--ink)}
+.reco li{margin:3px 0}
+.reco a.go{display:flex;align-items:center;justify-content:center;min-height:56px;padding:13px 14px;border:2px solid var(--teal);border-radius:12px;background:var(--teal);color:#fff;font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.reco a.go:hover{background:var(--teal-d)}
+.reco a.go:active{background:var(--teal-d)}
+.reco a.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.reco .fine{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--sub)}
+@media print{.reco{display:none!important}}
+@media(max-width:560px){
+  .reco{padding:16px 14px 14px}
+  .reco h2{font-size:19px}
+  .reco p,.reco ul{font-size:16px}
+  .reco a.go{font-size:18px}
+  .reco .fine{font-size:14px}
+}
 footer{margin-top:26px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
 footer .brand{font-size:19px;font-weight:800;color:var(--navy)}
 footer p{margin:6px 0 0;font-size:15px;color:var(--sub);line-height:1.55}
@@ -338,6 +357,19 @@ footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
 <summary>종이 없이 가족에게 보내려면요?</summary>
 <p>‘PDF로 저장’으로 파일을 받아 카카오톡으로 보내거나, 노란 공유 버튼으로 이 도구 링크를 보내면 됩니다. 링크를 받은 가족은 자기 폰에서 같은 양식을 열어 인쇄할 수 있어요.</p>
 </details>
+
+<section class="reco" aria-labelledby="reco-carelog">
+<span class="rt">[판매 안내] 인수인계표를 쓰고 있다면</span>
+<h2 id="reco-carelog">퇴원하고 집에 온 첫 일주일 — 부모님 퇴원 후 첫 7일 인수인계 키트</h2>
+<p>병동에서 “이제 가셔도 됩니다”를 듣고 나면 물어볼 사람이 없습니다. 집에 오면 약·식사·교대·외래 예약이 한꺼번에 몰립니다. 그 일주일을 가족이 같은 종이를 보고 넘기는 A4 14쪽입니다.</p>
+<ul>
+<li>퇴원 당일 확인 12가지와 받아갈 서류 5종, 귀가 순서</li>
+<li>처방약 한 장 요약 · 7일 복약 체크 · 식단·금기 적는 칸</li>
+<li>7일 교대표(오전·오후·야간), 카톡 가족방 복붙 카드 4장</li>
+</ul>
+<a class="go" href="https://litt.ly/lifenavigator/sale/q7ApFof" target="_blank" rel="noopener">퇴원 후 7일 키트 보기 · 3,900원</a>
+<p class="fine">이 도구는 계속 무료입니다. 위 버튼은 제가 직접 만들어 판매하는 자료(14쪽 PDF + 무료 1장)로 이어집니다. 이 키트는 기록을 돕는 서식이며 의학적 판단을 대신하지 않습니다.</p>
+</section>
 
 <footer>
 <div class="brand">라이프나침반</div>

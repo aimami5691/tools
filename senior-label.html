@@ -76,6 +76,25 @@ h2{font-size:20px;margin:28px 0 10px}
 .xlink a:active{background:var(--teal-d);color:#fff}
 .xlink a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .xlink a+a{margin-top:10px}
+.reco{margin:26px 0 0;padding:18px 16px 16px;border:2px solid var(--navy);border-radius:14px;background:var(--card,#fff)}
+.reco .rt{display:inline-block;margin:0 0 10px;padding:5px 11px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.reco h2{margin:0 0 8px;font-size:21px;line-height:1.35;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+.reco p{margin:0 0 8px;font-size:17px;line-height:1.6;color:var(--sub)}
+.reco ul{margin:0 0 14px;padding-left:20px;font-size:17px;line-height:1.65;color:var(--ink)}
+.reco li{margin:3px 0}
+.reco a.go{display:flex;align-items:center;justify-content:center;min-height:56px;padding:13px 14px;border:2px solid var(--teal);border-radius:12px;background:var(--teal);color:#fff;font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none}
+.reco a.go:hover{background:var(--teal-d)}
+.reco a.go:active{background:var(--teal-d)}
+.reco a.go:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.reco .fine{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--sub)}
+@media print{.reco{display:none!important}}
+@media(max-width:560px){
+  .reco{padding:16px 14px 14px}
+  .reco h2{font-size:19px}
+  .reco p,.reco ul{font-size:16px}
+  .reco a.go{font-size:18px}
+  .reco .fine{font-size:14px}
+}
 footer{margin-top:26px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
 footer .brand{font-size:19px;font-weight:800;color:var(--navy)}
 footer p{margin:6px 0 0;font-size:15px;color:var(--sub)}
@@ -153,6 +172,19 @@ footer a{color:var(--teal-d);font-weight:800;text-decoration:none}
 <a href="./emergency-card.html">🚨 부모님 응급정보 카드(냉장고·지갑) 만들기</a>
 <a href="./phishing-card.html">📞 의심 전화 3초 대응 카드(전화기 옆) 만들기</a>
 </div>
+
+<section class="reco" aria-labelledby="reco-label">
+<span class="rt">[판매 안내] 이름표를 붙였다면</span>
+<h2 id="reco-label">진료과·먹는 약·혈압까지 한 권에 — 부모님 병원 동행 수첩</h2>
+<p>병원 갈 때마다 쪽지에 적어 가다 잃어버렸다면, 그 정보를 한 권에 모아 두면 됩니다. 입원 준비물 이름표를 붙이는 그 준비의 다음 단계예요.</p>
+<ul>
+<li>응급 카드 — 혈액형·보호자 연락처·복용약·알레르기</li>
+<li>진료과별 방문 기록 — 증상·처방·다음 예약일까지</li>
+<li>복용약 카드 2장, 혈압·혈당 기록(일주일·월간) — A4 인쇄와 태블릿 모두</li>
+</ul>
+<a class="go" href="https://litt.ly/lifenavigator/sale/iaeMVaK" target="_blank" rel="noopener">병원 동행 수첩 보기 · 2,900원</a>
+<p class="fine">이 도구는 계속 무료입니다. 위 버튼은 제가 직접 만들어 판매하는 자료(19쪽 PDF, A4 인쇄용 + 태블릿용)로 이어집니다.</p>
+</section>
 
 <footer>
 <div class="brand">라이프나침반</div>
