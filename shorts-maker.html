@@ -1,0 +1,827 @@
+<!-- © 2026 라이프나침반(아이마미). All rights reserved. -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/shorts-maker.html">
+<title>9:16 숏폼 영상 만들기 (무료, 사진+글씨로 10초)</title>
+<meta name="description" content="폰 갤러리 사진과 큰 글씨만 넣으면 9:16 세로형 숏폼 영상이 바로 만들어지는 무료 웹 도구입니다. 설치·회원가입·서버 전송 없이 브라우저 안에서만 처리되고, 영상(WebM·MP4) 또는 장면별 고해상도 PNG로 저장할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9:16 숏폼 영상 만들기 (무료)">
+<meta property="og:description" content="사진 3~6장과 큰 글씨만 넣으면 세로형 숏폼이 완성됩니다. 설치 없이 무료, 사진은 서버로 전송되지 않아요.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/shorts-maker.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0F172A;--navy2:#1B2A44;--teal:#0D9488;--teal-d:#0B6E66;--teal-l:#E6F7F5;
+  --bg:#F1F5F9;--card:#fff;--line:#D6E2E9;--ink:#101C26;--sub:#4A5E6A;--red:#A3261F;
+  --yellow:#FFD83D;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 16px;font-size:19px;line-height:1.6}
+.promo{margin:0 0 18px;padding:16px;border:2px solid #B8E5E1;border-radius:14px;background:var(--teal-l);text-align:center}
+.promo p{margin:0 0 12px;font-size:18px;font-weight:800;color:var(--teal-d);line-height:1.5}
+.promo a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 16px;
+  border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal-d);
+  font-size:20px;font-weight:900;text-decoration:none;letter-spacing:-.02em}
+.promo a:hover{background:var(--teal);color:#fff}
+.promo a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.steps div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.steps b{display:block;font-size:22px;color:var(--teal);line-height:1.2}
+.steps span{display:block;font-size:18px;font-weight:800;color:var(--ink);line-height:1.35;margin-top:2px}
+.disc{margin:0 0 16px;padding:12px 14px;border-left:6px solid var(--teal);background:var(--teal-l);border-radius:6px;font-size:18px;line-height:1.55}
+.left .stage{background:#000;border-radius:16px;overflow:hidden;width:min(100%,300px);margin:0 auto;
+  aspect-ratio:9 / 16;box-shadow:0 14px 30px -18px rgba(15,23,42,.75);position:relative}
+.left .stage canvas{display:block;width:100%;height:100%}
+.totline{margin:12px 0 0;text-align:center;font-size:18px;font-weight:800;color:var(--sub)}
+.totline b{color:var(--teal-d);font-size:20px}
+
+.scenetabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center}
+.scenetabs button{flex:0 0 auto;min-width:62px;height:56px;padding:0 14px;font-size:20px;font-weight:900;
+  border:2px solid var(--line);background:#fff;color:var(--teal-d);border-radius:12px}
+.scenetabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+button{font:inherit;font-weight:800;border-radius:12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.play{width:100%;min-height:60px;margin-top:14px;padding:12px;font-size:21px;border:2px solid var(--teal);background:#fff;color:var(--teal-d)}
+.play:hover{background:var(--teal-l)}
+.play[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+label.field{display:block;font-weight:900;margin:20px 0 8px;font-size:19px}
+label.field small{display:block;font-weight:700;color:var(--teal-d);font-size:18px;margin:4px 0 0}
+.scenehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:4px solid var(--teal);padding-top:14px;margin-top:6px}
+.scenehead .ttl{font-size:21px;font-weight:900}
+button.del{padding:10px 14px;font-size:18px;border:2px solid #E3BDB9;background:#fff;color:var(--red)}
+button.del:hover{background:#FBEFEE}
+button.del:disabled{opacity:.4;cursor:default}
+.photoRow{display:flex;gap:8px;flex-wrap:wrap}
+button.pick{flex:1 1 60%;min-height:56px;padding:10px;font-size:19px;border:2px dashed var(--teal);background:#fff;color:var(--teal-d)}
+button.pick:hover{background:var(--teal-l)}
+button.ghost{flex:1 1 30%;min-height:56px;padding:10px;font-size:18px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+button.ghost:hover{background:#F5F8FA}
+button.ghost:disabled{opacity:.4;cursor:default}
+.fname{margin:8px 0 0;font-size:18px;color:var(--sub);word-break:break-all}
+
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.swatch{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px;border:2px solid var(--line);
+  background:#fff;border-radius:12px;font-size:18px;font-weight:800;color:var(--ink);text-align:left}
+.swatch i{display:block;width:26px;height:34px;border-radius:6px;border:2px solid rgba(15,23,42,.25);flex:0 0 auto}
+.swatch[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-l) inset;background:var(--teal-l)}
+
+textarea{width:100%;font:inherit;font-size:22px;line-height:1.45;font-weight:800;padding:12px 13px;border:2px solid var(--line);
+  border-radius:12px;background:#fff;color:var(--ink);resize:vertical;min-height:96px}
+textarea:focus,input:focus{outline:3px solid var(--teal);outline-offset:2px}
+.counter{margin:6px 0 0;font-size:18px;color:var(--sub);text-align:right}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg button{min-height:56px;padding:10px 6px;font-size:19px;border:2px solid var(--line);background:#fff;color:var(--teal-d)}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg.two button{flex:1 1 40%}
+
+.addbar{margin-top:20px;padding-top:18px;border-top:2px solid var(--line)}
+button.add{width:100%;min-height:58px;padding:12px;font-size:20px;border:2px dashed var(--teal);background:#fff;color:var(--teal-d)}
+button.add:hover{background:var(--teal-l)}
+button.add:disabled{opacity:.45;cursor:default}
+.maxnote{margin:8px 0 0;font-size:18px;color:var(--sub)}
+
+.saveblock{margin-top:22px;padding-top:20px;border-top:2px solid var(--line)}
+button.pri{width:100%;min-height:64px;padding:14px;font-size:21px;border:2px solid var(--teal);background:var(--teal);color:#fff;letter-spacing:-.02em}
+button.pri:hover{background:var(--teal-d);border-color:var(--teal-d)}
+button.pri[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+button.sec{width:100%;min-height:56px;margin-top:10px;padding:12px;font-size:19px;border:2px solid var(--teal);background:#fff;color:var(--teal-d)}
+button.sec:hover{background:var(--teal-l)}
+.tip{font-size:18px;color:var(--sub);margin:10px 0 0;line-height:1.55}
+.prog{margin:14px 0 0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#FAFCFD}
+.bar{height:16px;border-radius:999px;background:#DDE7EC;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;background:var(--teal);transition:width .2s linear}
+.progtxt{margin:8px 0 0;font-size:18px;font-weight:800;color:var(--teal-d);text-align:center}
+.result{margin:14px 0 0;padding:14px;border:2px solid var(--teal);border-radius:12px;background:#F6FEFC}
+.result video{display:block;width:auto;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;background:#000}
+.result .rt{margin:10px 0 0;font-size:18px;font-weight:800;color:var(--teal-d);text-align:center}
+.result a{display:block;margin-top:10px;min-height:52px;padding:12px;text-align:center;font-size:19px;font-weight:900;
+  border:2px solid var(--teal);border-radius:10px;background:#fff;color:var(--teal-d);text-decoration:none}
+.result a:hover{background:var(--teal);color:#fff}
+.unsupported{margin:12px 0 0;padding:12px 14px;border:2px solid #E8C98A;border-radius:12px;background:#FFF8E8;font-size:18px;font-weight:800;color:#7A4E00;line-height:1.55}
+
+button.share{display:flex;align-items:center;justify-content:center;width:100%;height:62px;min-height:62px;
+  margin-top:22px;padding:0 16px;border:2px solid #E5C100;border-radius:12px;
+  background:#FEE500;color:#191919;font-size:21px;font-weight:900;letter-spacing:-.02em}
+button.share:hover{background:#F6D900}
+button.share:active{background:#EBD000}
+
+.legal{margin-top:24px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 18px 8px;text-align:left}
+.legal h2{margin:0 0 10px;font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.legal p{margin:0 0 12px;padding-left:1.1em;text-indent:-1.1em;font-size:16px;line-height:1.75;color:var(--sub)}
+.legal p::before{content:"· ";color:var(--teal);font-weight:900}
+.promo .note{margin:8px 0 0;font-size:16px;font-weight:700;color:var(--sub)}
+
+footer{margin-top:28px;padding-top:18px;border-top:2px solid var(--line);text-align:center}
+footer .brand{font-size:20px;font-weight:900;color:var(--navy)}
+footer p{margin:8px 0 0;font-size:18px;color:var(--sub);line-height:1.6}
+footer a{display:inline-block;padding:10px 6px;color:var(--teal-d);font-weight:900;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:50;max-width:92vw;
+  background:var(--navy);color:#fff;font-size:18px;font-weight:800;line-height:1.45;text-align:center;
+  padding:14px 18px;border-radius:12px;box-shadow:0 10px 24px -8px rgba(15,23,42,.6);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(min-width:940px){
+  .panel{display:grid;grid-template-columns:370px 1fr;column-gap:28px;align-items:start}
+  .panel .disc{grid-column:1 / -1}
+  .left{position:sticky;top:16px}
+  .right{min-width:0}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  body{font-size:18px}
+  h1{font-size:25px}
+  .lead{font-size:18px}
+  .wrap{padding:16px 13px 40px}
+  .panel{padding:15px 13px 18px}
+  .swatches{grid-template-columns:1fr 1fr}
+  .swatch{font-size:18px}
+  .swatches{font-size:18px}
+  .seg.c4{grid-template-columns:repeat(2,1fr)}
+  textarea{font-size:21px}
+  .panel .left{margin-bottom:6px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"9:16 숏폼 영상 만들기","url":"https://aimami5691.github.io/tools/shorts-maker.html","description":"폰 갤러리 사진과 큰 글씨만 넣으면 9:16 세로형 숏폼 영상을 만들어 브라우저 안에서 저장하는 무료 웹 도구입니다. 사진은 서버로 전송되지 않습니다.","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"provider":{"@type":"Organization","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"},"isPartOf":{"@type":"WebSite","name":"라이프나침반","url":"https://aimami5691.github.io/tools/"}}</script>
+</head>
+<body>
+<div class="wrap">
+
+<h1>9:16 숏폼 영상 만들기</h1>
+<p class="lead">폰 갤러리 사진과 큰 글씨만 넣으면 세로형 숏폼 영상이 바로 완성됩니다. 설치도 회원가입도 없고, 사진은 이 기기 밖으로 나가지 않아요. 영상(WebM·MP4)으로 저장하거나 장면별 사진(PNG)으로 저장할 수 있습니다.</p>
+
+<div class="promo">
+<p>이 도구 말고도 생활에 바로 쓰는 무료 도구와 실전 자료를 한곳에 모아 두었어요.</p>
+<a href="https://litt.ly/lifenavigator" target="_blank" rel="noopener">제작자의 스토어 바로가기 →</a>
+<p class="note">(이 도구 이용에 구매가 필요하지 않아요)</p>
+</div>
+
+<div class="steps" aria-label="쓰는 순서">
+  <div><b>1</b><span>사진 고르기</span></div>
+  <div><b>2</b><span>큰 글씨 적기</span></div>
+  <div><b>3</b><span>영상으로 저장</span></div>
+</div>
+
+<div class="panel">
+<div class="disc">사진과 글씨는 이 브라우저 안에서만 쓰이고 서버로 보내지 않아요. 창을 닫으면 사라지니 다 만든 뒤 바로 저장해 주세요. 영상 저장은 최신 크롬·사파리에서 가장 잘 됩니다.</div>
+
+<div class="left">
+  <div class="stage"><canvas id="cv" width="720" height="1280" aria-label="숏폼 영상 미리보기"></canvas></div>
+  <div class="scenetabs" id="tabs" role="group" aria-label="장면 선택"></div>
+  <p class="totline" id="totline">장면 3개 · 총 9초</p>
+  <button type="button" class="play" id="play" aria-pressed="false">▶ 처음부터 미리보기</button>
+</div>
+
+<div class="right">
+  <div class="scenehead">
+    <div class="ttl" id="scenetitle">1장면 편집</div>
+    <button type="button" class="del" id="del">이 장면 지우기</button>
+  </div>
+
+  <label class="field" for="pick">1. 사진 넣기 <small>폰 갤러리에서 고르세요</small></label>
+  <div class="photoRow">
+    <button type="button" class="pick" id="pick">📷 사진 고르기</button>
+    <button type="button" class="ghost" id="rmimg">사진 빼기</button>
+  </div>
+  <input type="file" id="file" accept="image/*" class="sr" tabindex="-1" aria-hidden="true">
+  <p class="fname" id="fname">사진을 고르지 않으면 아래 배경색으로 만들어요.</p>
+
+  <label class="field">2. 배경 <small>사진이 없을 때 쓰여요</small></label>
+  <div class="swatches" id="bgs" role="group" aria-label="배경색 고르기"></div>
+
+  <label class="field" for="txt">3. 큰 글씨 <small>예시 문구를 지우고 내 문구를 넣으세요</small></label>
+  <textarea id="txt" maxlength="80" rows="2" placeholder="예: 오늘은 이걸 꼭 해보세요" aria-describedby="cnt"></textarea>
+  <p class="counter" id="cnt">0 / 80자</p>
+
+  <label class="field">4. 글씨 위치</label>
+  <div class="seg" id="pos" role="group" aria-label="글씨 위치">
+    <button type="button" data-v="top" aria-pressed="false">위</button>
+    <button type="button" data-v="center" aria-pressed="false">가운데</button>
+    <button type="button" data-v="bottom" aria-pressed="true">아래</button>
+  </div>
+
+  <label class="field">5. 글씨 크기</label>
+  <div class="seg" id="size" role="group" aria-label="글씨 크기">
+    <button type="button" data-v="1" aria-pressed="false">작게</button>
+    <button type="button" data-v="2" aria-pressed="true">보통</button>
+    <button type="button" data-v="3" aria-pressed="false">아주 크게</button>
+  </div>
+
+  <label class="field">6. 글씨 상자</label>
+  <div class="seg c4" id="box" role="group" aria-label="글씨 상자">
+    <button type="button" data-v="none" aria-pressed="false">없이</button>
+    <button type="button" data-v="white" aria-pressed="false">흰색</button>
+    <button type="button" data-v="yellow" aria-pressed="false">노랑</button>
+    <button type="button" data-v="navy" aria-pressed="true">네이비</button>
+  </div>
+
+  <label class="field">7. 보여주는 시간</label>
+  <div class="seg c4" id="dur" role="group" aria-label="장면 보여주는 시간">
+    <button type="button" data-v="2" aria-pressed="false">2초</button>
+    <button type="button" data-v="3" aria-pressed="true">3초</button>
+    <button type="button" data-v="4" aria-pressed="false">4초</button>
+    <button type="button" data-v="5" aria-pressed="false">5초</button>
+  </div>
+
+  <label class="field">8. 살짝 움직이기 <small>사진이 천천히 확대·축소돼요</small></label>
+  <div class="seg c2 two" id="zoom" role="group" aria-label="사진 움직임">
+    <button type="button" data-v="1" aria-pressed="true">움직이기</button>
+    <button type="button" data-v="0" aria-pressed="false">가만히</button>
+  </div>
+
+  <div class="addbar">
+    <button type="button" class="add" id="add">+ 장면 추가하기</button>
+    <p class="maxnote" id="maxnote">장면은 3~6개를 권해요. 지금 3개예요.</p>
+  </div>
+
+  <div class="saveblock">
+    <button type="button" class="pri" id="rec">영상으로 저장하기</button>
+    <p class="tip" id="rectip">영상은 실제로 보이는 시간만큼(예: 9초) 걸려요. 저장하는 동안 화면을 끄지 말고 기다려 주세요.</p>
+    <div class="prog" id="prog" hidden>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="progtxt" id="progtxt">0%</p>
+    </div>
+    <div class="result" id="result" hidden>
+      <video id="out" controls playsinline aria-label="만들어진 영상 미리보기"></video>
+      <noscript><p style="font-size:18px;font-weight:800">이 도구는 자바스크립트가 켜져 있어야 동작합니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.</p></noscript>
+      <p class="rt" id="rt">영상이 만들어졌어요. 저장되지 않았다면 아래 버튼을 눌러 주세요.</p>
+      <a id="redl" download>영상 다시 저장하기</a>
+    </div>
+    <button type="button" class="sec" id="png1">이 장면을 사진으로 저장 (PNG)</button>
+    <button type="button" class="sec" id="pngall">모든 장면을 사진으로 저장 (PNG)</button>
+    <p class="tip">사진은 1080×1920 고화질로 저장돼요. 영상 저장이 안 되거나 인스타그램에 안 올라갈 때는 사진으로 카드뉴스를 만들면 됩니다. 저장한 파일은 폰의 ‘내 파일 → 다운로드’ 폴더에 있습니다.</p>
+  </div>
+
+  <button type="button" class="share" id="share">카카오톡으로 친구에게 알려주기</button>
+</div><!-- /right -->
+</div><!-- /panel -->
+
+<div class="promo" style="margin-top:22px">
+<p>다른 무료 도구가 필요하거나, 만들어 둔 실전 자료를 보고 싶다면 스토어에서 확인하세요.</p>
+<a href="https://litt.ly/lifenavigator" target="_blank" rel="noopener">제작자의 스토어 바로가기 →</a>
+<p class="note">(이 도구 이용에 구매가 필요하지 않아요)</p>
+</div>
+
+<section class="legal" aria-labelledby="legal-h">
+<h2 id="legal-h">고지·면책</h2>
+<p>이 도구는 카카오·네이버·메타·구글 등 타사 서비스와 무관한 개인 제작 도구입니다. 안내 문구의 서비스명은 호환성 설명을 위한 것입니다.</p>
+<p>사진과 글은 이 기기 안에서만 처리되며 서버로 전송·저장되지 않습니다. 쿠키와 방문 분석 도구도 사용하지 않습니다.</p>
+<p>만든 영상·이미지의 저작권·초상권·상표권 확인과 사용 책임은 이용자 본인에게 있습니다. 다른 사람의 사진이나 음악, 캐릭터를 사용할 때는 권리자의 허락을 먼저 확인해 주세요.</p>
+<p>이 도구는 무료로 제공되며, 기능이 예고 없이 바뀌거나 중단될 수 있습니다. 기기·브라우저 환경에 따라 저장 형식이 다를 수 있습니다.</p>
+</section>
+
+<footer>
+<div class="brand">라이프나침반</div>
+<p>생활 속 일을 1분 안에 정리하는 무료 도구</p>
+<p><a href="https://aimami5691.github.io/tools/">무료 도구 더 보기 →</a></p>
+<p>© 2026 라이프나침반(아이마미). All rights reserved.</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var W=720,H=1280;
+var cv=$('cv'), ctx=cv.getContext('2d');
+var FONT='"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+var FADE=0.32;
+
+var BGS=[
+  {name:'딥네이비',c1:'#0F172A',c2:'#23415F'},
+  {name:'틸그린',c1:'#08302E',c2:'#0D9488'},
+  {name:'밤하늘',c1:'#111C3A',c2:'#3E5291'},
+  {name:'노을',c1:'#5B2333',c2:'#E0825F'},
+  {name:'크림',c1:'#FFF6E3',c2:'#EFCE94',light:true},
+  {name:'민트',c1:'#EAF9F6',c2:'#9BD8CE',light:true}
+];
+var SIZES={1:56,2:74,3:96};
+
+function mkScene(i,text){
+  return {
+    img:null, bg:i%BGS.length, text:text||'',
+    pos:'bottom', size:2, box:['navy','yellow','white'][i%3], dur:3, zoom:true
+  };
+}
+var scenes=[mkScene(0,'우리 집 아침'),mkScene(1,'사진만 넣으면 완성'),mkScene(2,'영상으로 저장!')];
+var sel=0, playing=false, rafId=0, recording=false, rec=null, chunks=[], recStart=0, recRaf=0, wake=null;
+
+/* ── 공통 그리기 ── */
+function rr(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);
+  c.closePath();
+}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+
+function drawBack(c,scene,idx,t,w,h,k){
+  var bg=BGS[scene.bg% BGS.length];
+  var g=c.createLinearGradient(0,0,w*0.4,h);
+  g.addColorStop(0,bg.c1);g.addColorStop(1,bg.c2);
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  var z=1+0.04*(idx%2?1-t:t);
+  c.save();
+  c.globalAlpha=0.16;
+  c.fillStyle=bg.light?'#FFFFFF':'#7FE3D8';
+  c.beginPath();c.arc(w*0.18,h*0.16,w*0.34*z,0,Math.PI*2);c.fill();
+  c.fillStyle=bg.light?'#FFFFFF':'#1A3E6B';
+  c.beginPath();c.arc(w*0.92,h*0.86,w*0.42*z,0,Math.PI*2);c.fill();
+  c.restore();
+  if(scene.img){
+    var im=scene.img;
+    var s=scene.zoom?(idx%2?1.075-0.075*t:1+0.075*t):1;
+    var base=Math.max(w/im.width,h/im.height)*s;
+    var dw=im.width*base, dh=im.height*base;
+    c.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
+    var sh=c.createLinearGradient(0,0,0,h);
+    sh.addColorStop(0,'rgba(6,12,20,0.3)');
+    sh.addColorStop(0.38,'rgba(6,12,20,0.02)');
+    sh.addColorStop(0.66,'rgba(6,12,20,0.04)');
+    sh.addColorStop(1,'rgba(6,12,20,0.42)');
+    c.fillStyle=sh;c.fillRect(0,0,w,h);
+  }
+}
+
+function wrapLines(c,text,maxW){
+  var out=[];
+  String(text).split('\n').forEach(function(par){
+    if(!par){out.push('');return}
+    var cur='';
+    for(var i=0;i<par.length;i++){
+      var ch=par.charAt(i);
+      if(c.measureText(cur+ch).width>maxW && cur){
+        var sp=cur.lastIndexOf(' ');
+        if(sp>0 && sp>cur.length*0.45){out.push(cur.slice(0,sp));cur=cur.slice(sp+1)+ch}
+        else{out.push(cur);cur=ch}
+      }else{cur+=ch}
+    }
+    out.push(cur);
+  });
+  return out;
+}
+
+function drawText(c,scene,w,h,k,alpha){
+  var txt=String(scene.text||'').trim();
+  if(!txt) return;
+  var fs=SIZES[scene.size]*k;
+  var padX=fs*0.4, padY=fs*0.34, lh=fs*1.3;
+  var maxTextW=w*0.92-padX*2;
+  c.font='900 '+fs+'px '+FONT;
+  var lines=wrapLines(c,txt,maxTextW);
+  while((lines.length*lh>h*0.46) && fs>26*k){
+    fs*=0.9;padX=fs*0.4;padY=fs*0.34;lh=fs*1.3;
+    maxTextW=w*0.92-padX*2;
+    c.font='900 '+fs+'px '+FONT;
+    lines=wrapLines(c,txt,maxTextW);
+  }
+  var textW=0;
+  lines.forEach(function(l){var m=c.measureText(l).width;if(m>textW)textW=m});
+  var bw=Math.min(textW+padX*2,w*0.94);
+  var bh=lines.length*lh+padY*2;
+  var x=(w-bw)/2;
+  var y=scene.pos==='top'?h*0.085:scene.pos==='center'?(h-bh)/2:h*0.915-bh;
+  y=clamp(y,0,h-bh);
+
+  c.save();
+  c.globalAlpha=alpha;
+  if(scene.box!=='none'){
+    var fill=scene.box==='white'?'#FFFFFF':scene.box==='yellow'?'#FFD83D':'#0F172A';
+    c.fillStyle=fill;
+    rr(c,x,y,bw,bh,fs*0.3);c.fill();
+    if(scene.box!=='yellow'){c.strokeStyle='rgba(15,23,42,0.12)';c.lineWidth=Math.max(1,fs*0.02);c.stroke()}
+  }else{
+    c.fillStyle='rgba(6,12,20,0.42)';
+    rr(c,x,y,bw,bh,fs*0.26);c.fill();
+  }
+  c.fillStyle=scene.box==='white'||scene.box==='yellow'?'#0F172A':'#FFFFFF';
+  c.textAlign='left';c.textBaseline='middle';
+  if(scene.box==='none'){
+    c.shadowColor='rgba(0,0,0,0.8)';c.shadowBlur=fs*0.22;c.shadowOffsetY=fs*0.03;
+  }
+  for(var i=0;i<lines.length;i++){
+    var ty=y+padY+lh*(i+0.5);
+    c.fillText(lines[i],x+padX,ty);
+    if(scene.box==='none')c.fillText(lines[i],x+padX,ty);
+  }
+  c.restore();
+}
+
+function drawSceneTo(c,idx,t,w,h,alpha){
+  var scene=scenes[idx];
+  var k=w/W;
+  c.save();
+  c.globalAlpha=alpha===undefined?1:alpha;
+  drawBack(c,scene,idx,clamp(t,0,1),w,h,k);
+  c.restore();
+  var a=(alpha===undefined?1:alpha);
+  if(idx>0)a*=clamp(t/FADE,0,1);
+  drawText(c,scene,w,h,k,a);
+}
+
+/* 장면 사이 부드러운 전환 */
+function drawAt(g){
+  var total=0,i;
+  for(i=0;i<scenes.length;i++)total+=scenes[i].dur;
+  g=clamp(g,0,Math.max(0,total-0.001));
+  var acc=0,idx=0,local=0;
+  for(i=0;i<scenes.length;i++){
+    if(g<acc+scenes[i].dur||i===scenes.length-1){idx=i;local=g-acc;break}
+    acc+=scenes[i].dur;
+  }
+  var scene=scenes[idx], t=clamp(local/scene.dur,0,1);
+  ctx.clearRect(0,0,W,H);
+  if(idx>0 && local<FADE){
+    drawSceneTo(ctx,idx-1,1,W,H,1);
+    drawSceneTo(ctx,idx,t,W,H,local/FADE);
+  }else{
+    drawSceneTo(ctx,idx,t,W,H,1);
+  }
+}
+function drawStill(){ctx.clearRect(0,0,W,H);drawSceneTo(ctx,sel,0.45,W,H,1)}
+
+/* ── 화면 구성 ── */
+function totalDur(){var t=0;scenes.forEach(function(s){t+=s.dur});return t}
+function renderTabs(){
+  var box=$('tabs');box.innerHTML='';
+  scenes.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';b.textContent=(i+1);
+    b.setAttribute('aria-label',(i+1)+'장면 편집');
+    b.setAttribute('aria-pressed',i===sel?'true':'false');
+    b.onclick=function(){if(recording)return;sel=i;if(playing)stopPlay(false);syncAll()};
+    box.appendChild(b);
+  });
+  $('totline').innerHTML='장면 <b>'+scenes.length+'</b>개 · 총 <b>'+totalDur()+'</b>초';
+  $('scenetitle').textContent=(sel+1)+'장면 편집';
+  $('del').disabled=scenes.length<=1;
+  var full=scenes.length>=6;
+  $('add').disabled=full;
+  $('maxnote').textContent=full?'장면 6개를 모두 넣었어요.':'장면은 3~6개를 권해요. 지금 '+scenes.length+'개예요.';
+}
+
+function segState(id,v){
+  var b=$(id).querySelectorAll('button');
+  Array.prototype.forEach.call(b,function(el){
+    el.setAttribute('aria-pressed',el.getAttribute('data-v')===String(v)?'true':'false');
+  });
+}
+
+function renderBg(){
+  var box=$('bgs');box.innerHTML='';
+  BGS.forEach(function(bg,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='swatch';
+    b.setAttribute('data-v',i);
+    b.setAttribute('aria-label','배경 '+bg.name);
+    var chip=document.createElement('i');
+    chip.style.background='linear-gradient(160deg,'+bg.c1+','+bg.c2+')';
+    b.appendChild(chip);
+    b.appendChild(document.createTextNode(bg.name));
+    b.onclick=function(){if(recording)return;scenes[sel].bg=i;syncBg();drawStill()};
+    box.appendChild(b);
+  });
+}
+
+function syncBg(){segState('bgs',scenes[sel].bg)}
+function syncPhoto(){
+  var s=scenes[sel];
+  $('fname').textContent=s.img?'사진을 넣었어요. 다른 사진으로 바꾸려면 다시 고르세요.':'사진을 고르지 않으면 아래 배경색으로 만들어요.';
+  $('rmimg').disabled=!s.img;
+}
+function syncAll(){
+  var s=scenes[sel];
+  $('txt').value=s.text;
+  $('cnt').textContent=(s.text||'').length+' / 80자';
+  syncBg();syncPhoto();
+  segState('pos',s.pos);segState('size',s.size);segState('box',s.box);segState('dur',s.dur);
+  segState('zoom',s.zoom?1:0);
+  renderTabs();drawStill();
+}
+
+/* ── 사진 ── */
+function loadFile(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){toast('사진 파일만 넣을 수 있어요.');return}
+  var url=URL.createObjectURL(file), im=new Image();
+  im.onload=function(){
+    var m=Math.max(im.width,im.height), k=Math.min(1,1400/m);
+    var c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.width*k));
+    c.height=Math.max(1,Math.round(im.height*k));
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    scenes[sel].img=c;
+    URL.revokeObjectURL(url);
+    syncPhoto();drawStill();
+    toast('사진을 넣었어요.');
+  };
+  im.onerror=function(){URL.revokeObjectURL(url);toast('사진을 열지 못했어요. 다른 사진으로 해보세요.')};
+  im.src=url;
+}
+
+/* ── 재생 ── */
+function stopPlay(reset){
+  playing=false;cancelAnimationFrame(rafId);
+  var b=$('play');b.setAttribute('aria-pressed','false');b.textContent='▶ 처음부터 미리보기';
+  if(reset!==false)drawStill();
+}
+function startPlay(){
+  if(recording)return;
+  if(playing){stopPlay();return}
+  var total=totalDur();
+  playing=true;
+  var b=$('play');b.setAttribute('aria-pressed','true');b.textContent='■ 미리보기 멈추기';
+  var t0=performance.now();
+  function step(now){
+    if(!playing)return;
+    var g=(now-t0)/1000;
+    if(g>=total){drawAt(total);playing=false;
+      $('play').setAttribute('aria-pressed','false');$('play').textContent='▶ 처음부터 미리보기';return}
+    drawAt(g);
+    rafId=requestAnimationFrame(step);
+  }
+  rafId=requestAnimationFrame(step);
+}
+
+/* ── 영상 저장 ── */
+function pickMime(){
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';
+  var list=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  for(var i=0;i<list.length;i++){if(MediaRecorder.isTypeSupported(list[i]))return list[i]}
+  return '';
+}
+var supported=!!(window.MediaRecorder&&cv.captureStream);
+
+function stamp(){
+  var d=new Date(),p=function(n){return (n<10?'0':'')+n};
+  return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());
+}
+function saveBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a)},60000);
+}
+
+function setProgress(g,total){
+  var pct=Math.min(100,Math.round(g/total*100));
+  $('bar').style.width=pct+'%';
+  $('progtxt').textContent=pct+'% · '+Math.max(0,Math.ceil(total-g))+'초 남았어요';
+}
+
+function finishRec(){
+  var mime=(rec&&rec.mimeType)||pickMime()||'video/webm';
+  var blob=new Blob(chunks,{type:mime});
+  chunks=[];
+  var ext=/mp4/i.test(mime)?'mp4':'webm';
+  var name='숏폼_'+stamp()+'.'+ext;
+  if(!blob.size){toast('영상 만들기가 실패했어요. 아래 사진 저장을 써보세요.');resetRecUI();return}
+  saveBlob(blob,name);
+  var v=$('out');
+  if(v.src)URL.revokeObjectURL(v.src);
+  v.src=URL.createObjectURL(blob);
+  var a=$('redl');a.href=v.src;a.download=name;
+  $('result').hidden=false;
+  $('rt').textContent='영상이 만들어졌어요 ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+'MB). 저장되지 않았다면 아래 버튼을 눌러 주세요.';
+  toast('영상 저장을 시작했어요. 다운로드 폴더를 확인해 보세요.');
+  resetRecUI();
+  drawStill();
+}
+function resetRecUI(){
+  recording=false;cancelAnimationFrame(recRaf);
+  $('prog').hidden=true;
+  var b=$('rec');b.setAttribute('aria-pressed','false');b.textContent='영상으로 저장하기';
+  if(wake&&wake.release){try{wake.release();wake=null}catch(e){wake=null}}
+}
+
+function startRec(){
+  if(recording){
+    if(rec&&rec.state==='recording')rec.stop();
+    return;
+  }
+  if(!supported){
+    toast('이 브라우저에서는 영상 저장이 안 돼요. 아래 “사진으로 저장”을 써주세요.');
+    $('pngall').focus();
+    return;
+  }
+  if(playing)stopPlay(false);
+  chunks=[];
+  var mime=pickMime();
+  var stream;
+  try{stream=cv.captureStream(30)}catch(e){toast('이 브라우저에서는 영상 저장이 안 돼요. 사진 저장을 써주세요.');return}
+  try{
+    rec=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}):new MediaRecorder(stream);
+  }catch(e){
+    try{rec=new MediaRecorder(stream)}catch(e2){toast('영상 저장을 시작하지 못했어요. 사진 저장을 써주세요.');return}
+  }
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){
+    var tr=stream.getTracks?stream.getTracks():[];
+    tr.forEach(function(t){try{t.stop()}catch(e){}});
+    finishRec();
+  };
+  recording=true;
+  $('result').hidden=true;
+  $('prog').hidden=false;
+  $('bar').style.width='0%';
+  var total=totalDur();
+  $('progtxt').textContent='0% · '+total+'초 남았어요';
+  var b=$('rec');b.setAttribute('aria-pressed','true');b.textContent='■ 저장 중지하기';
+  drawAt(0);
+  rec.start(120);
+  recStart=performance.now();
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+    try{navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}catch(e){}
+  }
+  function step(now){
+    if(!recording)return;
+    var g=(now-recStart)/1000;
+    if(g>=total){
+      drawAt(total);
+      setProgress(total,total);
+      recRaf=requestAnimationFrame(function(){ if(recording && rec && rec.state==='recording') rec.stop(); });
+      return;
+    }
+    drawAt(g);setProgress(g,total);
+    recRaf=requestAnimationFrame(step);
+  }
+  recRaf=requestAnimationFrame(step);
+  toast('녹화를 시작했어요. 화면을 끄지 마세요.');
+}
+
+/* ── 사진(PNG) 저장 ── */
+function sceneBlob(i,cb){
+  var c=document.createElement('canvas');
+  c.width=1080;c.height=1920;
+  var x=c.getContext('2d');
+  drawSceneTo(x,i,0.5,1080,1920,1);
+  c.toBlob(function(b){cb(b)},'image/png');
+}
+function savePng(idx){
+  sceneBlob(idx,function(b){
+    if(!b){toast('사진을 만들지 못했어요.');return}
+    saveBlob(b,'숏폼_'+(idx+1)+'장면_'+stamp()+'.png');
+    toast((idx+1)+'장면 사진을 저장했어요.');
+  });
+}
+function savePngAll(){
+  var i=0;
+  (function next(){
+    if(i>=scenes.length){
+      toast('장면 '+scenes.length+'장을 사진으로 저장했어요. 다운로드 폴더를 확인하세요.');
+      return;
+    }
+    sceneBlob(i,function(b){
+      if(b){
+        saveBlob(b,'숏폼_'+(i+1)+'장면_'+stamp()+'.png');
+      }
+      i++;
+      setTimeout(next,420);
+    });
+  })();
+}
+
+/* ── 토스트 ── */
+var tt;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.className='toast on';
+  clearTimeout(tt);tt=setTimeout(function(){t.className='toast'},3200);
+}
+
+/* ── 이벤트 ── */
+renderBg();
+syncAll();
+
+$('pick').onclick=function(){if(recording)return;$('file').click()};
+$('file').onchange=function(){loadFile(this.files&&this.files[0]);this.value=''};
+$('rmimg').onclick=function(){if(recording)return;scenes[sel].img=null;syncPhoto();drawStill();toast('사진을 뺐어요. 배경색으로 보여요.')};
+
+$('txt').oninput=function(){
+  scenes[sel].text=this.value;
+  $('cnt').textContent=this.value.length+' / 80자';
+  if(playing)stopPlay(false);
+  drawStill();
+};
+
+$('pos').onclick=function(e){
+  var b=e.target.closest('button');if(!b||recording)return;
+  scenes[sel].pos=b.getAttribute('data-v');segState('pos',scenes[sel].pos);drawStill();
+};
+$('size').onclick=function(e){
+  var b=e.target.closest('button');if(!b||recording)return;
+  scenes[sel].size=+b.getAttribute('data-v');segState('size',scenes[sel].size);drawStill();
+};
+$('box').onclick=function(e){
+  var b=e.target.closest('button');if(!b||recording)return;
+  scenes[sel].box=b.getAttribute('data-v');segState('box',scenes[sel].box);drawStill();
+};
+$('dur').onclick=function(e){
+  var b=e.target.closest('button');if(!b||recording)return;
+  scenes[sel].dur=+b.getAttribute('data-v');segState('dur',scenes[sel].dur);renderTabs();
+};
+$('zoom').onclick=function(e){
+  var b=e.target.closest('button');if(!b||recording)return;
+  scenes[sel].zoom=b.getAttribute('data-v')==='1';segState('zoom',scenes[sel].zoom?1:0);drawStill();
+};
+
+$('add').onclick=function(){
+  if(recording||scenes.length>=6)return;
+  var prev=scenes[sel];
+  var s=mkScene(scenes.length,'');
+  s.bg=(scenes.length)%BGS.length;
+  s.pos=prev.pos;s.size=prev.size;s.box=prev.box;s.dur=prev.dur;s.zoom=prev.zoom;
+  scenes.push(s);sel=scenes.length-1;
+  syncAll();$('txt').focus();
+  toast((sel+1)+'장면을 추가했어요.');
+};
+$('del').onclick=function(){
+  if(recording||scenes.length<=1)return;
+  if(!window.confirm('이 장면을 지울까요? 사진과 문구도 함께 사라져요.'))return;
+  scenes.splice(sel,1);
+  if(sel>=scenes.length)sel=scenes.length-1;
+  syncAll();toast('장면을 지웠어요.');
+};
+
+$('play').onclick=startPlay;
+$('rec').onclick=startRec;
+$('png1').onclick=function(){savePng(sel)};
+$('pngall').onclick=savePngAll;
+
+$('share').onclick=function(){
+  var payload={title:'9:16 숏폼 영상 만들기 (무료)',
+    text:'사진과 큰 글씨만 넣으면 세로형 숏폼이 완성됩니다. 설치·회원가입 없이 무료, 사진은 서버로 전송되지 않아요.',
+    url:'https://aimami5691.github.io/tools/shorts-maker.html'};
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=payload.title+'\n'+payload.text+'\n'+payload.url;
+    ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+    document.body.removeChild(ta);
+    toast(ok?'복사했어요. 카카오톡 대화방에 붙여 넣으세요.':'주소창의 주소를 길게 눌러 복사해 주세요.');
+  }
+  if(!navigator.share){fallback();return}
+  var sent;
+  try{sent=navigator.share(payload)}catch(e){fallback();return}
+  if(sent&&typeof sent.then==='function'){
+    sent.then(function(){},function(err){if(!err||err.name!=='AbortError')fallback()});
+  }
+};
+
+/* 지원 여부 안내 */
+(function(){
+  var tip=$('rectip');
+  if(!supported){
+    tip.textContent='이 브라우저에서는 영상 저장이 안 돼요. 아래 “모든 장면을 사진으로 저장”을 쓰면 카드뉴스처럼 올릴 수 있어요.';
+    $('rec').disabled=true;
+    $('rec').style.opacity='.5';
+    var w=document.createElement('p');
+    w.className='unsupported';
+    w.textContent='영상 저장은 최신 크롬·엣지·사파리 브라우저에서 됩니다. 지금 브라우저(카카오톡·네이버 앱 안 등)에서는 사진 저장을 이용해 주세요.';
+    $('rec').parentNode.insertBefore(w,$('rec').nextSibling);
+  }else{
+    var m=pickMime();
+    if(/mp4/i.test(m)){
+      tip.textContent='영상은 실제로 보이는 시간만큼(예: 9초) 걸려요. 720×1280(9:16) MP4로 저장되어 갤러리에서 바로 재생됩니다. 저장하는 동안 화면을 끄지 마세요.';
+    }else{
+      tip.textContent='영상은 실제로 보이는 시간만큼(예: 9초) 걸려요. WebM으로 저장되며, 유튜브 등에서는 바로 올릴 수 있는 경우가 많지만 기기·앱 환경에 따라 다를 수 있어요. 인스타그램 등에서 파일이 안 받아지면 아래 “사진으로 저장”으로 카드뉴스를 만들어 주세요.';
+    }
+  }
+})();
+
+window.addEventListener('pagehide',function(){
+  if(rec&&rec.state==='recording'){try{rec.stop()}catch(e){}}
+  if(playing)stopPlay(false);
+});
+})();
+</script>
+</body>
+</html>
