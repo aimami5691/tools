@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aimami5691.github.io/tools/blog-writer.html">
+<title>라이프나침반 블로그 글쓰기 도우미 — 네이버 블로그 프롬프트 생성기 (무료)</title>
+<meta name="description" content="소재와 키워드만 넣으면 연예·이슈, 의료비·실손보험, 시니어·경제, 생활정보 카테고리별 규칙이 담긴 네이버 블로그 글쓰기 프롬프트를 만들어 주는 무료 웹 도구입니다. 설치·회원가입 없이 브라우저 안에서만 처리돼요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="라이프나침반 블로그 글쓰기 도우미 (무료)">
+<meta property="og:description" content="소재만 넣으면 카테고리별 규칙이 박힌 블로그 글쓰기 프롬프트가 완성돼요. 복사해서 AI 채팅에 붙여넣으면 끝.">
+<meta property="og:url" content="https://aimami5691.github.io/tools/blog-writer.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%2314532d'/%3E%3Cpath d='M32 10 L39 32 L32 54 L25 32 Z' fill='%23e9c46a'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "라이프나침반 블로그 글쓰기 도우미",
+  "url": "https://aimami5691.github.io/tools/blog-writer.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "소재·키워드·글 유형·말투·분량을 입력하면 카테고리별 규칙이 담긴 네이버 블로그 글쓰기 프롬프트를 조립해 주는 무료 웹 도구"
+}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef3ee; --card:#ffffff; --ink:#17251b; --sub:#4c5f52;
+  --line:#c9d8cb; --green:#14532d; --green-2:#1d6a3c; --green-soft:#e3f0e4;
+  --gold:#b8860b; --gold-soft:#fdf3d7; --red:#a3261f; --red-soft:#fdecea;
+  --field:#fbfdfb; --shadow:0 10px 28px -18px rgba(20,60,35,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1510; --card:#16211a; --ink:#e8f2ea;
+    --sub:#a7bdac; --line:#2c4033; --green:#7fc98f; --green-2:#95d8a6;
+    --green-soft:#1d2f23; --gold:#e9c46a; --gold-soft:#2c2716;
+    --red:#ff9d94; --red-soft:#33201d; --field:#101a13;
+    --shadow:0 10px 28px -18px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:19px; line-height:1.6; word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 44px}
+header.top{display:flex;gap:14px;align-items:flex-start;margin:4px 0 18px}
+.mark{flex:0 0 auto;width:52px;height:52px;margin-top:4px}
+h1{font-size:29px;line-height:1.3;margin:0 0 6px;font-weight:900;letter-spacing:-.02em}
+.lead{margin:0;color:var(--sub);font-size:18px;line-height:1.55}
+.lead b{color:var(--ink)}
+
+/* 카테고리 탭 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.tab{
+  appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:14px;padding:13px 12px;min-height:64px;cursor:pointer;text-align:left;
+  font:inherit;box-shadow:var(--shadow);
+}
+.tab b{display:block;font-size:20px;font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.tab span{display:block;font-size:15.5px;color:var(--sub);line-height:1.4;margin-top:2px}
+.tab[aria-selected="true"]{border-color:var(--green);background:var(--green-soft)}
+.tab[aria-selected="true"] span{color:var(--ink)}
+.tab:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--gold);outline-offset:2px;
+}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:var(--shadow)}
+.card h2{font-size:22px;margin:0 0 4px;font-weight:900;letter-spacing:-.01em}
+.card .hint{margin:0 0 16px;color:var(--sub);font-size:16.5px;line-height:1.5}
+
+label.flabel{display:block;font-size:18px;font-weight:800;margin:18px 0 8px}
+label.flabel:first-of-type{margin-top:0}
+.flabel .req{color:var(--red);font-weight:900}
+.flabel .opt{color:var(--sub);font-weight:600;font-size:15.5px}
+input[type="text"],textarea{
+  width:100%;font:inherit;font-size:19px;color:var(--ink);background:var(--field);
+  border:2px solid var(--line);border-radius:12px;padding:13px 14px;line-height:1.5;
+}
+textarea{resize:vertical;min-height:110px}
+input[type="text"]::placeholder,textarea::placeholder{color:var(--sub);opacity:.85}
+input.invalid{border-color:var(--red);background:var(--red-soft)}
+.err{display:none;margin:8px 0 0;color:var(--red);font-size:17px;font-weight:800}
+.err.show{display:block}
+.subhint{margin:7px 0 0;color:var(--sub);font-size:15.5px;line-height:1.5}
+
+fieldset{border:0;margin:18px 0 0;padding:0}
+legend{font-size:18px;font-weight:800;padding:0;margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{position:relative}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{
+  display:flex;align-items:center;min-height:50px;padding:10px 16px;border-radius:999px;
+  border:2px solid var(--line);background:var(--field);font-size:17.5px;font-weight:700;line-height:1.35;
+}
+.pill input:checked + span{border-color:var(--green);background:var(--green-soft);color:var(--ink);font-weight:900}
+.pill input:focus-visible + span{outline:3px solid var(--gold);outline-offset:2px}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:60px;padding:14px 18px;border-radius:14px;border:2px solid var(--green);
+  background:var(--green);color:#fff;font:inherit;font-size:21px;font-weight:900;
+  cursor:pointer;text-decoration:none;letter-spacing:-.01em;text-align:center;
+}
+@media (prefers-color-scheme:dark){.btn{color:#0d1510}}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);color:var(--green)}
+.btn.gold{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
+.store .btn{margin-top:10px}
+.make{margin-top:24px}
+.btnrow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+
+#result{
+  min-height:340px;font-size:16.5px;line-height:1.65;background:var(--field);
+  white-space:pre-wrap;
+}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--sub);font-size:15.5px}
+.stale{display:none;margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--gold-soft);
+  border:2px solid var(--gold);font-size:16.5px;font-weight:800;line-height:1.5}
+.stale.show{display:block}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+  bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--green);color:#fff;font-size:18px;font-weight:900;
+  padding:14px 22px;border-radius:999px;box-shadow:var(--shadow);transition:.25s;z-index:20;
+  max-width:calc(100vw - 32px);text-align:center;line-height:1.4;
+}
+@media (prefers-color-scheme:dark){.toast{color:#0d1510}}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.steps{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 0}
+.step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.step b{display:block;font-size:19px;font-weight:900;margin-bottom:3px}
+.step b i{font-style:normal;color:var(--green);margin-right:6px}
+.step p{margin:0;color:var(--sub);font-size:16.5px;line-height:1.55}
+
+.store{margin:22px 0 0;padding:20px 18px;border:2px solid var(--gold);border-radius:16px;background:var(--gold-soft);text-align:center}
+.store p{margin:0 0 13px;font-size:18.5px;font-weight:800;line-height:1.55}
+.store a{max-width:460px;margin:0 auto}
+
+footer{margin-top:26px;color:var(--sub);font-size:15.5px;line-height:1.65}
+footer h2{font-size:17px;color:var(--ink);margin:0 0 8px}
+footer ul{margin:0;padding-left:20px}
+footer li{margin:3px 0}
+
+@media (min-width:760px){
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .btnrow{grid-template-columns:1fr 1fr}
+  h1{font-size:34px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:1fr 1fr}
+  #result{min-height:560px}
+  .resultcard{position:sticky;top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .toast{transition:none}
+  .btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#14532d"/><circle cx="32" cy="32" r="29" fill="none" stroke="#e9c46a" stroke-width="2.5"/><path d="M32 10 L39 32 L32 54 L25 32 Z" fill="#e9c46a"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>
+  <div>
+    <h1>라이프나침반 블로그 글쓰기 도우미</h1>
+    <p class="lead">소재만 넣으면 카테고리별 규칙이 담긴 <b>블로그 글쓰기 프롬프트</b>가 완성돼요. 복사해서 AI 채팅에 붙여넣으면 글이 나옵니다. 설치도 회원가입도 없어요.</p>
+  </div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="글 카테고리 선택" id="tabs"></div>
+
+<div class="grid">
+  <section class="card" aria-labelledby="inTitle">
+    <h2 id="inTitle">1. 글 재료 넣기</h2>
+    <p class="hint" id="catHint"></p>
+
+    <label class="flabel" for="topic">소재 / 주제 <span class="req">*필수</span></label>
+    <input type="text" id="topic" autocomplete="off">
+    <p class="err" id="topicErr" role="alert">소재를 먼저 적어 주세요. 한 줄이면 충분해요.</p>
+
+    <label class="flabel" for="keyword">타깃 검색 키워드 <span class="opt">(선택)</span></label>
+    <input type="text" id="keyword" autocomplete="off">
+    <p class="subhint">비워 두면 AI가 소재에 맞는 키워드를 직접 고르도록 지시가 자동으로 들어가요.</p>
+
+    <fieldset>
+      <legend>글 유형</legend>
+      <div class="pills" id="typePills"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>말투</legend>
+      <div class="pills" id="tonePills"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>분량</legend>
+      <div class="pills" id="lenPills"></div>
+    </fieldset>
+
+    <label class="flabel" for="memo">내 경험 · 메모 <span class="opt">(선택)</span></label>
+    <textarea id="memo" rows="4"></textarea>
+    <p class="subhint">직접 겪은 일, 확인한 숫자, 출처를 적어 주면 글 품질이 확 올라가요. 비워 두면 경험을 지어내지 말라는 지시가 자동으로 들어가요.</p>
+
+    <button type="button" class="btn make" id="makeBtn">프롬프트 만들기</button>
+  </section>
+
+  <section class="card resultcard" aria-labelledby="outTitle">
+    <h2 id="outTitle">2. 완성된 프롬프트</h2>
+    <p class="hint">아래 내용을 복사해 AI 채팅에 붙여넣거나, 버튼 하나로 바로 열 수 있어요.</p>
+    <textarea id="result" readonly placeholder="왼쪽(위)에 소재를 넣고 &quot;프롬프트 만들기&quot;를 누르면 여기에 완성된 프롬프트가 나타나요." aria-label="완성된 프롬프트"></textarea>
+    <div class="meta"><span id="charCount"></span><span id="resultCat"></span></div>
+    <p class="stale" id="stale">입력이 바뀌었어요. &quot;프롬프트 만들기&quot;를 다시 눌러 주세요.</p>
+    <div class="btnrow">
+      <button type="button" class="btn" id="copyBtn">프롬프트 복사</button>
+      <button type="button" class="btn ghost" id="claudeBtn">AI 채팅에서 바로 열기</button>
+    </div>
+    <p class="subhint" style="margin-top:10px">&quot;AI 채팅에서 바로 열기&quot;를 누르면 입력한 내용이 Claude 새 대화로 전달돼요. 폰에 따라 주소가 길어 안 열리면, 복사해서 붙여넣어 주세요.</p>
+  </section>
+</div>
+
+<div class="steps" aria-label="사용법">
+  <div class="step"><b><i>1단계</i>카테고리 고르기</b><p>쓰려는 글에 맞는 탭을 고르고 소재를 한 줄 적어 주세요. 키워드와 경험 메모는 있을 때만 넣으면 돼요.</p></div>
+  <div class="step"><b><i>2단계</i>프롬프트 만들기</b><p>버튼을 누르면 제목 규칙부터 주의 사항까지, 카테고리에 맞는 규칙이 한 덩어리로 조립돼요.</p></div>
+  <div class="step"><b><i>3단계</i>AI에 붙여넣기</b><p>복사해서 쓰던 AI 채팅에 붙여넣거나 바로 열기 버튼을 누르세요. 나온 글은 발행 전에 꼭 한 번 확인해 주세요.</p></div>
+</div>
+
+<div class="store">
+  <p>부모님 돌봄·생활비 절약에 도움 되는 큰글씨 자료들을 모아뒀어요.</p>
+  <a class="btn gold" href="https://litt.ly/lifenavigator" target="_blank" rel="noopener">라이프나침반 스토어 구경하기</a>
+  <button type="button" class="btn kakao" id="kakaoBtn">카카오톡으로 친구에게 알려주기</button>
+</div>
+
+<footer>
+  <h2>알아두세요</h2>
+  <ul>
+    <li>이 도구는 프롬프트를 생성하며 실제 글 작성은 AI가 수행합니다.</li>
+    <li>입력 내용은 이 기기 안에서만 처리되며 서버로 전송되지 않습니다. 단, AI 채팅으로 열기 버튼을 누르면 입력 내용이 해당 AI 서비스로 전달됩니다.</li>
+    <li>만든 글의 사실 확인과 발행 책임은 이용자 본인에게 있습니다.</li>
+    <li>타사 서비스와 무관한 개인 제작 도구이며, 서비스명은 호환성 설명을 위한 것입니다.</li>
+  </ul>
+</footer>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ---------- 카테고리별 규칙 데이터 ---------- */
+var CATS = {
+  ent: {
+    name: "연예·이슈", mode: "홈판형",
+    tabSub: "홈판형 · 제목 후킹",
+    hint: "방송·스타 이슈를 홈판에서 눌리는 글로 만드는 규칙이 들어가요. 보도된 사실만 쓰도록 안전장치도 함께 넣습니다.",
+    audience: "40~60대 일반 독자",
+    topicPh: "예: 박서진 살림남 장구 실종 소동",
+    keywordPh: "예: 박서진 장구 (홈판형은 비워도 돼요)",
+    memoPh: "예: 12월 12일 KBS2 살림남 방송, 장구는 데뷔 때부터 쓰던 악기라고 본인이 밝힘. 출처: 방송 예고 기사",
+    keywordAuto: "홈판형이라 검색 키워드보다 제목 후킹이 우선입니다. 그래도 소재를 대표하는 핵심 단어 1개를 스스로 정해 제목과 본문에 자연스럽게 녹여 주세요.",
+    intro: "첫 3줄 안에 독자를 멈춰 세우는 장면이나 한마디를 놓고, 제목이 던진 궁금증의 답을 도입부 초반에 살짝 보여줘서 낚시가 아니라는 신뢰를 주세요.",
+    photo: "사진은 3~4장이면 충분합니다. 직접 촬영했거나 공식 제공된 이미지를 우선하고, 방송 캡처·남이 찍은 사진은 저작권·초상권을 확인하라는 표시를 함께 남기세요.",
+    table: "핵심 정보 표(인물·날짜·방송 정보 등)는 도움이 될 때만 넣으세요.",
+    seo: [
+      "홈판 확산이 목표라 키워드 반복보다 제목의 궁금증 설계가 우선입니다.",
+      "인물 이름은 제목이나 첫 문단에 한 번은 정확히 적어 검색으로도 닿게 하세요."
+    ],
+    hashtags: "5개 안팎 (3~8개)",
+    titleRules: [
+      "따옴표 인용구(12~19자)에 뒤 설명을 붙인 두 문장 구조, 또는 말줄임표(…)로 핵심 답을 살짝 감춘 구조 중 하나를 쓰세요.",
+      "제목은 30자 이상을 목표로 하되, 단어를 붙여 늘리지 말고 위 장치를 넣어서 넘기세요.",
+      "인물 이름은 꼭 필요할 때만 쓰고, 가능하면 '여배우', '그 가수' 같은 일반명사로 바꿔 궁금증을 만드세요. 단, 본문에서는 이름을 정확히 밝히세요.",
+      "제목에서 답을 전부 공개하지는 말되, 클릭한 독자에게 본문에서 약속한 답은 반드시 주세요. 낚시 제목은 금지입니다.",
+      "느낌표와 자극적인 단정은 자제하세요."
+    ],
+    caution: [
+      "루머·사생활·미확인 내용은 절대 단정하지 마세요. 공식 발표와 언론 보도에 있는 사실만 쓰고, 불확실하면 [확인 필요]라고 표시하세요.",
+      "열애설·불화설·하차설 같은 이야기는 '제기되고 있다' 수준을 넘지 말고, 양측 입장과 공식 반응을 함께 적으세요.",
+      "명예훼손 주의: 본인이 당사자라면 기분 나쁠 내용은 쓰지 마세요. 인물을 깎아내리는 표현은 금지입니다.",
+      "날짜·수치·인용 발언은 메모에 있는 것만 쓰고, 없으면 지어내지 말고 [확인 필요]로 남기세요."
+    ],
+    checklist: [
+      "제목에 따옴표·말줄임표·물음표 중 1개 이상 장치가 들어갔는가",
+      "루머·미확인 내용을 단정하지 않았는가 ([확인 필요] 표시 확인)",
+      "인물을 깎아내리는 표현이 없는가",
+      "출처(공식 발표·보도)가 밝혀져 있는가",
+      "사진이 3~4장 이내이고 저작권·초상권을 확인했는가"
+    ],
+    types: [
+      { id:"issue", name:"이슈 정리형", flow:"무슨 일이 있었는지 → 왜 화제인지(숫자·반응) → 뒷이야기와 맥락 → 앞으로의 관전 포인트 순서로 전개하세요." },
+      { id:"review", name:"방송·예능 리뷰형", flow:"인상적인 장면 공개 → 출연자의 변화 → 그 장면이 남긴 여운 순서로, 본 사람도 안 본 사람도 읽히게 전개하세요." },
+      { id:"story", name:"인물 스토리형", flow:"사람 공개 → 변화의 계기 → 지금의 모습 순서로, 인물의 시간 흐름을 따라 전개하세요." },
+      { id:"search", name:"검색 정보형", flow:"독자가 궁금해할 질문(프로필·근황·일정 등)에 먼저 단답을 주고, 근거와 배경을 뒤에 붙이는 순서로 전개하세요." }
+    ]
+  },
+  med: {
+    name: "의료비·실손보험", mode: "정보형",
+    tabSub: "정보형 · 청구·비용",
+    hint: "병원비와 실손보험 청구를 검색하는 독자가 바로 답을 얻는 글이 되도록, 서류·금액·출처 규칙을 넣습니다.",
+    audience: "병원비를 아끼고 싶은 40~60대 독자",
+    topicPh: "예: 도수치료 실손보험 청구 서류",
+    keywordPh: "예: 도수치료 실손보험 청구 서류 몇 장",
+    memoPh: "예: 진료비 영수증·진료비 세부내역서·진단서(또는 소견서) 3종. 보험사마다 다를 수 있음. 출처: 보험사 청구 안내 페이지",
+    keywordAuto: "소재에 맞는 검색 키워드를 직접 1개 선정해 글 정보 맨 위에 '선정한 키워드:'로 먼저 밝히세요. '도수치료 실손보험 청구 서류 몇 장'처럼 세부 질문형 롱테일 키워드를 우선하세요.",
+    intro: "첫 4줄 안에 검색한 질문에 대한 단답을 먼저 주세요. 이어서 대상·서류·금액·기간을 한눈에 보는 핵심 정보 표를 놓으세요.",
+    photo: "사진은 5~8장 안팎으로, 서류 예시·청구 화면처럼 독자가 따라 할 수 있는 직접 촬영·직접 캡처 이미지를 우선하세요. 개인정보가 보이는 부분은 가리라는 표시를 남기세요.",
+    table: "서류 목록, 비용 비교, 청구 단계 중 하나 이상을 표나 체크리스트로 정리하세요.",
+    seo: [
+      "소제목은 독자가 실제로 검색하는 질문 문장 그대로 쓰는 것을 권장합니다. 예: '청구 서류는 몇 장 필요한가요?'",
+      "메인 키워드는 제목 앞쪽, 본문 첫 문단, 소제목 1곳에 자연스럽게 넣고 반복 도배는 하지 마세요."
+    ],
+    hashtags: "8~10개",
+    titleRules: [
+      "질문형 또는 완결답형 제목을 기본으로 하세요. 예: 'OO 청구 서류, 몇 장 준비하면 되나요?'",
+      "메인 키워드를 제목 앞쪽에 자연스럽게 배치하세요. 키워드 나열은 금지입니다.",
+      "대상과 조건이 드러나게 쓰세요. 예: '실손보험 가입자라면', '도수치료 받는 분이라면'.",
+      "낚시형 제목은 금지입니다. 제목이 약속한 답은 본문에서 반드시 주세요."
+    ],
+    caution: [
+      "보험금 지급을 보장하거나 단정하는 표현은 금지입니다. '받을 수 있어요'가 아니라 '가입 시기와 약관에 따라 달라요'처럼 조건을 함께 적으세요.",
+      "금액·횟수·기간 같은 숫자는 메모와 출처에 있는 것만 쓰고, 근거를 본문에 병기하세요. 불확실하면 [확인 필요]로 표시하세요.",
+      "특정 보험사·상품을 추천하거나 가입을 권유하는 내용은 쓰지 마세요.",
+      "진단·치료 효과를 단정하지 말고, 건강 문제는 의료진 상담이 필요하다는 안내를 포함하세요.",
+      "글 상단에 '최초 작성일 / 최종 수정일'을 적을 자리를 표시하세요. 제도와 약관은 바뀔 수 있습니다."
+    ],
+    checklist: [
+      "숫자(금액·횟수·기간)에 출처가 병기돼 있는가",
+      "지급을 보장·단정하는 표현이 없는가",
+      "가입 시기·약관에 따라 다르다는 조건이 적혀 있는가",
+      "[확인 필요] 표시가 남아 있지 않은가 (있으면 발행 전 직접 확인)",
+      "사진 속 개인정보를 가렸는가"
+    ],
+    types: [
+      { id:"claim", name:"청구 가이드형", flow:"누가 해당되는지 → 필요한 서류 → 청구 순서(단계별) → 자주 막히는 지점과 해결 순서로 전개하세요." },
+      { id:"cost", name:"비용·서류 정리형", flow:"비용이 얼마인지 단답 먼저 → 항목별 금액 표 → 서류 목록 → 아끼는 팁 순서로 전개하세요." },
+      { id:"compare", name:"비교·선택형", flow:"비교 기준 제시 → 항목별 비교표 → 상황별 추천이 아닌 '이런 분께는 이쪽' 판단 기준 → 주의점 순서로 전개하세요." },
+      { id:"qna", name:"Q&A형", flow:"독자가 가장 궁금해할 질문 3~5개를 소제목으로 세우고, 각 질문에 단답 먼저·근거 뒤에 붙이는 방식으로 전개하세요." }
+    ]
+  },
+  senior: {
+    name: "시니어·경제", mode: "정보형",
+    tabSub: "정보형 · 연금·돌봄·복지",
+    hint: "부모님 돌봄, 장기요양, 연금·복지 제도를 부모님 세대도 이해할 수 있게 풀어 쓰는 규칙이 들어가요.",
+    audience: "부모님을 돌보는 50대 자녀와 시니어 독자",
+    topicPh: "예: 국민연금 조기수령, 1년 당기면 얼마 깎이나요",
+    keywordPh: "예: 국민연금 조기수령 감액률",
+    memoPh: "예: 1년 당길 때마다 연 6% 감액, 최대 5년. 출처: 국민연금공단 안내. 기준일: 2026년",
+    keywordAuto: "소재에 맞는 검색 키워드를 직접 1개 선정해 글 정보 맨 위에 '선정한 키워드:'로 먼저 밝히세요. 제도 이름에 대상이나 연도를 붙인 구체적인 키워드를 우선하세요.",
+    intro: "첫 4줄 안에 '나는(부모님은) 해당되나?'에 대한 단답을 먼저 주세요. 제도 이름, 소관 기관, 기준일을 도입부에 반드시 밝히세요.",
+    photo: "사진은 5~8장 안팎으로, 신청 화면·서류·안내문처럼 직접 확인한 이미지를 우선하세요. 부모님 얼굴이나 개인정보가 보이는 사진은 쓰지 마세요.",
+    table: "대상·조건·금액·신청 방법을 한눈에 보는 핵심 정보 표를 반드시 넣으세요.",
+    seo: [
+      "제도 이름과 연도를 제목이나 첫 문단에 넣어 최신 정보임을 드러내세요.",
+      "소제목은 '신청 조건은 어떻게 되나요?'처럼 독자의 질문 문장으로 쓰는 것을 권장합니다."
+    ],
+    hashtags: "8~10개",
+    titleRules: [
+      "조건·대상·시행일이 드러나는 명확한 제목을 기본으로 하세요.",
+      "메인 키워드를 제목 앞쪽에 자연스럽게 배치하세요. 키워드 나열은 금지입니다.",
+      "대상 지목형을 활용하세요. 예: '부모님 연세 65세가 넘었다면', '월급 받는 자녀라면'.",
+      "금액 숫자를 제목에 쓸 때는 메모에 근거가 있는 숫자만 쓰세요. 낚시형 제목은 금지입니다."
+    ],
+    caution: [
+      "제도의 기준일(어느 해 기준인지)을 본문에 반드시 명시하세요. 기준이 바뀌면 내용이 달라질 수 있다는 안내도 함께 적으세요.",
+      "수급·선정 결과를 약속하는 표현은 금지입니다. '받을 수 있어요'가 아니라 '조건에 맞으면 신청할 수 있어요'로 쓰세요.",
+      "금액·나이·기간 같은 숫자는 메모와 공식 출처에 있는 것만 쓰고, 불확실하면 [확인 필요]로 표시하세요.",
+      "어려운 제도 용어는 생활 언어로 풀어 쓰세요. 전문 용어를 처음 쓸 때는 괄호로 쉬운 설명을 붙이세요.",
+      "개인 상황에 따라 결과가 다르다는 안내와, 정확한 확인처(소관 기관·상담 전화 등)를 적을 자리를 표시하세요."
+    ],
+    checklist: [
+      "제도 기준일과 소관 기관이 밝혀져 있는가",
+      "수급 결과를 약속하는 표현이 없는가",
+      "금액·나이·기간 숫자에 출처가 있는가",
+      "[확인 필요] 표시가 남아 있지 않은가 (있으면 발행 전 직접 확인)",
+      "어려운 용어에 쉬운 설명이 붙어 있는가"
+    ],
+    types: [
+      { id:"guide", name:"제도 안내형", flow:"누가 해당되는지 → 무엇이 바뀌거나 어떤 혜택인지 → 기준일과 조건 → 신청 방법 → 출처 순서로 전개하세요." },
+      { id:"apply", name:"신청 절차형", flow:"신청 자격 확인 → 준비 서류 → 단계별 신청 순서 → 심사·결과 안내 → 놓치기 쉬운 주의점 순서로 전개하세요." },
+      { id:"calc", name:"금액 계산형", flow:"결론 금액 단답 먼저 → 계산 기준과 공식 → 예시 상황으로 직접 계산해 보기 → 사람마다 달라지는 조건 순서로 전개하세요." },
+      { id:"care", name:"돌봄 경험형", flow:"겪은 상황 → 알아본 제도와 방법 → 실제로 해본 과정 → 비용과 결과 → 같은 상황인 분께 전하는 팁 순서로 전개하세요." }
+    ]
+  },
+  life: {
+    name: "생활정보", mode: "검색형",
+    tabSub: "검색형 · 경험·사진 중심",
+    hint: "건강·육아·요리·리빙·여행 글을 직접 해본 경험과 사진으로 신뢰를 얻는 구조로 만드는 규칙이 들어가요.",
+    audience: "생활 정보를 검색하는 30~60대 독자",
+    topicPh: "예: 에어프라이어 삼겹살 굽기, 세 번 태우고 찾은 온도",
+    keywordPh: "예: 에어프라이어 삼겹살 온도 시간",
+    memoPh: "예: 200도 20분은 탔고, 190도 18분에 뒤집기 1회가 적당했음. 사진: 과정 6장, 완성 2장",
+    keywordAuto: "소재에 맞는 검색 키워드를 직접 1개 선정해 글 정보 맨 위에 '선정한 키워드:'로 먼저 밝히세요. 상황과 행동이 함께 들어간 구체적인 키워드를 우선하세요. 예: '에어프라이어 삼겹살 온도 시간'.",
+    intro: "첫 4줄 안에 검색한 질문에 대한 단답을 먼저 주고, '왜 이 글을 쓰게 됐는지'를 1~2줄로 밝혀 주세요.",
+    photo: "직접 촬영한 사진을 전제로 배치하세요. 요리·리빙은 과정과 전후 비교 사진, 여행은 동선이 보이는 사진이 좋습니다. 사진 위치마다 어떤 장면인지 구체적으로 표시하세요.",
+    table: "재료·비용·기간·준비물 중 해당되는 것을 한눈에 보는 표나 리스트로 정리하세요.",
+    seo: [
+      "메인 키워드는 제목 앞쪽, 본문 첫 문단, 소제목 1곳에 자연스럽게 넣고 반복 도배는 하지 마세요.",
+      "지역·상황·기간 같은 구체적인 단어를 소제목에 넣어 검색 질문과 맞닿게 하세요."
+    ],
+    hashtags: "8~10개",
+    titleRules: [
+      "아래 세 구조 중 소재에 맞는 것을 쓰세요. ① 경험→변화: 직접 해보니 달라졌다 ② 문제→반전: 원인인 줄 알았는데 달랐다 ③ 질문→판단 기준: 언제·어디까지 해야 하나.",
+      "제목에 구체적인 기간·횟수·금액·수치를 넣으세요. 메모에 근거가 있는 숫자만 쓰세요.",
+      "메인 키워드를 제목 앞쪽에 자연스럽게 배치하세요. 키워드 나열은 금지입니다.",
+      "낚시형 제목은 금지입니다. 제목이 약속한 답은 본문에서 반드시 주세요."
+    ],
+    caution: [
+      "직접 해보지 않은 일을 해본 것처럼 쓰지 마세요. 경험 메모에 없는 과정은 지어내지 말고, 정리·비교형으로 쓰거나 [확인 필요]로 표시하세요.",
+      "건강·육아 글에서는 진단·치료·효능을 단정하지 마세요. 병원·전문가 상담 안내와 개인차가 있다는 점을 포함하세요.",
+      "제품·장소를 다룰 때 협찬·광고·대가성 요소가 있으면 본문에 고지를 명시하세요.",
+      "가격·기간·수치는 메모에 있는 것만 쓰고, 시점에 따라 달라질 수 있으면 그 점을 밝히세요."
+    ],
+    checklist: [
+      "직접 경험한 과정(기간·방법·결과)이 구체적으로 들어갔는가",
+      "사진 위치 표시가 장면별로 구체적인가 (전후 비교 포함)",
+      "건강·육아 글에서 진단·치료·효능을 단정하지 않았는가",
+      "협찬·광고가 있으면 고지가 들어갔는가",
+      "[확인 필요] 표시가 남아 있지 않은가 (있으면 발행 전 직접 확인)"
+    ],
+    types: [
+      { id:"try", name:"직접 체험 후기형", flow:"상황(왜 하게 됐는지) → 조건(기간·비용·환경) → 증거(직접 사진·기록) → 비교(전후) → 결론(누구에게 맞는 선택인지) 순서로 전개하세요." },
+      { id:"howto", name:"방법·레시피형", flow:"준비물과 전체 시간 먼저 → 단계별 과정(실패하기 쉬운 지점 표시) → 완성 결과 → 응용·보관 팁 순서로 전개하세요." },
+      { id:"compare", name:"비교·추천형", flow:"비교 기준 제시 → 항목별 비교표 → 직접 써본 차이 → 상황별 선택 기준 순서로 전개하세요." },
+      { id:"solve", name:"문제 해결형", flow:"겪은 문제 → 예상했던 원인 → 실제 원인과 해결 과정 → 재발 방지 팁 순서로 전개하세요." }
+    ]
+  }
+};
+
+var TONES = {
+  haeyo: { name: "친근한 해요체", desc: "친근하고 자연스러운 해요체로, 이웃에게 이야기하듯 편하게 쓰세요. 문장 끝맺음을 '~해요', '~예요'로 일관되게 유지하세요." },
+  expert: { name: "전문가 설명체", desc: "차분하고 정확한 설명체로 쓰되, 어려운 용어는 생활 언어로 풀어 주세요. 근거와 조건을 함께 제시해 신뢰를 주세요." },
+  plain: { name: "담백한 일상체", desc: "과장 없이 담백한 일상 말투로 쓰세요. 짧은 문장 위주로, 겪은 일을 그대로 적듯 솔직하게 쓰세요." }
+};
+
+var LENGTHS = {
+  short:    { name: "짧게 · 약 1,500자", chars: "약 1,500자" },
+  standard: { name: "표준 · 약 2,200자", chars: "약 2,200자" },
+  long:     { name: "길게 · 약 3,000자", chars: "약 3,000자" }
+};
+
+/* ---------- 프롬프트 조립 (순수 함수) ---------- */
+function buildPrompt(catKey, opts) {
+  var c = CATS[catKey];
+  var type = null, i;
+  for (i = 0; i < c.types.length; i++) if (c.types[i].id === opts.type) type = c.types[i];
+  if (!type) type = c.types[0];
+  var tone = TONES[opts.tone] || TONES.haeyo;
+  var len = LENGTHS[opts.length] || LENGTHS.standard;
+  var topic = (opts.topic || "").trim();
+  var keyword = (opts.keyword || "").trim();
+  var memo = (opts.memo || "").trim();
+
+  var L = [];
+  L.push("당신은 네이버 블로그 글을 오래 써 온 에디터입니다. 아래 규칙을 모두 지켜 블로그 글 한 편을 완성해 주세요. 규칙과 충돌하는 내용이 있으면 규칙을 우선하고, 모르는 사실은 지어내지 말고 [확인 필요]로 표시해 주세요.");
+  L.push("");
+  L.push("[글 정보]");
+  L.push("- 카테고리: " + c.name + " (" + c.mode + ")");
+  L.push("- 소재/주제: " + topic);
+  if (keyword) L.push("- 타깃 검색 키워드: " + keyword);
+  else L.push("- 타깃 검색 키워드: 정해지지 않음. " + c.keywordAuto);
+  L.push("- 글 유형: " + type.name);
+  L.push("- 독자: " + c.audience);
+  L.push("- 말투: " + tone.name);
+  L.push("- 분량: 본문 " + len.chars + " (제목·해시태그 제외)");
+  if (memo) {
+    L.push("- 내 경험·메모 (아래 내용만 사실로 사용하세요):");
+    memo.split("\n").forEach(function (line) { if (line.trim()) L.push("  " + line.trim()); });
+  } else {
+    L.push("- 내 경험·메모: 없음. 직접 겪은 일인 것처럼 경험을 지어내지 마세요. 1인칭 체험담 대신 관찰·정리형으로 쓰고, 경험이 필요한 대목은 [내 경험 추가]라고 표시해 비워 두세요.");
+  }
+  L.push("");
+  L.push("[제목 규칙]");
+  L.push("- 제목 후보를 3개 제안하고, 그중 원픽 1개를 직접 골라 선정 이유를 한 줄로 밝혀 주세요.");
+  c.titleRules.forEach(function (r) { L.push("- " + r); });
+  L.push("");
+  L.push("[구조 규칙]");
+  L.push("- 전개 순서: " + type.flow);
+  L.push("- 도입부: " + c.intro);
+  L.push("- \"안녕하세요~\" 같은 인사말로 시작하지 마세요.");
+  L.push("- 글 전체는 '첫 궁금증 → 작은 답 → 다음 궁금증 → 작은 답 → 최종 결론' 흐름으로, 독자가 다음 문단을 궁금해하게 이어 가세요.");
+  L.push("");
+  L.push("[본문 형식 규칙]");
+  L.push("- 소제목은 3~5개로 나누고, 각 소제목 아래 내용은 그 자체로 완결된 답이 되게 쓰세요.");
+  L.push("- 모바일에서 읽기 쉽게 한 문단은 3~4줄 이내로, 문단 사이에 빈 줄을 한 줄씩 넣으세요.");
+  L.push("- 사진이 들어갈 자리는 [사진 N: 어떤 장면인지] 형식으로 표시하세요. " + c.photo);
+  L.push("- " + c.table);
+  L.push("- 마무리는 핵심을 한 번 정리한 뒤, 댓글을 부르는 질문 1개로 끝내세요.");
+  L.push("");
+  L.push("[SEO 규칙]");
+  c.seo.forEach(function (r) { L.push("- " + r); });
+  L.push("- 해시태그는 " + c.hashtags + "로 하세요. 네이버 블로그는 글당 태그 10개가 상한이니 절대 넘기지 마세요.");
+  L.push("");
+  L.push("[톤앤매너]");
+  L.push("- " + tone.desc);
+  L.push("- '결론적으로', '요약하자면', '게다가', '차례대로 살펴보겠습니다' 같은 AI 특유의 상투 표현은 쓰지 마세요.");
+  L.push("- 과장·공포를 부추기는 표현 없이 담백하게 쓰세요.");
+  L.push("");
+  L.push("[주의 규칙]");
+  c.caution.forEach(function (r) { L.push("- " + r); });
+  L.push("- 남의 글을 베끼지 말고, 노출이나 선정을 보장하는 표현은 쓰지 마세요.");
+  L.push("");
+  L.push("[출력 형식] 아래 순서 그대로 출력해 주세요.");
+  L.push("1. 제목 후보 3개와 원픽 (선정 이유 한 줄 포함)");
+  L.push("2. 본문 (소제목, 사진 위치 표시 포함)");
+  L.push("3. 해시태그");
+  L.push("4. 발행 전 체크리스트 (아래 항목을 그대로 옮겨 적어 주세요)");
+  c.checklist.forEach(function (r) { L.push("   - [ ] " + r); });
+  return L.join("\n");
+}
+
+/* ---------- 화면 동작 ---------- */
+var state = { cat: "ent", type: CATS.ent.types[0].id, tone: "haeyo", length: "standard" };
+var generated = false;
+
+function $(id) { return document.getElementById(id); }
+
+function markStale() { if (generated) $("stale").classList.add("show"); }
+
+function renderTabs() {
+  var box = $("tabs"); box.innerHTML = "";
+  Object.keys(CATS).forEach(function (key) {
+    var c = CATS[key];
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", key === state.cat ? "true" : "false");
+    b.innerHTML = "<b></b><span></span>";
+    b.querySelector("b").textContent = c.name;
+    b.querySelector("span").textContent = c.tabSub;
+    b.addEventListener("click", function () { selectCat(key); });
+    box.appendChild(b);
+  });
+}
+
+function renderPills(boxId, items, current, onPick) {
+  var box = $(boxId); box.innerHTML = "";
+  items.forEach(function (it) {
+    var label = document.createElement("label"); label.className = "pill";
+    var input = document.createElement("input");
+    input.type = "radio"; input.name = boxId; input.value = it.id;
+    input.checked = it.id === current;
+    var span = document.createElement("span"); span.textContent = it.name;
+    input.addEventListener("change", function () { onPick(it.id); markStale(); });
+    label.appendChild(input); label.appendChild(span);
+    box.appendChild(label);
+  });
+}
+
+function renderTypes() {
+  renderPills("typePills", CATS[state.cat].types, state.type, function (id) { state.type = id; });
+}
+
+function selectCat(key) {
+  state.cat = key;
+  state.type = CATS[key].types[0].id;
+  var c = CATS[key];
+  $("catHint").textContent = c.hint;
+  $("topic").placeholder = c.topicPh;
+  $("keyword").placeholder = c.keywordPh;
+  $("memo").placeholder = c.memoPh;
+  renderTabs(); renderTypes(); markStale();
+}
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+function makePrompt() {
+  var topicEl = $("topic");
+  if (!topicEl.value.trim()) {
+    topicEl.classList.add("invalid");
+    $("topicErr").classList.add("show");
+    topicEl.focus();
+    topicEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  }
+  topicEl.classList.remove("invalid");
+  $("topicErr").classList.remove("show");
+  var text = buildPrompt(state.cat, {
+    topic: topicEl.value, keyword: $("keyword").value, memo: $("memo").value,
+    type: state.type, tone: state.tone, length: state.length
+  });
+  $("result").value = text;
+  generated = true;
+  $("stale").classList.remove("show");
+  $("charCount").textContent = "프롬프트 " + text.length.toLocaleString("ko-KR") + "자";
+  $("resultCat").textContent = CATS[state.cat].name + " · " + CATS[state.cat].mode;
+  return true;
+}
+
+function copyPrompt() {
+  var text = $("result").value;
+  if (!text.trim()) { toast("먼저 프롬프트를 만들어 주세요."); return; }
+  function done() { toast("복사됐어요. AI 채팅에 붙여넣어 주세요."); }
+  function fallback() {
+    var ta = $("result"); ta.focus(); ta.select();
+    try {
+      if (document.execCommand("copy")) { done(); return; }
+    } catch (e) { /* 아래 안내로 이어짐 */ }
+    toast("복사가 안 되면 길게 눌러 전체 선택 후 복사해 주세요.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+function openClaude() {
+  var text = $("result").value;
+  if (!text.trim()) {
+    if (!makePrompt()) return;
+    text = $("result").value;
+  }
+  window.open("https://claude.ai/new?q=" + encodeURIComponent(text), "_blank", "noopener");
+}
+
+function init() {
+  renderPills("tonePills",
+    Object.keys(TONES).map(function (k) { return { id: k, name: TONES[k].name }; }),
+    state.tone, function (id) { state.tone = id; });
+  renderPills("lenPills",
+    Object.keys(LENGTHS).map(function (k) { return { id: k, name: LENGTHS[k].name }; }),
+    state.length, function (id) { state.length = id; });
+  selectCat(state.cat);
+  ["topic", "keyword", "memo"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (id === "topic" && $(id).value.trim()) {
+        $(id).classList.remove("invalid");
+        $("topicErr").classList.remove("show");
+      }
+      markStale();
+    });
+  });
+  $("makeBtn").addEventListener("click", function () {
+    if (makePrompt()) {
+      toast("프롬프트가 완성됐어요.");
+      if (window.innerWidth < 980) $("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+  $("copyBtn").addEventListener("click", copyPrompt);
+  $("claudeBtn").addEventListener("click", openClaude);
+  $("kakaoBtn").addEventListener("click", function () {
+    var url = "https://aimami5691.github.io/tools/blog-writer.html";
+    function done() { toast("주소가 복사됐어요. 카카오톡 대화방에 붙여 넣으세요."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        toast("주소창의 주소를 길게 눌러 복사해 주세요.");
+      });
+    } else {
+      toast("주소창의 주소를 길게 눌러 복사해 주세요.");
+    }
+  });
+}
+
+if (typeof document !== "undefined" && document.getElementById) init();
+</script>
+</body>
+</html>
