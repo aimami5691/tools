@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>아이마미 ONE SOURCE OS v3.0</title>
+<title>아이마미 ONE SOURCE OS v3.1</title>
 <style>
   :root {
     --navy: #0f2537;
@@ -168,6 +168,7 @@
   }
   .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .pill.done { background: var(--ok-bg); color: var(--ok-text); border-color: #a7f3d0; }
+  .pill.stale { background: var(--warn-bg); color: var(--warn-text); border-color: #fcd34d; }
   .suggest-box {
     background: #f8fafc;
     border: 1px solid var(--border);
@@ -243,7 +244,7 @@
 <header>
   <div class="header-top">
     <h1>아이마미 ONE SOURCE OS</h1>
-    <span class="ver">v3.0 통합판 · 0원</span>
+    <span class="ver">v3.1 최종판 · 0원</span>
   </div>
   <div class="nav-bar">
     <button class="nav-btn active" onclick="switchView('dash', this)">대시보드</button>
@@ -282,9 +283,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">
-        <span>업데이트·재점검 필요 목록</span>
-      </div>
+      <div class="card-title"><span>업데이트·수정 확인 필요</span></div>
       <div id="updateAlertList"></div>
     </div>
 
@@ -297,7 +296,7 @@
     </div>
   </section>
 
-  <!-- 2. 키워드 등록 & 자동 분배 + 유입유형 + 상품연결 -->
+  <!-- 2. 키워드 등록 & 자동 분배 -->
   <section id="view-new" class="view">
     <div class="card">
       <div class="card-title"><span>STEP 1. 키워드 · 유입 전략 등록</span></div>
@@ -434,11 +433,39 @@
 
     <div id="contentListBox"></div>
 
+    <!-- 원본 수정 카드 (버전 V1 -> V2 업그레이드용) -->
+    <div id="sourceEditorCard" class="card" style="display:none; border:2px solid var(--navy);">
+      <div class="card-title">
+        <span id="sourceEditorTitle">원본 팩트 수정</span>
+        <button class="btn btn-sm btn-outline" onclick="closeSourceEditor()">닫기</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        원본 팩트를 수정하면 버전이 올라가며, 기존에 작성된 채널 원고에 '수정 확인 필요' 알림이 표시됩니다(원고는 자동 덮어쓰기 되지 않습니다).
+      </p>
+      <div class="form-group">
+        <label>핵심 팩트 요약</label>
+        <textarea id="editSourceFacts"></textarea>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>출처명</label>
+          <input type="text" id="editSourceName">
+        </div>
+        <div class="form-group">
+          <label>기준일</label>
+          <input type="date" id="editSourceDate">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveSourceUpdate()">원본 수정 저장 (버전 +1)</button>
+    </div>
+
+    <!-- 채널 원고 편집 카드 -->
     <div id="editorCard" class="card" style="display:none; border:2px solid var(--teal);">
       <div class="card-title">
         <span id="editorTitle">원고 편집</span>
         <button class="btn btn-sm btn-outline" onclick="closeEditor()">닫기</button>
       </div>
+      <div id="staleWarningBox" class="badge badge-warn" style="margin-bottom:8px; display:none;"></div>
       <div id="factWarningBox" class="badge badge-warn" style="margin-bottom:10px; display:none;"></div>
       <div class="ch-pills" id="editorChannelTabs" style="margin-bottom:12px;"></div>
 
@@ -466,7 +493,6 @@
         <textarea id="postMemo" style="min-height:65px;" placeholder="첫 댓글 링크, 해시태그, 주의사항"></textarea>
       </div>
 
-      <!-- 홈판형 편집 체크리스트 (홈판형 선택 시 강조) -->
       <div id="homeboardCheckBox" class="check-box" style="display:none; border-color:var(--teal); background:#f0fdfa;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <strong style="font-size:13px; color:var(--teal);">홈판형 편집 체크 (권장 목표)</strong>
@@ -479,7 +505,6 @@
         <label class="check-row"><input type="checkbox" class="hb-chk" onchange="updateHomeCheck()"> 사실·배경·변화·독자 영향 흐름 + 질문형 마무리</label>
       </div>
 
-      <!-- 발행 전 5단계 검수 -->
       <div class="check-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <strong style="font-size:13px; color:var(--navy);">발행 전 최종 검수 (5단계)</strong>
@@ -515,7 +540,7 @@
     </div>
   </section>
 
-  <!-- 4. 성과·수익 & 업데이트 기록 -->
+  <!-- 4. 성과·수익 & 클릭·주문 분리 기록 -->
   <section id="view-metrics" class="view">
     <div class="card">
       <div class="card-title"><span>유입 유형별 누적 성과 비교 (수동 기록 기준)</span></div>
@@ -523,7 +548,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>새 성과 기록 추가</span></div>
+      <div class="card-title"><span>새 성과 · 전환 기록 추가</span></div>
       <div class="row-2">
         <div class="form-group">
           <label>콘텐츠 선택</label>
@@ -558,17 +583,25 @@
           <input type="number" id="mHomeIn" value="0" min="0">
         </div>
         <div class="form-group">
-          <label>반응 / 클릭 / 주문 수</label>
-          <input type="number" id="mActions" value="0" min="0">
+          <label>링크 클릭 / 반응 수</label>
+          <input type="number" id="mClicks" value="0" min="0">
         </div>
         <div class="form-group">
-          <label>수익 (원)</label>
-          <input type="number" id="mRevenue" value="0" min="0">
+          <label>실제 주문 건수</label>
+          <input type="number" id="mOrders" value="0" min="0">
         </div>
       </div>
-      <div class="row-2">
+      <div class="row-3">
         <div class="form-group">
-          <label>업데이트 / 재발행 판단</label>
+          <label>환불 건수</label>
+          <input type="number" id="mRefunds" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label>순매출 / 수익 (원)</label>
+          <input type="number" id="mRevenue" value="0" min="0">
+        </div>
+        <div class="form-group">
+          <label>업데이트 판단</label>
           <select id="mUpdateAction">
             <option value="keep">유지 (특이사항 없음)</option>
             <option value="update_info">기존 글 수정 필요 (제도·수치 변경)</option>
@@ -576,12 +609,12 @@
             <option value="republish">신규 재발행 검토 (시즌·새 조건)</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>성과 메모</label>
-          <input type="text" id="mNote" placeholder="예: 검색 유입 증가, 링크 클릭 저조">
-        </div>
       </div>
-      <button class="btn btn-primary" onclick="saveMetric()">성과 기록 저장</button>
+      <div class="form-group">
+        <label>성과 메모</label>
+        <input type="text" id="mNote" placeholder="예: 검색 유입 증가, 링크 클릭 저조">
+      </div>
+      <button class="btn btn-primary" onclick="saveMetric()">성과 · 전환 기록 저장</button>
     </div>
 
     <div class="card">
@@ -605,13 +638,17 @@
   <!-- 6. 백업 -->
   <section id="view-backup" class="view">
     <div class="card">
-      <div class="card-title"><span>데이터 백업 및 복원 (JSON · CSV)</span></div>
+      <div class="card-title">
+        <span>데이터 백업 및 복원 (JSON · CSV)</span>
+        <span class="badge badge-teal" id="lastBackupBadge">백업 기록 없음</span>
+      </div>
       <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-        모든 데이터는 현재 브라우저의 IndexedDB에 0원으로 저장됩니다. 폰과 PC를 오갈 때는 JSON 백업 파일로 내보내고 불러오세요.
+        모든 데이터는 현재 브라우저의 IndexedDB에 0원으로 저장됩니다. 기기 변경이나 캐시 삭제에 대비해 정기적으로 JSON 백업을 받아두세요.
       </p>
       <div class="toolbar">
         <button class="btn btn-primary" onclick="exportJSON()">전체 JSON 백업 다운로드</button>
-        <button class="btn btn-teal" onclick="exportCSV()" style="width:100%;">콘텐츠 목록 CSV 내보내기 (엑셀용)</button>
+        <button class="btn btn-teal" onclick="exportCSV()" style="width:100%;">콘텐츠 목록 CSV 내보내기</button>
+        <button class="btn btn-outline" onclick="exportMetricsCSV()" style="width:100%;">성과·수익 CSV 내보내기</button>
       </div>
       <div class="form-group" style="margin-top:14px;">
         <label>JSON 백업 파일 불러오기 (복원)</label>
@@ -714,6 +751,7 @@ let allPosts = [];
 let allMetrics = [];
 let editingContentId = null;
 let editingChannelId = 'blog1';
+let editingSourceId = null;
 let selectedSecondary = new Set();
 
 function initDB() {
@@ -764,6 +802,7 @@ async function seedIfEmpty() {
   const now = new Date().toISOString();
   await dbPut('contents', {
     id: sampleId,
+    version: 1,
     keyword: '주말부부 월세 세액공제',
     topic: 'economy',
     audience: '4050',
@@ -787,6 +826,7 @@ async function seedIfEmpty() {
     id: sampleId + '_threads',
     contentId: sampleId,
     channelId: 'threads',
+    refVersion: 1,
     title: '올해 연말정산 주말부부 월세 각자 공제',
     body: '그동안 월세 세액공제는 세대당 1명만 됐는데, 이제 주소지가 다른 무주택 맞벌이 주말부부는 각자 공제됩니다.',
     memo: '댓글에 간소화 서비스 1월 15일 오픈 안내 추가',
@@ -804,6 +844,7 @@ async function refreshAll() {
   renderDashboard();
   renderContentList();
   renderMetricsView();
+  updateLastBackupUI();
 }
 
 function switchView(name, btn) {
@@ -911,6 +952,7 @@ async function saveNewContent() {
 
   await dbPut('contents', {
     id,
+    version: 1,
     keyword: kw,
     topic: document.getElementById('inTopic').value,
     audience: document.getElementById('inAudience').value,
@@ -936,6 +978,7 @@ async function saveNewContent() {
       id: id + '_' + chId,
       contentId: id,
       channelId: chId,
+      refVersion: 1,
       title: '', body: '', memo: '', status: 'draft',
       checks: [false, false, false, false, false],
       homeChecks: [false, false, false, false, false],
@@ -958,7 +1001,6 @@ async function saveNewContent() {
 }
 
 function renderDashboard() {
-  // 1호기 검색 vs 홈판 비율
   const blog1Items = allContents.filter(c => c.primaryChannel === 'blog1' || (c.secondaryChannels || []).includes('blog1'));
   const searchCnt = blog1Items.filter(c => (c.inflowType || 'search') === 'search').length;
   const homeCnt = blog1Items.filter(c => c.inflowType === 'home').length;
@@ -981,17 +1023,26 @@ function renderDashboard() {
     </div>`;
   }).join('');
 
-  // 업데이트·재점검 필요 목록
   const today = new Date().toISOString().slice(0, 10);
   const dueUpdates = allContents.filter(c => c.nextCheck && c.nextCheck <= today);
   const flaggedMetrics = allMetrics.filter(m => m.updateAction && m.updateAction !== 'keep');
+  const stalePosts = allPosts.filter(p => {
+    const c = allContents.find(x => x.id === p.contentId);
+    return c && (c.version || 1) > (p.refVersion || 1);
+  });
+
   const updBox = document.getElementById('updateAlertList');
-  if (dueUpdates.length === 0 && flaggedMetrics.length === 0) {
+  if (dueUpdates.length === 0 && flaggedMetrics.length === 0 && stalePosts.length === 0) {
     updBox.innerHTML = '<div style="font-size:13px; color:var(--muted);">현재 즉시 수정·재점검이 필요한 글이 없습니다.</div>';
   } else {
     const items = [];
+    stalePosts.slice(0, 4).forEach(p => {
+      const c = allContents.find(x => x.id === p.contentId);
+      const ch = CHANNELS.find(x => x.id === p.channelId);
+      items.push(`<div class="content-meta">• [원본 변경됨] <b>${escapeHtml(c.keyword)}</b> (${ch ? ch.name : p.channelId}) 수정 확인 필요</div>`);
+    });
     dueUpdates.forEach(c => items.push(`<div class="content-meta">• [점검일 도래] <b>${escapeHtml(c.keyword)}</b> (${c.nextCheck})</div>`));
-    flaggedMetrics.slice(0, 5).forEach(m => {
+    flaggedMetrics.slice(0, 4).forEach(m => {
       const c = allContents.find(x => x.id === m.contentId);
       items.push(`<div class="content-meta">• [성과/제도] <b>${escapeHtml(c ? c.keyword : m.contentId)}</b> — ${escapeHtml(m.note || m.updateAction)}</div>`);
     });
@@ -1009,7 +1060,7 @@ function renderDashboard() {
     const warn = (!c.sourceName || c.factCheckStatus !== 'verified') ? '<span class="badge badge-warn">팩트확인 필요</span>' : '<span class="badge badge-ok">검증됨</span>';
     return `<div class="content-item" onclick="openEditorFromDash('${c.id}', '${c.primaryChannel}')" style="cursor:pointer;">
       <div class="content-head">
-        <span class="content-kw">${escapeHtml(c.keyword)}</span>
+        <span class="content-kw">${escapeHtml(c.keyword)} <small style="color:var(--muted)">V${c.version || 1}</small></span>
         <div style="display:flex; gap:4px;">${inflow}${warn}</div>
       </div>
       <div class="content-meta">1차: ${ch ? ch.name : c.primaryChannel} · 출처: ${escapeHtml(c.sourceName || '미등록')}</div>
@@ -1046,6 +1097,7 @@ function renderContentList() {
   }
 
   box.innerHTML = filtered.map(c => {
+    const cVer = c.version || 1;
     const targets = Array.from(new Set([c.primaryChannel, ...(c.secondaryChannels || [])]));
     const inflow = c.inflowType === 'home' ? '<span class="badge badge-teal">홈판</span>' : '<span class="badge badge-navy">검색</span>';
     const prodBadge = (c.prodFit >= 3) ? '<span class="badge badge-ok">상품연결 3/3</span>' : '';
@@ -1056,26 +1108,61 @@ function renderContentList() {
     const pills = CHANNELS.map(ch => {
       const p = allPosts.find(x => x.contentId === c.id && x.channelId === ch.id);
       const isTarget = targets.includes(ch.id);
+      const isStale = p && (p.refVersion || 1) < cVer;
       let cls = '';
-      if (p && p.status === 'published') cls = 'done';
+      if (isStale) cls = 'stale';
+      else if (p && p.status === 'published') cls = 'done';
       else if (isTarget || p) cls = 'active';
-      return `<span class="pill ${cls}" onclick="openEditor('${c.id}', '${ch.id}')">${ch.name}${p && p.status === 'published' ? ' ✓' : ''}</span>`;
+      return `<span class="pill ${cls}" onclick="openEditor('${c.id}', '${ch.id}')">${ch.name}${isStale ? ' ⚠' : (p && p.status === 'published' ? ' ✓' : '')}</span>`;
     }).join('');
 
     return `<div class="content-item">
       <div class="content-head">
         <div>
-          <div class="content-kw">${escapeHtml(c.keyword)}</div>
+          <div class="content-kw">${escapeHtml(c.keyword)} <small style="color:var(--muted)">V${cVer}</small></div>
           <div class="content-meta">출처: ${escapeHtml(c.sourceName || '미등록')} (${c.sourceDate || '날짜 미상'})</div>
         </div>
         <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
           ${inflow}${prodBadge}${warn}
+          <button class="btn btn-outline btn-sm" onclick="openSourceEditor('${c.id}')">원본수정</button>
           <button class="btn btn-danger btn-sm" onclick="deleteContent('${c.id}')">삭제</button>
         </div>
       </div>
       <div class="ch-pills">${pills}</div>
     </div>`;
   }).join('');
+}
+
+function openSourceEditor(id) {
+  editingSourceId = id;
+  const c = allContents.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('sourceEditorCard').style.display = 'block';
+  document.getElementById('sourceEditorTitle').textContent = `${c.keyword} · 원본 수정 (현재 V${c.version || 1})`;
+  document.getElementById('editSourceFacts').value = c.facts || '';
+  document.getElementById('editSourceName').value = c.sourceName || '';
+  document.getElementById('editSourceDate').value = c.sourceDate || '';
+  document.getElementById('sourceEditorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeSourceEditor() {
+  document.getElementById('sourceEditorCard').style.display = 'none';
+  editingSourceId = null;
+}
+
+async function saveSourceUpdate() {
+  if (!editingSourceId) return;
+  const c = allContents.find(x => x.id === editingSourceId);
+  if (!c) return;
+  c.facts = document.getElementById('editSourceFacts').value.trim();
+  c.sourceName = document.getElementById('editSourceName').value.trim();
+  c.sourceDate = document.getElementById('editSourceDate').value;
+  c.version = (c.version || 1) + 1;
+  c.updatedAt = new Date().toISOString();
+  await dbPut('contents', c);
+  closeSourceEditor();
+  await refreshAll();
+  showToast(`원본이 V${c.version}으로 업데이트되었습니다.`);
 }
 
 async function deleteContent(id) {
@@ -1099,6 +1186,22 @@ function openEditor(contentId, channelId) {
   document.getElementById('editorTitle').textContent = `${content.keyword} · ${ch ? ch.name : ''}`;
   document.getElementById('titleCandidatesBox').style.display = 'none';
 
+  const post = allPosts.find(p => p.contentId === contentId && p.channelId === channelId) || {
+    title: '', body: '', memo: '', status: 'draft',
+    refVersion: content.version || 1,
+    checks: [false,false,false,false,false],
+    homeChecks: [false,false,false,false,false],
+    url: ''
+  };
+
+  const staleBox = document.getElementById('staleWarningBox');
+  if ((content.version || 1) > (post.refVersion || 1)) {
+    staleBox.style.display = 'inline-block';
+    staleBox.textContent = `원본이 V${content.version}으로 수정되었습니다. 원고 반영 여부를 확인한 뒤 저장하세요.`;
+  } else {
+    staleBox.style.display = 'none';
+  }
+
   const warnBox = document.getElementById('factWarningBox');
   if (!content.sourceName || !content.facts || content.factCheckStatus !== 'verified') {
     warnBox.style.display = 'inline-block';
@@ -1117,12 +1220,6 @@ function openEditor(contentId, channelId) {
     return `<span class="pill ${act}" onclick="openEditor('${contentId}', '${c.id}')">${c.name}</span>`;
   }).join('');
 
-  const post = allPosts.find(p => p.contentId === contentId && p.channelId === channelId) || {
-    title: '', body: '', memo: '', status: 'draft',
-    checks: [false,false,false,false,false],
-    homeChecks: [false,false,false,false,false],
-    url: ''
-  };
   document.getElementById('postTitle').value = post.title || '';
   document.getElementById('postBody').value = post.body || '';
   document.getElementById('postMemo').value = post.memo || '';
@@ -1147,8 +1244,7 @@ function updateTitleLen() {
   const len = document.getElementById('postTitle').value.length;
   const b = document.getElementById('titleLenBadge');
   b.textContent = `${len}자`;
-  if (len >= 38 && len <= 48) b.className = 'badge badge-ok';
-  else b.className = 'badge badge-navy';
+  b.className = (len >= 38 && len <= 48) ? 'badge badge-ok' : 'badge badge-navy';
 }
 
 function updateHomeCheck() {
@@ -1200,6 +1296,7 @@ function closeEditor() {
 
 async function saveCurrentPost() {
   if (!editingContentId) return;
+  const content = allContents.find(c => c.id === editingContentId);
   const checks = Array.from(document.querySelectorAll('.fc-chk')).map(c => c.checked);
   const homeChecks = Array.from(document.querySelectorAll('.hb-chk')).map(c => c.checked);
   const doneCnt = checks.filter(Boolean).length;
@@ -1212,6 +1309,7 @@ async function saveCurrentPost() {
     id: editingContentId + '_' + editingChannelId,
     contentId: editingContentId,
     channelId: editingChannelId,
+    refVersion: content ? (content.version || 1) : 1,
     title: document.getElementById('postTitle').value,
     body: document.getElementById('postBody').value,
     memo: document.getElementById('postMemo').value,
@@ -1222,6 +1320,7 @@ async function saveCurrentPost() {
     updatedAt: new Date().toISOString()
   });
   await refreshAll();
+  document.getElementById('staleWarningBox').style.display = 'none';
   showToast('채널 원고가 저장되었습니다.');
 }
 
@@ -1270,7 +1369,6 @@ function renderMetricsView() {
   const sel = document.getElementById('mContentId');
   sel.innerHTML = allContents.map(c => `<option value="${c.id}">${escapeHtml(c.keyword)}</option>`).join('');
 
-  // 검색형 vs 홈판형 합계 비교
   let sViews = 0, sIn = 0, sRev = 0, hViews = 0, hIn = 0, hRev = 0;
   allMetrics.forEach(m => {
     const c = allContents.find(x => x.id === m.contentId);
@@ -1304,13 +1402,16 @@ function renderMetricsView() {
     const ch = CHANNELS.find(x => x.id === m.channelId);
     const actBadge = m.updateAction && m.updateAction !== 'keep'
       ? `<span class="badge badge-warn">${m.updateAction}</span>` : '';
+    const clk = (m.clicks !== undefined) ? m.clicks : (m.actions || 0);
+    const ord = m.orders || 0;
+    const ref = m.refunds || 0;
     return `<div class="content-item">
       <div class="content-head">
         <span class="content-kw">${escapeHtml(c ? c.keyword : m.contentId)} · ${ch ? ch.name : m.channelId} (${m.period})</span>
         ${actBadge}
       </div>
       <div class="content-meta">
-        조회 ${(m.views||0).toLocaleString()} · 검색 ${(m.searchIn||0).toLocaleString()} · 홈판 ${(m.homeIn||0).toLocaleString()} · 반응/주문 ${m.actions||0} · 수익 ${(m.revenue||0).toLocaleString()}원
+        조회 ${(m.views||0).toLocaleString()} · 검색 ${(m.searchIn||0).toLocaleString()} · 홈판 ${(m.homeIn||0).toLocaleString()} · 클릭 ${clk} · 주문 ${ord} · 환불 ${ref} · 순매출 ${(m.revenue||0).toLocaleString()}원
       </div>
       ${m.note ? `<div class="content-meta">메모: ${escapeHtml(m.note)}</div>` : ''}
     </div>`;
@@ -1328,7 +1429,9 @@ async function saveMetric() {
     views: Number(document.getElementById('mViews').value) || 0,
     searchIn: Number(document.getElementById('mSearchIn').value) || 0,
     homeIn: Number(document.getElementById('mHomeIn').value) || 0,
-    actions: Number(document.getElementById('mActions').value) || 0,
+    clicks: Number(document.getElementById('mClicks').value) || 0,
+    orders: Number(document.getElementById('mOrders').value) || 0,
+    refunds: Number(document.getElementById('mRefunds').value) || 0,
     revenue: Number(document.getElementById('mRevenue').value) || 0,
     updateAction: document.getElementById('mUpdateAction').value,
     note: document.getElementById('mNote').value.trim(),
@@ -1336,7 +1439,7 @@ async function saveMetric() {
   });
   document.getElementById('mNote').value = '';
   await refreshAll();
-  showToast('성과가 기록되었습니다.');
+  showToast('성과 및 전환이 기록되었습니다.');
 }
 
 function renderGuides() {
@@ -1356,10 +1459,17 @@ function renderGuides() {
   ).join('');
 }
 
+function updateLastBackupUI() {
+  const last = localStorage.getItem('imamomi_last_backup');
+  const b = document.getElementById('lastBackupBadge');
+  b.textContent = last ? `마지막 백업: ${last}` : '백업 기록 없음';
+}
+
 async function exportJSON() {
+  const nowStr = new Date().toLocaleString('ko-KR', { hour12: false });
   const data = {
     exportedAt: new Date().toISOString(),
-    version: '3.0',
+    version: '3.1',
     contents: await dbGetAll('contents'),
     channelPosts: await dbGetAll('channelPosts'),
     metrics: await dbGetAll('metrics')
@@ -1369,15 +1479,17 @@ async function exportJSON() {
   a.href = URL.createObjectURL(blob);
   a.download = `imamomi_os_backup_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
+  localStorage.setItem('imamomi_last_backup', nowStr);
+  updateLastBackupUI();
   showToast('JSON 백업 파일을 저장했습니다.');
 }
 
 async function exportCSV() {
-  const rows = [['ID', '키워드', '유입전략', '기본채널', '상품적합도', '출처', '기준일', '팩트검증', '등록일']];
+  const rows = [['ID', '버전', '키워드', '유입전략', '기본채널', '상품적합도', '출처', '기준일', '팩트검증', '등록일']];
   allContents.forEach(c => {
     const ch = CHANNELS.find(x => x.id === c.primaryChannel);
     rows.push([
-      c.id, c.keyword, c.inflowType === 'home' ? '홈판형' : '검색형',
+      c.id, 'V' + (c.version || 1), c.keyword, c.inflowType === 'home' ? '홈판형' : '검색형',
       ch ? ch.name : c.primaryChannel, (c.prodFit || 0) + '/3',
       c.sourceName || '', c.sourceDate || '', c.factCheckStatus, (c.createdAt || '').slice(0, 10)
     ]);
@@ -1388,7 +1500,37 @@ async function exportCSV() {
   a.href = URL.createObjectURL(blob);
   a.download = `imamomi_contents_${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
-  showToast('CSV 파일을 내보냈습니다.');
+  showToast('콘텐츠 CSV를 내보냈습니다.');
+}
+
+async function exportMetricsCSV() {
+  const rows = [['기록일', '콘텐츠', '채널', '시점', '조회수', '검색유입', '홈판유입', '클릭수', '주문수', '환불수', '순매출(원)', '업데이트판단', '메모']];
+  allMetrics.forEach(m => {
+    const c = allContents.find(x => x.id === m.contentId);
+    const ch = CHANNELS.find(x => x.id === m.channelId);
+    rows.push([
+      (m.createdAt || '').slice(0, 10),
+      c ? c.keyword : m.contentId,
+      ch ? ch.name : m.channelId,
+      m.period,
+      m.views || 0,
+      m.searchIn || 0,
+      m.homeIn || 0,
+      (m.clicks !== undefined ? m.clicks : (m.actions || 0)),
+      m.orders || 0,
+      m.refunds || 0,
+      m.revenue || 0,
+      m.updateAction || 'keep',
+      m.note || ''
+    ]);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `imamomi_metrics_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast('성과·수익 CSV를 내보냈습니다.');
 }
 
 function importJSON(e) {
