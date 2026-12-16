@@ -545,6 +545,7 @@
     <div class="card">
       <div class="card-title"><span>유입 유형별 누적 성과 비교 (수동 기록 기준)</span></div>
       <div class="stat-grid" id="inflowCompareGrid"></div>
+      <button class="btn btn-teal" style="width:100%;" onclick="copyWeeklyDiagnosisPrompt()">일요일 주간 진단 프롬프트 + CSV 한 번에 복사</button>
     </div>
 
     <div class="card">
@@ -1559,6 +1560,71 @@ async function clearAllData() {
   for (const m of allMetrics) await dbDelete('metrics', m.id);
   await refreshAll();
   showToast('전체 초기화되었습니다.');
+}
+
+function copyWeeklyDiagnosisPrompt() {
+  const rows = [['기록일', '콘텐츠ID', '콘텐츠', '채널', '시점', '유입전략', '조회수', '검색유입', '홈판유입', '클릭수', '주문수', '환불수', '순매출(원)', '업데이트판단', '메모']];
+  allMetrics.forEach(m => {
+    const c = allContents.find(x => x.id === m.contentId);
+    const ch = CHANNELS.find(x => x.id === m.channelId);
+    rows.push([
+      (m.createdAt || '').slice(0, 10),
+      m.contentId,
+      c ? c.keyword : m.contentId,
+      ch ? ch.name : m.channelId,
+      m.period,
+      c && c.inflowType === 'home' ? '홈판형' : '검색형',
+      m.views || 0,
+      m.searchIn || 0,
+      m.homeIn || 0,
+      (m.clicks !== undefined ? m.clicks : (m.actions || 0)),
+      m.orders || 0,
+      m.refunds || 0,
+      m.revenue || 0,
+      m.updateAction || 'keep',
+      m.note || ''
+    ]);
+  });
+  const csvBody = rows.length > 1
+    ? rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
+    : '[아직 기록된 성과 CSV가 없습니다. 성과·수익을 1건 이상 입력한 뒤 다시 복사해 주세요.]';
+
+  const prompt = `# 아이마미 ONE SOURCE OS v3.1 | 주간 성과 진단
+
+당신은 네이버 SEO·홈판·콘텐츠 수익화를 분석하는 데이터 기반 콘텐츠 전략가입니다.
+아래에 붙여넣는 CSV는 아이마미 ONE SOURCE OS v3.1에서 내보낸 지난주 성과·수익 데이터입니다.
+데이터에 없는 수치나 원인을 추측하지 말고, 실제 기록을 근거로 다음 3가지만 진단해 주세요.
+
+## 1. 검색형 vs 홈판형 효율 비교
+- 조회수, 유입량, 수익 등 기록된 지표를 기준으로 비교합니다.
+- 데이터 규모 차이를 고려해 가능하면 글당 평균 성과도 비교합니다.
+- 지난주 더 효율이 좋았던 유형과 그 이유를 한 문장으로 정리합니다.
+- 표본이 부족하거나 유입 경로가 구분되지 않으면 반드시 표시합니다.
+
+## 2. 다음 주 업데이트·재발행 1순위
+- 기존 콘텐츠 중 다음 주에 손볼 가치가 가장 높은 글 1개만 선정합니다.
+- 콘텐츠 제목과 ID를 함께 표시합니다.
+- 선정 이유는 조회·유입 감소, 검색 유입 지속성, 정보 변경 필요성, 시즌성 등을 근거로 설명합니다.
+- 업데이트인지 재발행인지 구분하고, 다음 주 실행할 작업을 제시합니다.
+- 근거가 부족하면 임의로 선정하지 말고 '추가 데이터 필요'라고 답합니다.
+
+## 3. 상품·무료도구 연결 강화 채널 1곳
+- 7개 채널 중 상품 또는 무료 웹도구 연결을 강화할 채널 1곳만 선정합니다.
+- 조회수뿐 아니라 링크 클릭, 전환, 주문, 수익 등 기록된 지표를 함께 고려합니다.
+- 연결할 콘텐츠 주제와 적합한 상품 또는 무료도구 유형을 제안합니다.
+- 실제 구매 데이터가 없으면 구매 전환이 발생했다고 추정하지 않습니다.
+
+## 답변 규칙
+- 전체 답변은 반드시 5줄 이내로 작성합니다.
+- 숫자는 CSV에 기록된 값만 사용합니다.
+- 지난주 데이터와 누적 데이터를 혼동하지 않습니다.
+- 데이터가 누락되거나 비교 기준이 다르면 명확히 표시합니다.
+- 추상적인 조언보다 다음 주에 바로 실행할 행동을 우선합니다.
+- 세 가지 진단 외에 장황한 설명이나 추가 분석은 하지 않습니다.
+
+## 분석할 CSV 데이터
+${csvBody}`;
+  copyText(prompt);
 }
 
 function escapeHtml(str) {
